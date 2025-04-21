@@ -1,0 +1,5 @@
+raytracer
+build
+*.o
+vgcore.*
+.vscode

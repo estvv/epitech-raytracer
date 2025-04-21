@@ -1,0 +1,40 @@
+/*
+** EPITECH PROJECT, 2025
+** raytracer
+** File description:
+** Point3D
+*/
+
+#pragma once
+
+// Headers
+#include "Vector3D.hpp"
+
+namespace math
+{
+    class Point3D {
+        public:
+            // Constructors
+            Point3D();
+            Point3D(double x, double y, double z);
+
+            // Destructors
+            ~Point3D();
+
+            // Operators
+            Point3D operator+(const Vector3D &vector) const;
+            Vector3D operator+(const Point3D &point) const;
+            Point3D operator-(const Vector3D &vector) const;
+            Vector3D operator-(const Point3D &point) const;
+
+            // Getters
+            double x(void) const;
+            double y(void) const;
+            double z(void) const;
+
+        private:
+            double _x;
+            double _y;
+            double _z;
+    };
+};
