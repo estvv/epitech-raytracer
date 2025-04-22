@@ -6,7 +6,6 @@
 */
 
 #pragma once
-#pragma once
 
 // Libraries
 #include <stdexcept>
