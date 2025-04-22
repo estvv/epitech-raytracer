@@ -12,7 +12,7 @@ CXX	=	g++
 BINARY	=	raytracer
 
 # DIRECTORIES
-INCLUDE_DIR	=	includes
+INCLUDE_DIR	=	include
 SRC_DIR		=	source
 
 # INCLUDE FILES
@@ -25,7 +25,7 @@ SRC_FILES	=	$(shell find $(SRC_DIR) -name "*.cpp")
 OBJECTS		=	$(SRC_FILES:.cpp=.o)
 
 # FLAGS
-CXXFLAGS	=	$(INCLUDE_FLAGS) -lconfig++
+CXXFLAGS	=	$(INCLUDE_FLAGS) -lconfig++ -Wall -Werror -Wextra -W
 
 all: $(BINARY)
 
