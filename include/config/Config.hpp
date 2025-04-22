@@ -26,8 +26,8 @@ namespace RayTracer
             ~Config() = default;
 
             // Methods
-            const libconfig::Setting &get(const std::string &path) const;
-            libconfig::Setting &get(const std::string &path);
+            libconfig::Setting &operator[](const std::string &key);
+            const libconfig::Setting &operator[](const std::string &key) const;
 
         private:
             libconfig::Config _cfg;

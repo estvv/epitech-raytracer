@@ -19,16 +19,12 @@ RayTracer::Config::Config(const std::string &filepath)
 }
 
 // Methods
-const libconfig::Setting &RayTracer::Config::get(const std::string &path) const
+libconfig::Setting &RayTracer::Config::operator[](const std::string &key)
 {
-    if (!this->_cfg.exists(path))
-        throw Errors("Config path not found: " + path);
-    return this->_cfg.lookup(path);
+    return _cfg.lookup(key);
 }
 
-libconfig::Setting &RayTracer::Config::get(const std::string &path)
+const libconfig::Setting &RayTracer::Config::operator[](const std::string &key) const
 {
-    if (!this->_cfg.exists(path))
-        throw Errors("Config path not found: " + path);
-    return this->_cfg.lookup(path);
+    return _cfg.lookup(key);
 }

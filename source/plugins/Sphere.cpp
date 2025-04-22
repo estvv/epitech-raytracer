@@ -41,18 +41,18 @@ bool RayTracer::Sphere::hits(const RayTracer::Ray &ray) const
     math::Vector3D oc = ray.origin() - this->center();
     math::Vector3D d = ray.direction();
     double a = d.dot(d);
-    double b = 2.0 * oc.dot(d);
+    double b = 2 * oc.dot(d);
     double c = oc.dot(oc) - this->radius() * this->radius();
     double discriminant = b * b - 4 * a * c;
 
-    if (discriminant < 0.0)
+    if (discriminant < 0)
         return false;
 
-    double sqrt_discriminant = std::sqrt(discriminant);
-    double t0 = (-b - sqrt_discriminant) / (2.0 * a);
-    double t1 = (-b + sqrt_discriminant) / (2.0 * a);
+    double val = std::sqrt(discriminant);
+    double v0 = (-b - val) / (2 * a);
+    double v1 = (-b + val) / (2 * a);
 
-    if (t0 > 0 || t1 > 0)
+    if (v0 > 0 || v1 > 0)
         return true;
 
     return false;

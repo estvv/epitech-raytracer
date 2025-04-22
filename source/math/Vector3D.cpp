@@ -113,7 +113,7 @@ double math::Vector3D::z(void) const
 // Methods
 double math::Vector3D::length(void) const
 {
-    return sqrt(pow(this->_x, 2) + pow(this->_y, 2) + pow(this->_z, 2));
+    return abs(sqrt(pow(this->_x, 2) + pow(this->_y, 2) + pow(this->_z, 2)));
 }
 
 double math::Vector3D::dot(const math::Vector3D &other) const

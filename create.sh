@@ -6,6 +6,6 @@ EXE_FILE="raytracer"
 
 mkdir -p screenshots
 
-./$EXE_FILE > $OUTPUT_PPM
+./$EXE_FILE "./scenes/basic.cfg" > $OUTPUT_PPM
 
 magick $OUTPUT_PPM $OUTPUT_PNG
