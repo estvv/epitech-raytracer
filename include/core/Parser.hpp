@@ -14,6 +14,8 @@
 #include "Scene.hpp"
 #include "Camera.hpp"
 #include "Errors.hpp"
+#include "SceneBuilder.hpp"
+#include "SphereBuilder.hpp"
 
 namespace RayTracer
 {
@@ -27,8 +29,9 @@ namespace RayTracer
             ~Parser();
 
             // Methods
-            RayTracer::Camera getCamera(void);
-            RayTracer::Scene getScene(void);
+            RayTracer::Scene createScene(void);
+            RayTracer::Camera createCamera(void);
+            std::vector<std::shared_ptr<RayTracer::IObjects3D>> createObjects(void);
 
         private:
             libconfig::Config _cfg;

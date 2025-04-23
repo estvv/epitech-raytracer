@@ -25,7 +25,7 @@ SRC_FILES		=	$(shell find $(SRC_DIR) -name "*.cpp" -not -path "$(PLUGINS_DIR)/*"
 OBJECTS		=	$(SRC_FILES:.cpp=.o)
 
 # FLAGS
-CXXFLAGS	=	$(INCLUDE_FLAGS) -lconfig++ -Wall -Werror -Wextra -W -fPIC
+CXXFLAGS	=	$(INCLUDE_FLAGS) -lconfig++ -Wall -Werror -Wextra -W -fPIC -g3
 
 all: $(BINARY)
 

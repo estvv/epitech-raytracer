@@ -6,6 +6,7 @@
 */
 
 #include "Parser.hpp"
+#include "Sphere.hpp"
 
 // Constructors
 RayTracer::Parser::Parser(const std::string &filepath)
@@ -23,7 +24,7 @@ RayTracer::Parser::~Parser()
 }
 
 // Methods
-RayTracer::Camera RayTracer::Parser::getCamera(void)
+RayTracer::Camera RayTracer::Parser::createCamera(void)
 {
     const libconfig::Setting &camera = this->_cfg.lookup("camera");
     const libconfig::Setting &resolution = camera.lookup("resolution");
@@ -43,13 +44,33 @@ RayTracer::Camera RayTracer::Parser::getCamera(void)
 
     double fov = camera.lookup("fov");
 
-    return RayTracer::Camera(fov, Math::Point3D(x, y, z), Math::Vector3D(rx, ry, rz), Math::Point2D(width, height));
+    return RayTracer::Camera(fov, RayTracer::Math::Point3D(x, y, z), RayTracer::Math::Vector3D(rx, ry, rz), RayTracer::Math::Point2D(width, height));
 }
 
-
-RayTracer::Scene RayTracer::Parser::getScene(void)
+std::vector<std::shared_ptr<RayTracer::IObjects3D>> RayTracer::Parser::createObjects(void)
 {
-    RayTracer::Scene scene(this->getCamera());
+    const libconfig::Setting &objectsConfig = this->_cfg.lookup("objects");
+    std::vector<std::shared_ptr<RayTracer::IObjects3D>> objects;
 
-    return scene;
+    for (int i = 0; i < objectsConfig.getLength(); i++) {
+        const libconfig::Setting &object = objectsConfig[i];
+        std::string type = object.lookup("type");
+
+        if (type == "sphere") {
+            int x = object.lookup("x");
+            int y = object.lookup("y");
+            int z = object.lookup("z");
+            double radius = object.lookup("r");
+
+            RayTracer::SphereBuilder builder = RayTracer::SphereBuilder();
+
+            objects.push_back(builder.setCenter(RayTracer::Math::Point3D(x, y, z)).setRadius(radius).build());
+        }
+    }
+    return objects;
+}
+
+RayTracer::Scene RayTracer::Parser::createScene(void)
+{
+    return RayTracer::SceneBuilder().addCamera(this->createCamera()).addObjects3D(this->createObjects()).build();
 }

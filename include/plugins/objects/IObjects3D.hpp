@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** raytracer
 ** File description:
-** IPrimitives
+** IObjects3D
 */
 
 #pragma once
@@ -12,11 +12,11 @@
 
 namespace RayTracer
 {
-    class IPrimitives
+    class IObjects3D
     {
         public:
             // Destructors
-            virtual ~IPrimitives() = default;
+            virtual ~IObjects3D() = default;
 
             // Methods
             virtual bool hits(const RayTracer::Ray &ray) const = 0;

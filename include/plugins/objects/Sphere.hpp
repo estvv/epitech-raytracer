@@ -12,11 +12,11 @@
 
 // Headers
 #include "Point3D.hpp"
-#include "IPrimitives.hpp"
+#include "IObjects3D.hpp"
 
 namespace RayTracer
 {
-    class Sphere : public virtual IPrimitives
+    class Sphere : public virtual IObjects3D
     {
         public:
             // Constructors

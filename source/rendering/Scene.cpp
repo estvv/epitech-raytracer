@@ -8,9 +8,10 @@
 #include "Scene.hpp"
 
 // Constructors
-RayTracer::Scene::Scene(Camera camera)
+RayTracer::Scene::Scene(Camera camera,  std::vector<std::shared_ptr<RayTracer::IObjects3D>> Objects3D)
 {
     this->_camera = camera;
+    this->_Objects3D = Objects3D;
 }
 
 RayTracer::Scene::Scene(const Scene &other)
@@ -34,4 +35,9 @@ RayTracer::Scene &RayTracer::Scene::operator=(const RayTracer::Scene &other)
 RayTracer::Camera RayTracer::Scene::camera(void)
 {
     return this->_camera;
+}
+
+std::vector<std::shared_ptr<RayTracer::IObjects3D>> RayTracer::Scene::Objects3D(void)
+{
+    return this->_Objects3D;
 }

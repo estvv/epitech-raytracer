@@ -19,6 +19,6 @@ RayTracer::Core::~Core()
 
 int RayTracer::Core::process(void)
 {
-    this->_render.render(this->_parser.getScene());
+    this->_render.render(this->_parser.createScene());
     return 0;
 }

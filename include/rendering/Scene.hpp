@@ -12,7 +12,7 @@
 #include <memory>
 
 // Headers
-#include "IPrimitives.hpp"
+#include "IObjects3D.hpp"
 #include "Camera.hpp"
 
 namespace RayTracer
@@ -21,22 +21,21 @@ namespace RayTracer
     {
         public:
             // Constructors
-            Scene(Camera camera);
+            Scene(Camera camera, std::vector<std::shared_ptr<RayTracer::IObjects3D>> Objects3D);
             Scene(const Scene &other);
-            // Scene(Scene &&other) = default;
 
             // Destructors
             ~Scene();
 
             // Operators
             Scene &operator=(const Scene &other);
-            // Scene &operator=(Scene &&other) = default;
 
             // Getters
             Camera camera(void);
+            std::vector<std::shared_ptr<RayTracer::IObjects3D>> Objects3D(void);
 
         private:
             Camera _camera;
-            // std::vector<std::unique_ptr<IPrimitives>> _primitives;
+            std::vector<std::shared_ptr<RayTracer::IObjects3D>> _Objects3D;
     };
 };

@@ -14,7 +14,7 @@
 // Functions
 extern "C"
 {
-    std::unique_ptr<RayTracer::IPrimitives> createPrimitive(void)
+    std::unique_ptr<RayTracer::IObjects3D> createPrimitive(void)
     {
         return std::make_unique<RayTracer::Sphere>();
     }
@@ -23,6 +23,8 @@ extern "C"
 // Constructors
 RayTracer::Sphere::Sphere()
 {
+    this->_center = RayTracer::Math::Point3D();
+    this->_radius = 0;
 }
 
 RayTracer::Sphere::Sphere(RayTracer::Math::Point3D center, double radius)

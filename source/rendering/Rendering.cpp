@@ -30,9 +30,7 @@ void write_color(const RayTracer::Math::Vector3D &color)
 
 void RayTracer::Rendering::render(Scene scene)
 {
-    (void)scene;
-    RayTracer::Camera cam; //= scene.camera();
-    RayTracer::Sphere s(RayTracer::Math::Point3D(0, 0, -1), 0.5);
+    RayTracer::Camera cam;
 
     std::cout << "P3" << std::endl << cam.resolution().x() << " " << cam.resolution().y() << std::endl << "255" << std::endl;
 
@@ -42,10 +40,12 @@ void RayTracer::Rendering::render(Scene scene)
             double v = j / (cam.resolution().y() - 1);
             RayTracer::Ray r = cam.ray(u, v);
 
-            if (s.hits(r)) {
-                write_color(RayTracer::Math::Vector3D(1.0, 0.0, 0.0));
-            } else {
-                write_color(RayTracer::Math::Vector3D(0.0, 0.0, 1.0));
+            for (auto &prim : scene.Objects3D()) {
+                if (prim->hits(r)) {
+                    write_color(RayTracer::Math::Vector3D(1.0, 0.0, 0.0));
+                } else {
+                    write_color(RayTracer::Math::Vector3D(0.0, 0.0, 1.0));
+                }
             }
         }
     }

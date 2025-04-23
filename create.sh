@@ -3,7 +3,7 @@
 OUTPUT_PPM="./screenshots/output.ppm"
 OUTPUT_PNG="./screenshots/output.png"
 EXE_FILE="raytracer"
-SCENE="./scenes/basic.cfg"
+SCENE="./scenes/simple.cfg"
 
 mkdir -p screenshots
 
@@ -17,7 +17,7 @@ fi
 
 make
 
-./$EXE_FILE "./scenes/basic.cfg" > $OUTPUT_PPM
+./$EXE_FILE $SCENE > $OUTPUT_PPM
 
 magick $OUTPUT_PPM $OUTPUT_PNG
 
