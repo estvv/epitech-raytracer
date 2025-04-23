@@ -11,24 +11,27 @@
 #include "Point3D.hpp"
 #include "Vector3D.hpp"
 
-namespace math
+namespace RayTracer
 {
-    class Rectangle3D
+    namespace Math
     {
-        public:
-            // Constructors
-            Rectangle3D() = default;
-            Rectangle3D(Point3D origin, Vector3D bottom, Vector3D left);
+        class Rectangle3D
+        {
+            public:
+                // Constructors
+                Rectangle3D() = default;
+                Rectangle3D(Point3D origin, Vector3D bottom, Vector3D left);
 
-            // Destructors
-            ~Rectangle3D();
+                // Destructors
+                ~Rectangle3D();
 
-            // Methods
-            Point3D pointAt(double u, double v);
+                // Methods
+                Point3D pointAt(double u, double v);
 
-        private:
-            Point3D _origin;
-            Vector3D _bottom;
-            Vector3D _left;
+            private:
+                Point3D _origin;
+                Vector3D _bottom;
+                Vector3D _left;
+        };
     };
 };

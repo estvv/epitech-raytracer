@@ -2,17 +2,17 @@
 ** EPITECH PROJECT, 2025
 ** raytracer
 ** File description:
-** Rendering
+** Light
 */
 
-#include "Rendering.hpp"
+#include "Light.hpp"
 
 // Constructors
-RayTracer::Rendering::Rendering()
+Light::Light()
 {
 }
 
 // Destructors
-RayTracer::Rendering::~Rendering()
+Light::~Light()
 {
 }

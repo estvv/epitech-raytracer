@@ -16,7 +16,7 @@ int main(int ac, char **argv)
     if (ac == 1)
         return 84;
 
-    RayTracer::Core core;
+    RayTracer::Core core(argv[1]);
 
-    return core.process(argv[1]);
+    return core.process();
 }

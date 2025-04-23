@@ -10,42 +10,45 @@
 // Libraries
 #include <cmath>
 
-namespace math
+namespace RayTracer
 {
-    class Vector3D
+    namespace Math
     {
-        public:
-            // Constructors
-            Vector3D();
-            Vector3D(double x, double y, double z);
+        class Vector3D
+        {
+            public:
+                // Constructors
+                Vector3D();
+                Vector3D(double x, double y, double z);
 
-            // Destructors
-            ~Vector3D();
+                // Destructors
+                ~Vector3D();
 
-            // Operators
-            Vector3D operator+(const Vector3D &vector) const;
-            Vector3D &operator+=(const Vector3D &vector);
-            Vector3D operator-(const Vector3D &vector) const;
-            Vector3D &operator-=(const Vector3D &vector);
-            Vector3D operator*(const Vector3D &vector) const;
-            Vector3D &operator*=(const Vector3D &vector);
-            Vector3D operator*(const double &value) const;
-            Vector3D &operator*=(const double &value);
-            Vector3D operator/(const double &value) const;
-            Vector3D &operator/=(const double &value);
+                // Operators
+                Vector3D operator+(const Vector3D &vector) const;
+                Vector3D &operator+=(const Vector3D &vector);
+                Vector3D operator-(const Vector3D &vector) const;
+                Vector3D &operator-=(const Vector3D &vector);
+                Vector3D operator*(const Vector3D &vector) const;
+                Vector3D &operator*=(const Vector3D &vector);
+                Vector3D operator*(const double &value) const;
+                Vector3D &operator*=(const double &value);
+                Vector3D operator/(const double &value) const;
+                Vector3D &operator/=(const double &value);
 
-            // Getters
-            double x(void) const;
-            double y(void) const;
-            double z(void) const;
+                // Getters
+                double x(void) const;
+                double y(void) const;
+                double z(void) const;
 
-            // Methods
-            double length(void) const;
-            double dot(const Vector3D &vector) const;
+                // Methods
+                double length(void) const;
+                double dot(const Vector3D &vector) const;
 
-        private:
-            double _x;
-            double _y;
-            double _z;
+            private:
+                double _x;
+                double _y;
+                double _z;
+        };
     };
 };

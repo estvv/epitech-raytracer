@@ -17,17 +17,17 @@ namespace RayTracer
         public:
             // Constructors
             Ray();
-            Ray(math::Point3D origin, math::Vector3D direction);
+            Ray(Math::Point3D origin, Math::Vector3D direction);
 
             // Destructors
             ~Ray();
 
             // Getters
-            math::Point3D origin(void) const;
-            math::Vector3D direction(void) const;
+            Math::Point3D origin(void) const;
+            Math::Vector3D direction(void) const;
 
         private:
-            math::Point3D _origin;
-            math::Vector3D _direction;
+            Math::Point3D _origin;
+            Math::Vector3D _direction;
     };
 }

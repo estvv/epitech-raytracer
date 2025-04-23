@@ -19,21 +19,18 @@ SRC_DIR		=	source
 INCLUDE_FLAGS	=	$(addprefix -I, $(shell find $(INCLUDE_DIR) -type d))
 
 # SOURCE FILES
-SRC_FILES	=	$(shell find $(SRC_DIR) -name "*.cpp")
+SRC_FILES		=	$(shell find $(SRC_DIR) -name "*.cpp" -not -path "$(PLUGINS_DIR)/*")
 
 # OBJECTS FILES
 OBJECTS		=	$(SRC_FILES:.cpp=.o)
 
 # FLAGS
-CXXFLAGS	=	$(INCLUDE_FLAGS) -lconfig++ -Wall -Werror -Wextra -W
+CXXFLAGS	=	$(INCLUDE_FLAGS) -lconfig++ -Wall -Werror -Wextra -W -fPIC
 
 all: $(BINARY)
 
 $(BINARY): $(OBJECTS)
 	$(CXX) $(CXXFLAGS) -o $@ $^
-
-run: re
-	./$(BINARY)
 
 clean:
 	$(RM) $(OBJECTS)

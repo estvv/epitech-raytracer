@@ -11,9 +11,8 @@
 #include <iostream>
 
 // Headers
-#include "Camera.hpp"
-#include "Sphere.hpp"
-#include "Config.hpp"
+#include "Parser.hpp"
+#include "Rendering.hpp"
 
 namespace RayTracer
 {
@@ -21,14 +20,16 @@ namespace RayTracer
     {
         public:
             // Constructors
-            Core();
+            Core(const std::string &filepath);
 
             // Destructors
             ~Core();
 
             // Methods
-            int process(const std::string &name);
+            int process(void);
 
         private:
+            Parser _parser;
+            Rendering _render;
     };
 };

@@ -12,28 +12,29 @@
 
 // Headers
 #include "Point3D.hpp"
-#include "Ray.hpp"
+#include "IPrimitives.hpp"
 
 namespace RayTracer
 {
-    class Sphere {
+    class Sphere : public virtual IPrimitives
+    {
         public:
             // Constructors
             Sphere();
-            Sphere(math::Point3D center, double radius);
+            Sphere(Math::Point3D center, double radius);
 
             // Destructors
             ~Sphere();
 
             // Getters
-            math::Point3D center(void) const;
+            Math::Point3D center(void) const;
             double radius(void) const;
 
             // Methods
             bool hits(const RayTracer::Ray &ray) const;
 
         private:
-            math::Point3D _center;
+            Math::Point3D _center;
             double _radius;
     };
 }

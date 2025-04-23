@@ -2,21 +2,25 @@
 ** EPITECH PROJECT, 2025
 ** raytracer
 ** File description:
-** Scene
+** Rendering
 */
 
 #pragma once
 
+#include "Scene.hpp"
+
 namespace RayTracer
 {
-    class Scene
-    {
+    class Rendering {
         public:
             // Constructors
-            Scene();
+            Rendering();
 
             // Destructors
-            ~Scene();
+            ~Rendering();
+
+            // Methods
+            void render(Scene scene);
 
         private:
     };
