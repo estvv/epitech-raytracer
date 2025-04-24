@@ -5,7 +5,7 @@
 ** Rendering
 */
 
-#include "Rendering.hpp"
+#include "Render.hpp"
 #include "Sphere.hpp"
 #include <iostream>
 

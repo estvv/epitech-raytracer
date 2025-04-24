@@ -7,11 +7,13 @@
 
 #pragma once
 
+// Libraries
 #include "Scene.hpp"
 
 namespace RayTracer
 {
-    class Rendering {
+    class Rendering
+    {
         public:
             // Constructors
             Rendering();
