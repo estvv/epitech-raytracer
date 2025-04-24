@@ -62,9 +62,7 @@ std::vector<std::shared_ptr<RayTracer::IObjects3D>> RayTracer::Parser::createObj
             int z = object.lookup("z");
             double radius = object.lookup("r");
 
-            RayTracer::SphereBuilder builder = RayTracer::SphereBuilder();
-
-            objects.push_back(builder.setCenter(RayTracer::Math::Point3D(x, y, z)).setRadius(radius).build());
+            objects.push_back(RayTracer::SphereBuilder().setCenter(RayTracer::Math::Point3D(x, y, z)).setRadius(radius).build());
         }
     }
     return objects;

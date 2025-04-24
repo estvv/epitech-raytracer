@@ -16,6 +16,7 @@
 #include "Errors.hpp"
 #include "SceneBuilder.hpp"
 #include "SphereBuilder.hpp"
+#include "CameraBuilder.hpp"
 
 namespace RayTracer
 {

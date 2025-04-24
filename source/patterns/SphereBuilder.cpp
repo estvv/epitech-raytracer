@@ -28,5 +28,5 @@ RayTracer::SphereBuilder &RayTracer::SphereBuilder::setRadius(double radius)
 // Builder
 std::shared_ptr<RayTracer::IObjects3D> RayTracer::SphereBuilder::build(void)
 {
-    return std::make_shared<RayTracer::Sphere>(this->_origin, this->_radius);
+    return  std::make_shared<RayTracer::Sphere>(this->_origin, this->_radius);
 }

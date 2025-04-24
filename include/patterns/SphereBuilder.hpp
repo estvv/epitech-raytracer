@@ -7,10 +7,10 @@
 
 #pragma once
 
+// Headers
+#include "Sphere.hpp"
 #include "Point3D.hpp"
 #include "Objects3DFactory.hpp"
-#include "Sphere.hpp"
-#include "Objects3DBuilder.hpp"
 
 namespace RayTracer
 {
