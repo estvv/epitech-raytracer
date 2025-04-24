@@ -14,20 +14,20 @@ RayTracer::SceneBuilder &RayTracer::SceneBuilder::addCamera(const RayTracer::Cam
     return *this;
 }
 
-RayTracer::SceneBuilder &RayTracer::SceneBuilder::addPrimitive(std::shared_ptr<RayTracer::IObjects3D> primitive)
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addObjects(std::vector<std::shared_ptr<RayTracer::IObjects3D>> objects)
 {
-    this->_Objects3D.push_back(primitive);
+    this->_objects = objects;
     return *this;
 }
 
-RayTracer::SceneBuilder &RayTracer::SceneBuilder::addObjects3D(std::vector<std::shared_ptr<RayTracer::IObjects3D>> Objects3D)
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addLights(std::vector<std::shared_ptr<RayTracer::ILights>> lights)
 {
-    this->_Objects3D = Objects3D;
+    this->_lights = lights;
     return *this;
 }
 
 // Builder
 RayTracer::Scene RayTracer::SceneBuilder::build(void)
 {
-    return RayTracer::Scene(this->_camera, this->_Objects3D);
+    return RayTracer::Scene(this->_camera, this->_objects, this->_lights);
 }

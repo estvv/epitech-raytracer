@@ -15,6 +15,7 @@
 #include "Scene.hpp"
 #include "Camera.hpp"
 #include "IObjects3D.hpp"
+#include "ILights.hpp"
 
 namespace RayTracer
 {
@@ -23,14 +24,15 @@ namespace RayTracer
         public:
             // Methods
             SceneBuilder &addCamera(const Camera &camera);
-            SceneBuilder &addPrimitive(std::shared_ptr<IObjects3D> primitive);
-            SceneBuilder &addObjects3D(std::vector<std::shared_ptr<IObjects3D>> Objects3D);
+            SceneBuilder &addObjects(std::vector<std::shared_ptr<IObjects3D>> objects);
+            SceneBuilder &addLights(std::vector<std::shared_ptr<ILights>> lights);
 
             // Builder
             Scene build(void);
 
         private:
             Camera _camera;
-            std::vector<std::shared_ptr<IObjects3D>> _Objects3D;
+            std::vector<std::shared_ptr<IObjects3D>> _objects;
+            std::vector<std::shared_ptr<ILights>> _lights;
     };
 }

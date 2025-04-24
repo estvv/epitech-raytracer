@@ -17,6 +17,8 @@
 #include "SceneBuilder.hpp"
 #include "SphereBuilder.hpp"
 #include "CameraBuilder.hpp"
+#include "ILights.hpp"
+#include "Directional.hpp"
 
 namespace RayTracer
 {
@@ -33,6 +35,7 @@ namespace RayTracer
             RayTracer::Scene createScene(void);
             RayTracer::Camera createCamera(void);
             std::vector<std::shared_ptr<RayTracer::IObjects3D>> createObjects(void);
+            std::vector<std::shared_ptr<RayTracer::ILights>> createLights(void);
 
         private:
             libconfig::Config _cfg;

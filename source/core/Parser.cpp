@@ -68,7 +68,27 @@ std::vector<std::shared_ptr<RayTracer::IObjects3D>> RayTracer::Parser::createObj
     return objects;
 }
 
+std::vector<std::shared_ptr<RayTracer::ILights>> RayTracer::Parser::createLights(void)
+{
+    const libconfig::Setting &lightsConfig = this->_cfg.lookup("lights").lookup("instances");
+    std::vector<std::shared_ptr<RayTracer::ILights>> lights;
+
+    for (int i = 0; i < lightsConfig.getLength(); i++) {
+        const libconfig::Setting &light = lightsConfig[i];
+        std::string type = light.lookup("type");
+
+        if (type == "directional") {
+            int x = light.lookup("x");
+            int y = light.lookup("y");
+            int z = light.lookup("z");
+
+            lights.push_back(std::make_shared<RayTracer::Directional>(Math::Point3D(x, y, z)));
+        }
+    }
+    return lights;
+}
+
 RayTracer::Scene RayTracer::Parser::createScene(void)
 {
-    return RayTracer::SceneBuilder().addCamera(this->createCamera()).addObjects3D(this->createObjects()).build();
+    return RayTracer::SceneBuilder().addCamera(this->createCamera()).addLights(this->createLights()).addObjects(this->createObjects()).build();
 }
