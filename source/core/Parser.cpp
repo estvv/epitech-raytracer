@@ -57,12 +57,18 @@ std::vector<std::shared_ptr<RayTracer::IObjects3D>> RayTracer::Parser::createObj
         std::string type = object.lookup("type");
 
         if (type == "sphere") {
+            const libconfig::Setting &color = object.lookup("color");
+            int r = color.lookup("r");
+            int g = color.lookup("g");
+            int b = color.lookup("b");
+
+            double radius = object.lookup("r");
+
             int x = object.lookup("x");
             int y = object.lookup("y");
             int z = object.lookup("z");
-            double radius = object.lookup("r");
 
-            objects.push_back(RayTracer::SphereBuilder().setCenter(RayTracer::Math::Point3D(x, y, z)).setRadius(radius).build());
+            objects.push_back(RayTracer::SphereBuilder().addColor(Color(r, g, b)).addCenter(RayTracer::Math::Point3D(x, y, z)).addRadius(radius).build());
         }
     }
     return objects;
@@ -82,7 +88,7 @@ std::vector<std::shared_ptr<RayTracer::ILights>> RayTracer::Parser::createLights
             int y = light.lookup("y");
             int z = light.lookup("z");
 
-            lights.push_back(std::make_shared<RayTracer::Directional>(Math::Point3D(x, y, z)));
+            lights.push_back(std::make_shared<RayTracer::Directional>(Math::Point3D(x, y, z), Color(255, 255, 255)));
         }
     }
     return lights;

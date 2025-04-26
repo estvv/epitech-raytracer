@@ -9,10 +9,12 @@
 
 // Libraries
 #include <cmath>
+#include <vector>
 
 // Headers
 #include "Point3D.hpp"
 #include "IObjects3D.hpp"
+#include "Color.hpp"
 
 namespace RayTracer
 {
@@ -21,20 +23,23 @@ namespace RayTracer
         public:
             // Constructors
             Sphere();
-            Sphere(Math::Point3D center, double radius);
+            Sphere(Color color, double radius, Math::Point3D center);
 
             // Destructors
             ~Sphere();
 
             // Getters
-            Math::Point3D center(void) const;
-            double radius(void) const;
+            Math::Point3D getCenter(void) const;
+            double getRadius(void) const;
+            Color getColor(void) const;
 
             // Methods
-            bool hits(const RayTracer::Ray &ray) const;
+            bool hits(const Ray &ray) const;
+            Math::Vector3D normalAt(const Math::Point3D &point) const;
 
         private:
-            Math::Point3D _center;
+            Color _color;
             double _radius;
+            Math::Point3D _center;
     };
 }

@@ -31,36 +31,36 @@ RayTracer::Math::Point3D::~Point3D()
 // Operators
 RayTracer::Math::Point3D RayTracer::Math::Point3D::operator+(const RayTracer::Math::Vector3D &vector) const
 {
-    return Point3D(this->_x + vector.x(), this->_y + vector.y(), this->_z + vector.z());
+    return Point3D(this->_x + vector.getX(), this->_y + vector.getY(), this->_z + vector.getZ());
 }
 
 RayTracer::Math::Vector3D RayTracer::Math::Point3D::operator+(const RayTracer::Math::Point3D &point) const
 {
-    return Vector3D(this->_x + point.x(), this->_y + point.y(), this->_z + point.z());
+    return Vector3D(this->_x + point.getX(), this->_y + point.getY(), this->_z + point.getZ());
 }
 
 RayTracer::Math::Point3D RayTracer::Math::Point3D::operator-(const RayTracer::Math::Vector3D &vector) const
 {
-    return Point3D(this->_x - vector.x(), this->_y - vector.y(), this->_z - vector.z());
+    return Point3D(this->_x - vector.getX(), this->_y - vector.getY(), this->_z - vector.getZ());
 }
 
 RayTracer::Math::Vector3D RayTracer::Math::Point3D::operator-(const RayTracer::Math::Point3D &point) const
 {
-    return Vector3D(this->_x - point.x(), this->_y - point.y(), this->_z - point.z());
+    return Vector3D(this->_x - point.getX(), this->_y - point.getY(), this->_z - point.getZ());
 }
 
 // Getters
-double RayTracer::Math::Point3D::x(void) const
+double RayTracer::Math::Point3D::getX(void) const
 {
     return this->_x;
 }
 
-double RayTracer::Math::Point3D::y(void) const
+double RayTracer::Math::Point3D::getY(void) const
 {
     return this->_y;
 }
 
-double RayTracer::Math::Point3D::z(void) const
+double RayTracer::Math::Point3D::getZ(void) const
 {
     return this->_z;
 }

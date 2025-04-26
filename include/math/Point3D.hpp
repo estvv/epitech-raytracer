@@ -31,9 +31,9 @@ namespace RayTracer
                 Vector3D operator-(const Point3D &point) const;
 
                 // Getters
-                double x(void) const;
-                double y(void) const;
-                double z(void) const;
+                double getX(void) const;
+                double getY(void) const;
+                double getZ(void) const;
 
             private:
                 double _x;

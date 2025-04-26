@@ -51,6 +51,94 @@ RayTracer::Color &RayTracer::Color::operator=(const RayTracer::Color &color)
 	return *this;
 }
 
+bool RayTracer::Color::operator==(const Color &color) const
+{
+	return this->_r == color._r && this->_g == this->_g && this->_b == color._b;
+}
+
+bool RayTracer::Color::operator!=(const Color &color) const
+{
+	return this->_r != color._r || this->_g != this->_g || this->_b != color._b;
+}
+
+RayTracer::Color RayTracer::Color::operator+(const Color &color) const
+{
+	return RayTracer::Color(this->_r + color._r, this->_g + color._g, this->_b + color._b);
+}
+
+RayTracer::Color &RayTracer::Color::operator+=(const Color &color)
+{
+	this->_r += color._r;
+	this->_g += color._g;
+	this->_b += color._b;
+	return *this;
+}
+
+RayTracer::Color RayTracer::Color::operator-(const Color &color) const
+{
+	return RayTracer::Color(this->_r - color._r, this->_g - color._g, this->_b - color._b);
+}
+
+RayTracer::Color &RayTracer::Color::operator-=(const Color &color)
+{
+	this->_r -= color._r;
+	this->_g -= color._g;
+	this->_b -= color._b;
+	return *this;
+}
+
+RayTracer::Color RayTracer::Color::operator*(const Color &color) const
+{
+	return RayTracer::Color(this->_r * color._r, this->_g * color._g, this->_b * color._b);
+}
+
+RayTracer::Color &RayTracer::Color::operator*=(const Color &color)
+{
+	this->_r *= color._r;
+	this->_g *= color._g;
+	this->_b *= color._b;
+	return *this;
+}
+
+RayTracer::Color RayTracer::Color::operator+(const double &value) const
+{
+	return RayTracer::Color(this->_r + value, this->_g + value, this->_b + value);
+}
+
+RayTracer::Color &RayTracer::Color::operator+=(const double &value)
+{
+	this->_r += value;
+	this->_g += value;
+	this->_b += value;
+	return *this;
+}
+
+RayTracer::Color RayTracer::Color::operator-(const double &value) const
+{
+	return RayTracer::Color(this->_r - value, this->_g - value, this->_b - value);
+}
+
+RayTracer::Color &RayTracer::Color::operator-=(const double &value)
+{
+	this->_r -= value;
+	this->_g -= value;
+	this->_b -= value;
+	return *this;
+}
+
+RayTracer::Color RayTracer::Color::operator*(const double &value) const
+{
+	return RayTracer::Color(this->_r * value, this->_g * value, this->_b * value);
+}
+
+RayTracer::Color &RayTracer::Color::operator*=(const double &value)
+{
+	this->_r *= value;
+	this->_g *= value;
+	this->_b *= value;
+	return *this;
+}
+
 // Getters
 double RayTracer::Color::getRed(void) const
 {

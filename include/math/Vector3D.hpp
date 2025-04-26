@@ -25,25 +25,36 @@ namespace RayTracer
                 ~Vector3D();
 
                 // Operators
+                bool operator==(const Vector3D &vector) const;
+                bool operator!=(const Vector3D &vector) const;
+
                 Vector3D operator+(const Vector3D &vector) const;
                 Vector3D &operator+=(const Vector3D &vector);
                 Vector3D operator-(const Vector3D &vector) const;
                 Vector3D &operator-=(const Vector3D &vector);
                 Vector3D operator*(const Vector3D &vector) const;
                 Vector3D &operator*=(const Vector3D &vector);
+                Vector3D operator/(const Vector3D &value) const;
+                Vector3D &operator/=(const Vector3D &value);
+
+                Vector3D operator+(const double &value) const;
+                Vector3D &operator+=(const double &value);
+                Vector3D operator-(const double &value) const;
+                Vector3D &operator-=(const double &value);
                 Vector3D operator*(const double &value) const;
                 Vector3D &operator*=(const double &value);
                 Vector3D operator/(const double &value) const;
                 Vector3D &operator/=(const double &value);
 
                 // Getters
-                double x(void) const;
-                double y(void) const;
-                double z(void) const;
+                double getX(void) const;
+                double getY(void) const;
+                double getZ(void) const;
 
                 // Methods
                 double length(void) const;
                 double dot(const Vector3D &vector) const;
+                Vector3D normalized(void) const;
 
             private:
                 double _x;

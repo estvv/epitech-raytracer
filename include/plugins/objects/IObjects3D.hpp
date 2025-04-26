@@ -9,6 +9,7 @@
 
 // Libraries
 #include "Ray.hpp"
+#include "Color.hpp"
 
 namespace RayTracer
 {
@@ -18,8 +19,12 @@ namespace RayTracer
             // Destructors
             virtual ~IObjects3D() = default;
 
+            // Getters
+            virtual Color getColor(void) const = 0;
+
             // Methods
-            virtual bool hits(const RayTracer::Ray &ray) const = 0;
+            virtual bool hits(const Ray &ray) const = 0;
+            virtual Math::Vector3D normalAt(const Math::Point3D &point) const = 0;
 
         private:
     };

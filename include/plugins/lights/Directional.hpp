@@ -18,7 +18,7 @@ namespace RayTracer
         public:
             // Constructors
             Directional();
-            Directional(Math::Point3D origin);
+            Directional(Math::Point3D origin, Color color);
             Directional(const Directional &light);
 
             // Destructors
@@ -27,7 +27,12 @@ namespace RayTracer
             // Operators
             Directional &operator=(const Directional &light);
 
+            // Getters
+            RayTracer::Math::Point3D getOrigin(void) const;
+            RayTracer::Color getColor(void) const;
+
         private:
             Math::Point3D _origin;
+            RayTracer::Color _color;
     };
 };

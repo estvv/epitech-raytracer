@@ -13,13 +13,19 @@ RayTracer::SphereBuilder::SphereBuilder()
 }
 
 // Methods
-RayTracer::SphereBuilder &RayTracer::SphereBuilder::setCenter(const RayTracer::Math::Point3D &origin)
+RayTracer::SphereBuilder &RayTracer::SphereBuilder::addColor(const Color &color)
+{
+    this->_color = color;
+    return *this;
+}
+
+RayTracer::SphereBuilder &RayTracer::SphereBuilder::addCenter(const RayTracer::Math::Point3D &origin)
 {
     this->_origin = origin;
     return *this;
 }
 
-RayTracer::SphereBuilder &RayTracer::SphereBuilder::setRadius(double radius)
+RayTracer::SphereBuilder &RayTracer::SphereBuilder::addRadius(double radius)
 {
     this->_radius = radius;
     return *this;
@@ -28,5 +34,5 @@ RayTracer::SphereBuilder &RayTracer::SphereBuilder::setRadius(double radius)
 // Builder
 std::shared_ptr<RayTracer::IObjects3D> RayTracer::SphereBuilder::build(void)
 {
-    return  std::make_shared<RayTracer::Sphere>(this->_origin, this->_radius);
+    return  std::make_shared<RayTracer::Sphere>(this->_color, this->_radius, this->_origin);
 }

@@ -33,22 +33,19 @@ void write_color(RayTracer::Color color)
 void RayTracer::Rendering::render(Scene scene)
 {
     RayTracer::Camera cam = scene.getCamera();
+    std::vector<std::shared_ptr<ILights>> lights = scene.getLights();
 
-    std::cout << "P3" << std::endl << cam.resolution().x() << " " << cam.resolution().y() << std::endl << "255" << std::endl;
+    std::cout << "P3\n" << cam.resolution().x() << " " << cam.resolution().y() << "\n255\n";
 
     for (double y = 0; y < cam.resolution().y(); y++) {
         for (double x = 0; x < cam.resolution().x(); x++) {
             double u = x / (cam.resolution().x() - 1);
             double v = y / (cam.resolution().y() - 1);
-            RayTracer::Ray r = cam.ray(v, u);
 
-            for (auto &prim : scene.getObjects()) {
-                if (prim->hits(r)) {
-                    write_color(RayTracer::Color(255, 0, 0));
-                } else {
-                    write_color(RayTracer::Color(0, 0, 128));
-                }
-            }
+            RayTracer::Ray r = cam.ray(v, u);
+            double t = 0.5 * (v + 1);
+            RayTracer::Color skyColor = (RayTracer::Color(1, 1, 1) * (1 - t) + RayTracer::Color(0.5, 0.7, 1) * t) * 255;
+            write_color(skyColor);
         }
     }
 }
