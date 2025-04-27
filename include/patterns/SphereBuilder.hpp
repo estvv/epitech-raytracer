@@ -32,6 +32,5 @@ namespace RayTracer
             Color _color;
             double _radius;
             Math::Point3D _origin;
-            // RayTracer::Objects3DFactory _factory;
     };
 };
