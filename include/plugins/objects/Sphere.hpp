@@ -13,7 +13,7 @@
 
 // Headers
 #include "Point3D.hpp"
-#include "IObjects3D.hpp"
+#include "IObjects.hpp"
 #include "Color.hpp"
 
 // Macros
@@ -21,7 +21,7 @@
 
 namespace RayTracer
 {
-    class Sphere : public virtual IObjects3D
+    class Sphere : public virtual IObjects
     {
         public:
             // Constructors
@@ -35,6 +35,11 @@ namespace RayTracer
             Math::Point3D getCenter(void) const;
             double getRadius(void) const;
             Color getColor(void) const;
+
+            // Setters
+            void setCenter(Math::Point3D center);
+            void setRadius(double radius);
+            void setColor(Color color);
 
             // Methods
             Math::Vector3D normalAt(const Math::Point3D &point) const;

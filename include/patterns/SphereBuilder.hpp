@@ -10,27 +10,25 @@
 // Headers
 #include "Sphere.hpp"
 #include "Point3D.hpp"
-#include "Objects3DFactory.hpp"
+#include "ObjectsFactory.hpp"
 
 namespace RayTracer
 {
     class SphereBuilder
     {
         public:
-            // Constructors
-            SphereBuilder();
-
             // Methods
             SphereBuilder &addColor(const Color &color);
             SphereBuilder &addRadius(double radius);
-            SphereBuilder &addCenter(const Math::Point3D &origin);
+            SphereBuilder &addCenter(const Math::Point3D &center);
 
             // Builder
-            std::shared_ptr<IObjects3D> build(void);
+            std::shared_ptr<IObjects> build(void);
 
         private:
             Color _color;
             double _radius;
-            Math::Point3D _origin;
+            Math::Point3D _center;
+            ObjectsFactory _factory;
     };
 };

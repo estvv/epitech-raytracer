@@ -8,13 +8,13 @@
 #include "SceneBuilder.hpp"
 
 // Methods
-RayTracer::SceneBuilder &RayTracer::SceneBuilder::addCamera(const RayTracer::Camera &camera)
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addCamera(const std::shared_ptr<Camera> &camera)
 {
     this->_camera = camera;
     return *this;
 }
 
-RayTracer::SceneBuilder &RayTracer::SceneBuilder::addObjects(std::vector<std::shared_ptr<RayTracer::IObjects3D>> objects)
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addObjects(std::vector<std::shared_ptr<RayTracer::IObjects>> objects)
 {
     this->_objects = objects;
     return *this;
@@ -39,7 +39,7 @@ RayTracer::SceneBuilder &RayTracer::SceneBuilder::addDiffuse(double diffuse)
 }
 
 // Builder
-RayTracer::Scene RayTracer::SceneBuilder::build(void)
+std::shared_ptr<RayTracer::Scene> RayTracer::SceneBuilder::build(void)
 {
-    return RayTracer::Scene(this->_camera, this->_objects, this->_lights, this->_ambient, this->_diffuse);
+    return std::make_shared<RayTracer::Scene>(this->_camera, this->_objects, this->_lights, this->_ambient, this->_diffuse);
 }

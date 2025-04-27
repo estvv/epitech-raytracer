@@ -32,9 +32,9 @@ namespace RayTracer
             ~Parser();
 
             // Methods
-            RayTracer::Scene createScene(void);
-            RayTracer::Camera createCamera(void);
-            std::vector<std::shared_ptr<RayTracer::IObjects3D>> createObjects(void);
+            std::shared_ptr<RayTracer::Scene> createScene(void);
+            std::shared_ptr<RayTracer::Camera> createCamera(void);
+            std::vector<std::shared_ptr<RayTracer::IObjects>> createObjects(void);
             std::vector<std::shared_ptr<RayTracer::ILights>> createLights(void);
 
         private:

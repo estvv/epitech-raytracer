@@ -12,7 +12,7 @@
 #include <memory>
 
 // Headers
-#include "IObjects3D.hpp"
+#include "IObjects.hpp"
 #include "ILights.hpp"
 #include "Camera.hpp"
 
@@ -22,7 +22,7 @@ namespace RayTracer
     {
         public:
             // Constructors
-            Scene(Camera camera, std::vector<std::shared_ptr<RayTracer::IObjects3D>> objects, std::vector<std::shared_ptr<RayTracer::ILights>> lights, double ambient, double diffuse);
+            Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_ptr<RayTracer::IObjects>> objects, std::vector<std::shared_ptr<RayTracer::ILights>> lights, double ambient, double diffuse);
             Scene(const Scene &other);
 
             // Destructors
@@ -32,8 +32,8 @@ namespace RayTracer
             Scene &operator=(const Scene &other);
 
             // Getters
-            Camera getCamera(void) const;
-            std::vector<std::shared_ptr<RayTracer::IObjects3D>> getObjects(void) const;
+            std::shared_ptr<Camera> getCamera(void) const;
+            std::vector<std::shared_ptr<RayTracer::IObjects>> getObjects(void) const;
             std::vector<std::shared_ptr<RayTracer::ILights>> getLights(void) const;
             double getAmbient(void) const;
             double getDiffuse(void) const;
@@ -41,8 +41,8 @@ namespace RayTracer
         private:
             double _ambient;
             double _diffuse;
-            Camera _camera;
+            std::shared_ptr<Camera> _camera;
             std::vector<std::shared_ptr<RayTracer::ILights>> _lights;
-            std::vector<std::shared_ptr<RayTracer::IObjects3D>> _objects;
+            std::vector<std::shared_ptr<RayTracer::IObjects>> _objects;
     };
 };

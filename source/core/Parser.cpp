@@ -25,7 +25,7 @@ RayTracer::Parser::~Parser()
 }
 
 // Methods
-RayTracer::Camera RayTracer::Parser::createCamera(void)
+std::shared_ptr<RayTracer::Camera> RayTracer::Parser::createCamera(void)
 {
     const libconfig::Setting &camera = this->_cfg.lookup("camera");
     const libconfig::Setting &resolution = camera.lookup("resolution");
@@ -45,13 +45,18 @@ RayTracer::Camera RayTracer::Parser::createCamera(void)
 
     double fov = camera.lookup("fov");
 
-    return RayTracer::Camera(fov, RayTracer::Math::Point3D(x, y, z), RayTracer::Math::Vector3D(rx, ry, rz), RayTracer::Math::Point2D(width, height));
+    return RayTracer::CameraBuilder()
+            .addFOV(fov)
+            .addOrigin(Math::Point3D(x, y, z))
+            .addRotation(Math::Vector3D(rx, ry, rz))
+            .addResolution(Math::Point2D(width, height))
+            .build();
 }
 
-std::vector<std::shared_ptr<RayTracer::IObjects3D>> RayTracer::Parser::createObjects(void)
+std::vector<std::shared_ptr<RayTracer::IObjects>> RayTracer::Parser::createObjects(void)
 {
     const libconfig::Setting &objectsConfig = this->_cfg.lookup("objects");
-    std::vector<std::shared_ptr<RayTracer::IObjects3D>> objects;
+    std::vector<std::shared_ptr<RayTracer::IObjects>> objects;
 
     for (int i = 0; i < objectsConfig.getLength(); i++) {
         const libconfig::Setting &object = objectsConfig[i];
@@ -95,7 +100,7 @@ std::vector<std::shared_ptr<RayTracer::ILights>> RayTracer::Parser::createLights
     return lights;
 }
 
-RayTracer::Scene RayTracer::Parser::createScene(void)
+std::shared_ptr<RayTracer::Scene> RayTracer::Parser::createScene(void)
 {
     const libconfig::Setting &lightsConfig = this->_cfg.lookup("lights");
 

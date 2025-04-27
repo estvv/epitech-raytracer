@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** raytracer
 ** File description:
-** IObjects3D
+** IObjects
 */
 
 #pragma once
@@ -13,11 +13,11 @@
 
 namespace RayTracer
 {
-    class IObjects3D
+    class IObjects
     {
         public:
             // Destructors
-            virtual ~IObjects3D() = default;
+            virtual ~IObjects() = default;
 
             // Getters
             virtual Color getColor(void) const = 0;

@@ -30,28 +30,28 @@ void write_color(RayTracer::Color color)
     std::cout << r << " " << g << " " << b << std::endl;
 }
 
-void RayTracer::Rendering::render(Scene scene)
+void RayTracer::Rendering::render(std::shared_ptr<Scene> scene)
 {
-    RayTracer::Camera cam = scene.getCamera();
-    std::vector<std::shared_ptr<RayTracer::ILights>> lights = scene.getLights();
-    std::shared_ptr<RayTracer::IObjects3D> closestObject = nullptr;
+    std::shared_ptr<RayTracer::Camera> cam = scene->getCamera();
+    std::vector<std::shared_ptr<RayTracer::ILights>> lights = scene->getLights();
+    std::shared_ptr<RayTracer::IObjects> closestObject = nullptr;
     double closestDistance = INFINITY;
     RayTracer::Ray ray;
     double u = 0;
     double v = 0;
 
-    std::cout << "P3" << std::endl << cam.resolution().getX() << " " << cam.resolution().getY() << std::endl << "255" << std::endl;
+    std::cout << "P3" << std::endl << cam->resolution().getX() << " " << cam->resolution().getY() << std::endl << "255" << std::endl;
 
-    for (double y = 0; y < cam.resolution().getY(); y++) {
-        for (double x = 0; x < cam.resolution().getX(); x++) {
-            u = x / cam.resolution().getX();
-            v = y / cam.resolution().getY();
-            ray = cam.ray(v, u);
+    for (double y = 0; y < cam->resolution().getY(); y++) {
+        for (double x = 0; x < cam->resolution().getX(); x++) {
+            u = x / cam->resolution().getX();
+            v = y / cam->resolution().getY();
+            ray = cam->ray(v, u);
             closestObject = nullptr;
             closestDistance = INFINITY;
 
             // Récupère l'objet le plus proche et sa distance
-            for (auto &prim : scene.getObjects()) {
+            for (auto &prim : scene->getObjects()) {
                 if (prim->getHitDistance(ray) < closestDistance) {
                     closestDistance = prim->getHitDistance(ray);
                     closestObject = prim;
@@ -74,7 +74,7 @@ void RayTracer::Rendering::render(Scene scene)
 
                     // Cas où l'objet est en shadow
                     bool inShadow = false;
-                    for (auto &obj : scene.getObjects()) {
+                    for (auto &obj : scene->getObjects()) {
                         // Check si le rayon de la lumière choisie n'est pas déjà en collision avec un autre objet
                         if (obj != closestObject && obj->getHitDistance(lightRay) < INFINITY) {
                             inShadow = true;
@@ -83,7 +83,7 @@ void RayTracer::Rendering::render(Scene scene)
                     }
 
                     if (!inShadow) {
-                        double ambient = scene.getAmbient();
+                        double ambient = scene->getAmbient();
                         // Diffuse de Lambert
                         double diffuse = std::max(0.0, normal.dot(lightDir));
                         double intensity = ambient + diffuse;

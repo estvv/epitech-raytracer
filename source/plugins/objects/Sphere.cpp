@@ -14,7 +14,7 @@
 // Functions
 extern "C"
 {
-    std::unique_ptr<RayTracer::IObjects3D> createPrimitive(void)
+    std::unique_ptr<RayTracer::IObjects> createPrimitive(void)
     {
         return std::make_unique<RayTracer::Sphere>();
     }
@@ -53,6 +53,22 @@ double RayTracer::Sphere::getRadius(void) const
 RayTracer::Color RayTracer::Sphere::getColor(void) const
 {
     return this->_color;
+}
+
+// Setters
+void RayTracer::Sphere::setCenter(Math::Point3D center)
+{
+    this->_center = center;
+}
+
+void RayTracer::Sphere::setRadius(double radius)
+{
+    this->_radius = radius;
+}
+
+void RayTracer::Sphere::setColor(Color color)
+{
+    this->_color = color;
 }
 
 // Methods
