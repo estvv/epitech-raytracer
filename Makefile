@@ -34,6 +34,7 @@ $(BINARY): $(OBJECTS)
 
 clean:
 	$(RM) $(OBJECTS)
+	$(RM) vgcore.*
 
 fclean: clean
 	$(RM) $(BINARY)

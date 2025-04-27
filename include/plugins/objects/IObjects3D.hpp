@@ -23,8 +23,8 @@ namespace RayTracer
             virtual Color getColor(void) const = 0;
 
             // Methods
-            virtual bool hits(const Ray &ray) const = 0;
             virtual Math::Vector3D normalAt(const Math::Point3D &point) const = 0;
+            virtual double getHitDistance(const Ray &ray) const = 0;
 
         private:
     };

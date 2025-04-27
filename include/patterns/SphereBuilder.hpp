@@ -23,7 +23,7 @@ namespace RayTracer
             // Methods
             SphereBuilder &addColor(const Color &color);
             SphereBuilder &addRadius(double radius);
-            SphereBuilder &addCenter(const RayTracer::Math::Point3D &origin);
+            SphereBuilder &addCenter(const Math::Point3D &origin);
 
             // Builder
             std::shared_ptr<IObjects3D> build(void);
@@ -31,7 +31,7 @@ namespace RayTracer
         private:
             Color _color;
             double _radius;
-            RayTracer::Math::Point3D _origin;
+            Math::Point3D _origin;
             // RayTracer::Objects3DFactory _factory;
     };
 };

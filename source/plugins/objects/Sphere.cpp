@@ -56,19 +56,30 @@ RayTracer::Color RayTracer::Sphere::getColor(void) const
 }
 
 // Methods
-bool RayTracer::Sphere::hits(const RayTracer::Ray &ray) const
-{
-    RayTracer::Math::Vector3D oc = ray.origin() - this->_center;
-    RayTracer::Math::Vector3D d = ray.direction();
-    double a = d.dot(d);
-    double b = 2 * oc.dot(d);
-    double c = oc.dot(oc) - this->_radius * this->_radius;
-    double discriminant = b * b - 4 * a * c;
-
-    return discriminant >= 0;
-}
-
 RayTracer::Math::Vector3D RayTracer::Sphere::normalAt(const RayTracer::Math::Point3D &point) const
 {
     return (point - this->_center).normalized();
+}
+
+double RayTracer::Sphere::getHitDistance(const RayTracer::Ray &ray) const
+{
+    RayTracer::Math::Vector3D oc = ray.getOrigin() - this->_center;
+    double a = ray.getDirection().dot(ray.getDirection());
+    double b = 2.0 * oc.dot(ray.getDirection());
+    double c = oc.dot(oc) - this->_radius * this->_radius;
+    double discriminant = b * b - 4 * a * c;
+
+    if (discriminant < 0) {
+        return INFINITY;
+    } else {
+        double sqrtDiscriminant = std::sqrt(discriminant);
+        double t1 = (-b - sqrtDiscriminant) / (2.0 * a);
+        double t2 = (-b + sqrtDiscriminant) / (2.0 * a);
+
+        if (t1 > EPSILON)
+            return t1;
+        if (t2 > EPSILON)
+            return t2;
+        return INFINITY;
+    }
 }

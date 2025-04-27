@@ -21,6 +21,7 @@ RayTracer::Parser::Parser(const std::string &filepath)
 // Destructors
 RayTracer::Parser::~Parser()
 {
+    this->_cfg.clear();
 }
 
 // Methods
@@ -96,5 +97,13 @@ std::vector<std::shared_ptr<RayTracer::ILights>> RayTracer::Parser::createLights
 
 RayTracer::Scene RayTracer::Parser::createScene(void)
 {
-    return RayTracer::SceneBuilder().addCamera(this->createCamera()).addLights(this->createLights()).addObjects(this->createObjects()).build();
+    const libconfig::Setting &lightsConfig = this->_cfg.lookup("lights");
+
+    return RayTracer::SceneBuilder()
+            .addCamera(this->createCamera())
+            .addLights(this->createLights())
+            .addAmbient(lightsConfig.lookup("ambient"))
+            .addDiffuse(lightsConfig.lookup("diffuse"))
+            .addObjects(this->createObjects())
+            .build();
 }

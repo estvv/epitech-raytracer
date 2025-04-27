@@ -20,15 +20,22 @@ namespace RayTracer
                 // Constructors
                 Point3D();
                 Point3D(double x, double y, double z);
+                Point3D(const Point3D &point);
 
                 // Destructors
                 ~Point3D();
 
                 // Operators
-                Point3D operator+(const Vector3D &vector) const;
+                Point3D &operator=(const Point3D &point);
+
+                bool operator==(const Point3D &point) const;
+                bool operator!=(const Point3D &point) const;
+
                 Vector3D operator+(const Point3D &point) const;
-                Point3D operator-(const Vector3D &vector) const;
                 Vector3D operator-(const Point3D &point) const;
+
+                Point3D operator+(const Vector3D &vector) const;
+                Point3D operator-(const Vector3D &vector) const;
 
                 // Getters
                 double getX(void) const;

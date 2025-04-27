@@ -16,6 +16,9 @@
 #include "IObjects3D.hpp"
 #include "Color.hpp"
 
+// Macros
+#define EPSILON 1e-4
+
 namespace RayTracer
 {
     class Sphere : public virtual IObjects3D
@@ -34,8 +37,8 @@ namespace RayTracer
             Color getColor(void) const;
 
             // Methods
-            bool hits(const Ray &ray) const;
             Math::Vector3D normalAt(const Math::Point3D &point) const;
+            double getHitDistance(const RayTracer::Ray &ray) const;
 
         private:
             Color _color;

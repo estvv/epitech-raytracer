@@ -25,12 +25,12 @@ RayTracer::Ray::~Ray()
 }
 
 // Getters
-RayTracer::Math::Point3D RayTracer::Ray::origin(void) const
+RayTracer::Math::Point3D RayTracer::Ray::getOrigin(void) const
 {
     return this->_origin;
 }
 
-RayTracer::Math::Vector3D RayTracer::Ray::direction(void) const
+RayTracer::Math::Vector3D RayTracer::Ray::getDirection(void) const
 {
     return this->_direction;
 }

@@ -23,7 +23,7 @@ RayTracer::Camera::Camera() : _resolution(1920, 1080)
 
 RayTracer::Camera::Camera(double fov, Math::Point3D origin, Math::Vector3D rotation, Math::Point2D resolution)
 {
-    double aspectRatio = resolution.x() / resolution.y();
+    double aspectRatio = resolution.getX() / resolution.getY();
     double theta = fov * M_PI / 180.0;
     double height = 2.0 * std::tan(theta / 2.0);
     double width = aspectRatio * height;

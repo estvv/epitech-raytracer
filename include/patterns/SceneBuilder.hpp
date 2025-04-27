@@ -26,12 +26,16 @@ namespace RayTracer
             SceneBuilder &addCamera(const Camera &camera);
             SceneBuilder &addObjects(std::vector<std::shared_ptr<IObjects3D>> objects);
             SceneBuilder &addLights(std::vector<std::shared_ptr<ILights>> lights);
+            SceneBuilder &addAmbient(double ambient);
+            SceneBuilder &addDiffuse(double diffuse);
 
             // Builder
             Scene build(void);
 
         private:
             Camera _camera;
+            double _diffuse;
+            double _ambient;
             std::vector<std::shared_ptr<IObjects3D>> _objects;
             std::vector<std::shared_ptr<ILights>> _lights;
     };
