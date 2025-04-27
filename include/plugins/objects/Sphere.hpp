@@ -31,7 +31,7 @@ namespace RayTracer
             double radius(void) const;
 
             // Methods
-            bool hits(const RayTracer::Ray &ray) const;
+        bool hits(const RayTracer::Ray &ray) const;
 
         private:
             Math::Point3D _center;

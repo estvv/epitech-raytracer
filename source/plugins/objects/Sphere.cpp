@@ -12,13 +12,13 @@
 #include <memory>
 
 // Functions
-extern "C"
+/*extern "C"
 {
     std::unique_ptr<RayTracer::IObjects3D> createPrimitive(void)
     {
         return std::make_unique<RayTracer::Sphere>();
     }
-}
+}*/
 
 // Constructors
 RayTracer::Sphere::Sphere()

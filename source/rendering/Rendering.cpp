@@ -7,6 +7,7 @@
 
 #include "Rendering.hpp"
 #include "Sphere.hpp"
+#include "Cylinder.hpp"
 #include <iostream>
 
 // Constructors
