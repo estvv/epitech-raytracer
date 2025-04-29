@@ -19,11 +19,15 @@ namespace RayTracer
         {
             public:
                 // Constructors
-                Rectangle3D() = default;
+                Rectangle3D();
                 Rectangle3D(Point3D origin, Vector3D bottom, Vector3D left);
+                Rectangle3D(const Rectangle3D &rect);
 
                 // Destructors
                 ~Rectangle3D();
+
+                // Operators
+                Rectangle3D &operator=(const Rectangle3D &rect);
 
                 // Methods
                 Point3D pointAt(double u, double v);

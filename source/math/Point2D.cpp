@@ -20,18 +20,42 @@ RayTracer::Math::Point2D::Point2D(double x, double y)
     this->_y = y;
 }
 
+RayTracer::Math::Point2D::Point2D(const Point2D &point)
+{
+    this->_x = point._x;
+    this->_y = point._y;
+}
+
 // Destructors
 RayTracer::Math::Point2D::~Point2D()
 {
 }
 
+// Operators
+RayTracer::Math::Point2D &RayTracer::Math::Point2D::operator=(const Point2D &point)
+{
+    this->_x = point._x;
+    this->_y = point._y;
+    return *this;
+}
+
+bool RayTracer::Math::Point2D::operator==(const Point2D &point) const
+{
+    return this->_x == point._x && this->_y == point._y;
+}
+
+bool RayTracer::Math::Point2D::operator!=(const Point2D &point) const
+{
+    return this->_x != point._x || this->_y != point._y;
+}
+
 // Getters
-double RayTracer::Math::Point2D::x(void) const
+double RayTracer::Math::Point2D::getX(void) const
 {
     return this->_x;
 }
 
-double RayTracer::Math::Point2D::y(void) const
+double RayTracer::Math::Point2D::getY(void) const
 {
     return this->_y;
 }

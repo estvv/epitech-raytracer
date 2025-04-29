@@ -14,7 +14,7 @@
 // Functions
 extern "C"
 {
-    std::unique_ptr<RayTracer::IObjects3D> createPrimitive(void)
+    std::unique_ptr<RayTracer::IObjects> createPrimitive(void)
     {
         return std::make_unique<RayTracer::Sphere>();
     }
@@ -27,8 +27,9 @@ RayTracer::Sphere::Sphere()
     this->_radius = 0;
 }
 
-RayTracer::Sphere::Sphere(RayTracer::Math::Point3D center, double radius)
+RayTracer::Sphere::Sphere(Color color, double radius, Math::Point3D center)
 {
+    this->_color = color;
     this->_center = center;
     this->_radius = radius;
 }
@@ -39,25 +40,62 @@ RayTracer::Sphere::~Sphere()
 }
 
 // Getters
-RayTracer::Math::Point3D RayTracer::Sphere::center(void) const
+RayTracer::Math::Point3D RayTracer::Sphere::getCenter(void) const
 {
     return this->_center;
 }
 
-double RayTracer::Sphere::radius(void) const
+double RayTracer::Sphere::getRadius(void) const
 {
     return this->_radius;
 }
 
-// Methods
-bool RayTracer::Sphere::hits(const RayTracer::Ray &ray) const
+RayTracer::Color RayTracer::Sphere::getColor(void) const
 {
-    RayTracer::Math::Vector3D oc = ray.origin() - this->center();
-    RayTracer::Math::Vector3D d = ray.direction();
-    double a = d.dot(d);
-    double b = 2 * oc.dot(d);
-    double c = oc.dot(oc) - this->radius() * this->radius();
+    return this->_color;
+}
+
+// Setters
+void RayTracer::Sphere::setCenter(Math::Point3D center)
+{
+    this->_center = center;
+}
+
+void RayTracer::Sphere::setRadius(double radius)
+{
+    this->_radius = radius;
+}
+
+void RayTracer::Sphere::setColor(Color color)
+{
+    this->_color = color;
+}
+
+// Methods
+RayTracer::Math::Vector3D RayTracer::Sphere::normalAt(const RayTracer::Math::Point3D &point) const
+{
+    return (point - this->_center).normalized();
+}
+
+double RayTracer::Sphere::getHitDistance(const RayTracer::Ray &ray) const
+{
+    RayTracer::Math::Vector3D oc = ray.getOrigin() - this->_center;
+    double a = ray.getDirection().dot(ray.getDirection());
+    double b = 2.0 * oc.dot(ray.getDirection());
+    double c = oc.dot(oc) - this->_radius * this->_radius;
     double discriminant = b * b - 4 * a * c;
 
-    return discriminant >= 0;
+    if (discriminant < 0) {
+        return INFINITY;
+    } else {
+        double sqrtDiscriminant = std::sqrt(discriminant);
+        double t1 = (-b - sqrtDiscriminant) / (2.0 * a);
+        double t2 = (-b + sqrtDiscriminant) / (2.0 * a);
+
+        if (t1 > EPSILON)
+            return t1;
+        if (t2 > EPSILON)
+            return t2;
+        return INFINITY;
+    }
 }

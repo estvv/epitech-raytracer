@@ -7,11 +7,16 @@
 
 #pragma once
 
+// Libraries
 #include "Scene.hpp"
+
+// Macros
+#define EPSILON 1e-4
 
 namespace RayTracer
 {
-    class Rendering {
+    class Rendering
+    {
         public:
             // Constructors
             Rendering();
@@ -20,7 +25,7 @@ namespace RayTracer
             ~Rendering();
 
             // Methods
-            void render(Scene scene);
+            void render(std::shared_ptr<Scene> scene);
 
         private:
     };

@@ -9,32 +9,45 @@
 
 // Libraries
 #include <cmath>
+#include <vector>
 
 // Headers
 #include "Point3D.hpp"
-#include "IObjects3D.hpp"
+#include "IObjects.hpp"
+#include "Color.hpp"
+
+// Macros
+#define EPSILON 1e-4
 
 namespace RayTracer
 {
-    class Sphere : public virtual IObjects3D
+    class Sphere : public virtual IObjects
     {
         public:
             // Constructors
             Sphere();
-            Sphere(Math::Point3D center, double radius);
+            Sphere(Color color, double radius, Math::Point3D center);
 
             // Destructors
             ~Sphere();
 
             // Getters
-            Math::Point3D center(void) const;
-            double radius(void) const;
+            Math::Point3D getCenter(void) const;
+            double getRadius(void) const;
+            Color getColor(void) const;
+
+            // Setters
+            void setCenter(Math::Point3D center);
+            void setRadius(double radius);
+            void setColor(Color color);
 
             // Methods
-            bool hits(const RayTracer::Ray &ray) const;
+            Math::Vector3D normalAt(const Math::Point3D &point) const;
+            double getHitDistance(const RayTracer::Ray &ray) const;
 
         private:
-            Math::Point3D _center;
+            Color _color;
             double _radius;
+            Math::Point3D _center;
     };
 }

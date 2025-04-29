@@ -12,7 +12,7 @@
 
 // Headers
 #include "Parser.hpp"
-#include "Rendering.hpp"
+#include "Render.hpp"
 
 namespace RayTracer
 {

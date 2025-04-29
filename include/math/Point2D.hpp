@@ -17,13 +17,20 @@ namespace RayTracer
                 // Constructors
                 Point2D();
                 Point2D(double x, double y);
+                Point2D(const Point2D &point);
 
                 // Destructors
                 ~Point2D();
 
+                // Operators
+                Point2D &operator=(const Point2D &point);
+
+                bool operator==(const Point2D &point) const;
+                bool operator!=(const Point2D &point) const;
+
                 // Getters
-                double x(void) const;
-                double y(void) const;
+                double getX(void) const;
+                double getY(void) const;
 
             private:
                 double _x;

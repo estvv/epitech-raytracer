@@ -23,8 +23,8 @@ namespace RayTracer
             ~Ray();
 
             // Getters
-            Math::Point3D origin(void) const;
-            Math::Vector3D direction(void) const;
+            Math::Point3D getOrigin(void) const;
+            Math::Vector3D getDirection(void) const;
 
         private:
             Math::Point3D _origin;
