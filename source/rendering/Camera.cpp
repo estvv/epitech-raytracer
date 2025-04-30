@@ -8,15 +8,14 @@
 // Headers
 #include "Camera.hpp"
 
-// Constructors
-
+// Default Constructor
 RayTracer::Camera::Camera() : _resolution(1920, 1080)
 {
     this->_origin = Math::Point3D(0, 0, 0);
 
-    Math::Vector3D bottom(2, 0, 0);
-    Math::Vector3D left(0, 2, 0);
-    Math::Point3D origin = this->_origin - bottom / 2 - left / 2 + Math::Vector3D(0, 0, -1);
+    Math::Vector3D bottom(0, 0, 2); // 2 units down along Z (top-bottom)
+    Math::Vector3D left(2, 0, 0);   // 2 units left along X (left-right)
+    Math::Point3D origin = this->_origin - bottom / 2 - left / 2 + Math::Vector3D(0, -1, 0); // move 1 unit back in Y
 
     this->_screen = Math::Rectangle3D(origin, bottom, left);
 }
@@ -27,9 +26,11 @@ RayTracer::Camera::Camera(double fov, Math::Point3D origin, Math::Vector3D rotat
     double theta = fov * M_PI / 180.0;
     double height = 2.0 * std::tan(theta / 2.0);
     double width = aspectRatio * height;
-    Math::Vector3D bottom(width, 0, 0);
-    Math::Vector3D left(0, height, 0);
-    Math::Point3D screenOrigin = origin - bottom / 2 - left / 2 + Math::Vector3D(0, 0, -1);
+
+    Math::Vector3D bottom(0, 0, width); // Z is vertical on screen (up/down)
+    Math::Vector3D left(-height, 0, 0);   // X is horizontal on screen (left/right)
+
+    Math::Point3D screenOrigin = origin - bottom / 2 - left / 2 + Math::Vector3D(0, 1, 0); // push forward in -Y
 
     this->_origin = origin;
     this->_rotation = rotation;

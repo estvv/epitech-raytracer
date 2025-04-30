@@ -8,7 +8,6 @@
 #include "Parser.hpp"
 #include "Sphere.hpp"
 #include "Plane.hpp"
-#include "Cylinder.hpp"
 
 // Constructors
 RayTracer::Parser::Parser(const std::string &filepath)
@@ -77,6 +76,28 @@ std::vector<std::shared_ptr<RayTracer::IObjects>> RayTracer::Parser::createObjec
             int z = object.lookup("z");
 
             objects.push_back(RayTracer::SphereBuilder().addColor(Color(r, g, b)).addCenter(RayTracer::Math::Point3D(x, y, z)).addRadius(radius).build());
+        }
+        if (type == "plane") {
+            const libconfig::Setting &color = object.lookup("color");
+            int r = color.lookup("r");
+            int g = color.lookup("g");
+            int b = color.lookup("b");
+
+            RayTracer::Math::Axis axis = RayTracer::Math::Axis::NONE;
+            if (strcmp(object.lookup("axis"), "Z") == 0) {
+                axis = RayTracer::Math::Axis::Z;
+            } else if (strcmp(object.lookup("axis"), "X") == 0)
+                axis = RayTracer::Math::Axis::X;
+            else if (strcmp(object.lookup("axis"), "Y") == 0)
+                axis = RayTracer::Math::Axis::Y;
+
+            double position = object.lookup("position");
+            int x = object.lookup("x");
+            int y = object.lookup("y");
+            int z = object.lookup("z");
+
+            objects.push_back(RayTracer::PlaneBuilder().addColor(Color(r, g, b)).addAxis(axis).addAngle(RayTracer::Math::Point3D(x, y, z)).addPostion(position).build());
+
         }
     }
     return objects;
