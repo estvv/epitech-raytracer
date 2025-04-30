@@ -9,6 +9,7 @@
 
 // Libraries
 #include <libconfig.h++>
+#include <string.h>
 
 // Headers
 #include "Scene.hpp"
@@ -17,6 +18,7 @@
 #include "SceneBuilder.hpp"
 #include "SphereBuilder.hpp"
 #include "CylinderBuilder.hpp"
+#include "PlaneBuilder.hpp"
 #include "CameraBuilder.hpp"
 #include "ILights.hpp"
 #include "Directional.hpp"
