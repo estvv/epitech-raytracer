@@ -7,6 +7,7 @@
 
 #include "Render.hpp"
 #include "Sphere.hpp"
+#include "Cylinder.hpp"
 #include "Color.hpp"
 #include <iostream>
 

@@ -1,0 +1,124 @@
+/*
+** EPITECH PROJECT, 2025
+** raytracer
+** File description:
+** Cylinder
+*/
+
+// Headers
+#include "Cylinder.hpp"
+
+// Libraries
+#include <memory>
+#include <initializer_list>
+#include <iostream>
+
+// Functions
+/*extern "C"
+{
+    std::unique_ptr<RayTracer::IObjects3D> createPrimitive(void)
+    {
+        return std::make_unique<RayTracer::Cylinder>();
+    }
+}*/
+
+// Constructors
+RayTracer::Cylinder::Cylinder()
+{
+    this->_center = RayTracer::Math::Point3D();
+    this->_radius = 0;
+}
+
+RayTracer::Cylinder::Cylinder(Color color, double radius, double height, RayTracer::Math::Point3D center)
+{
+    this->_color = color;
+    this->_radius = radius;
+    this->_height = height;
+    this->_center = center;
+}
+
+// Destructors
+RayTracer::Cylinder::~Cylinder()
+{
+}
+
+// Getters
+RayTracer::Math::Point3D RayTracer::Cylinder::center(void) const
+{
+    return this->_center;
+}
+
+double RayTracer::Cylinder::radius(void) const
+{
+    return this->_radius;
+}
+
+double RayTracer::Cylinder::height(void) const
+{
+    return this->_height;
+}
+
+RayTracer::Color RayTracer::Cylinder::getColor(void) const
+{
+    return this->_color;
+}
+
+// Methods
+RayTracer::Math::Vector3D RayTracer::Cylinder::normalAt(const RayTracer::Math::Point3D &point) const
+{
+    return (point - this->_center).normalized();
+}
+
+double RayTracer::Cylinder::getHitDistance(const RayTracer::Ray &ray) const
+{
+    RayTracer::Math::Vector3D oc = ray.getOrigin() - this->center();
+    RayTracer::Math::Vector3D d = ray.getDirection();
+    double a = d.getX() * d.getX() + d.getZ() * d.getZ();
+    double b = 2 * (oc.getX() * d.getX() + oc.getZ() * d.getZ());
+    double c = oc.getX() * oc.getX() + oc.getZ() * oc.getZ() - this->_radius * this->_radius;
+    double discriminant = b * b - 4 * a * c;
+    double y0 = this->_center.getY() - (this->_height / 2);
+    double y1 = this->_center.getY() + (this->_height / 2);
+
+    // --- Check side hits
+    if (discriminant >= 0) {
+        double sqrt_disc = std::sqrt(discriminant);
+        double t0 = (-b - sqrt_disc) / (2 * a);
+        double t1 = (-b + sqrt_disc) / (2 * a);
+
+        for (double t : {t0, t1}) {
+            if (t < 0) continue;
+            double y = ray.getOrigin().getY() + t * d.getY();
+            if (y >= y0 && y <= y1)
+                return true;
+        }
+    }
+
+    // --- Check bottom cap
+    if (std::abs(d.getY()) > 1e-6) { // avoid division by 0
+        double t_cap = (y0 - ray.getOrigin().getY()) / d.getY();
+        if (t_cap >= 0) {
+            double x = ray.getOrigin().getX() + t_cap * d.getX();
+            double z = ray.getOrigin().getZ() + t_cap * d.getZ();
+            double dx = x - this->_center.getX();
+            double dz = z - this->_center.getZ();
+            if ((dx * dx + dz * dz) <= this->_radius * this->_radius)
+                return true;
+        }
+    }
+
+    // --- Check top cap
+    if (std::abs(d.getY()) > 1e-6) {
+        double t_cap = (y1 - ray.getOrigin().getY()) / d.getY();
+        if (t_cap >= 0) {
+            double x = ray.getOrigin().getX() + t_cap * d.getX();
+            double z = ray.getOrigin().getZ() + t_cap * d.getZ();
+            double dx = x - this->_center.getX();
+            double dz = z - this-> _center.getZ();
+            if ((dx * dx + dz * dz) <= this->_radius * this->_radius)
+                return true;
+        }
+    }
+
+    return false;
+}

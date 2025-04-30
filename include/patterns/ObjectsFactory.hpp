@@ -16,6 +16,7 @@
 // Headers
 #include "IObjects.hpp"
 #include "Sphere.hpp"
+#include "Cylinder.hpp"
 
 namespace RayTracer
 {
@@ -30,8 +31,9 @@ namespace RayTracer
 
         private:
             // Factory
-            static std::shared_ptr<IObjects> createSphere(void);
 
+            static std::shared_ptr<IObjects> createSphere(void);
+            static std::shared_ptr<IObjects> createCylinder(void);
             std::map<std::string, std::function<std::shared_ptr<IObjects> (void)>> _factory;
     };
 }

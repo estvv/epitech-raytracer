@@ -7,6 +7,7 @@
 
 #include "Parser.hpp"
 #include "Sphere.hpp"
+#include "Cylinder.hpp"
 
 // Constructors
 RayTracer::Parser::Parser(const std::string &filepath)
@@ -75,6 +76,23 @@ std::vector<std::shared_ptr<RayTracer::IObjects>> RayTracer::Parser::createObjec
             int z = object.lookup("z");
 
             objects.push_back(RayTracer::SphereBuilder().addColor(Color(r, g, b)).addCenter(RayTracer::Math::Point3D(x, y, z)).addRadius(radius).build());
+        }
+
+        if (type == "cylinder") {
+            const libconfig::Setting &color = object.lookup("color");
+            int r = color.lookup("r");
+            int g = color.lookup("g");
+            int b = color.lookup("b");
+
+            double radius = object.lookup("r");
+            double height = object.lookup("h");
+
+
+            int x = object.lookup("x");
+            int y = object.lookup("y");
+            int z = object.lookup("z");
+
+            objects.push_back(RayTracer::CylinderBuilder().addColor(Color(r, g, b)).addCenter(RayTracer::Math::Point3D(x, y, z)).addRadius(radius).addHeight(height).build());
         }
     }
     return objects;

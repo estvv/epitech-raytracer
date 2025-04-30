@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** raytracer
 ** File description:
-** ObjectsFactory
+** Objects3DFactory
 */
 
 #include "ObjectsFactory.hpp"
@@ -11,6 +11,7 @@
 RayTracer::ObjectsFactory::ObjectsFactory()
 {
     this->_factory["sphere"] = &ObjectsFactory::createSphere;
+    this->_factory["cylinder"] = &ObjectsFactory::createCylinder;
 }
 
 // Methods
@@ -23,4 +24,9 @@ std::shared_ptr<RayTracer::IObjects> RayTracer::ObjectsFactory::createObject(con
 std::shared_ptr<RayTracer::IObjects> RayTracer::ObjectsFactory::createSphere(void)
 {
     return std::make_shared<RayTracer::Sphere>();
+}
+
+std::shared_ptr<RayTracer::IObjects> RayTracer::ObjectsFactory::createCylinder(void)
+{
+    return std::make_shared<RayTracer::Cylinder>();
 }
