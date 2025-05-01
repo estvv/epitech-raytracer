@@ -14,7 +14,7 @@ RayTracer::Camera::Camera() : _resolution(1920, 1080)
     this->_origin = Math::Point3D(0, 0, 0);
 
     Math::Vector3D bottom(0, 0, 2); // 2 units down along Z (top-bottom)
-    Math::Vector3D left(2, 0, 0);   // 2 units left along X (left-right)
+    Math::Vector3D left(2, 0, 0);   // 2 units right along X (left-right)
     Math::Point3D origin = this->_origin - bottom / 2 - left / 2 + Math::Vector3D(0, -1, 0); // move 1 unit back in Y
 
     this->_screen = Math::Rectangle3D(origin, bottom, left);
