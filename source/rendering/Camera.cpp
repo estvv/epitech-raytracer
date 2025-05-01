@@ -27,8 +27,8 @@ RayTracer::Camera::Camera(double fov, Math::Point3D origin, Math::Vector3D rotat
     double height = 2.0 * std::tan(theta / 2.0);
     double width = aspectRatio * height;
 
-    Math::Vector3D bottom(0, 0, width); // Z is vertical on screen (up/down)
-    Math::Vector3D left(-height, 0, 0);   // X is horizontal on screen (left/right)
+    Math::Vector3D bottom(width, 0, 0); // X is horizontal on screen (left/right)
+    Math::Vector3D left(0, 0, -height);   // Z is vertical on screen (up/down)
 
     Math::Point3D screenOrigin = origin - bottom / 2 - left / 2 + Math::Vector3D(0, 1, 0); // push forward in -Y
 

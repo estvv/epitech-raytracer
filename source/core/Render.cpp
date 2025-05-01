@@ -47,7 +47,7 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene)
         for (double x = 0; x < cam->resolution().getX(); x++) {
             u = x / cam->resolution().getX();
             v = y / cam->resolution().getY();
-            ray = cam->ray(v, u);
+            ray = cam->ray(u, v);
             closestObject = nullptr;
             closestDistance = INFINITY;
 
