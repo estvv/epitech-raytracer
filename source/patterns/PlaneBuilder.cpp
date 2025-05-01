@@ -41,4 +41,3 @@ std::shared_ptr<RayTracer::IObjects> RayTracer::PlaneBuilder::build(void)
 {
     return std::make_shared<RayTracer::Plane>(this->_color, this->_axis, this->_angle, this->_position);
 }
-

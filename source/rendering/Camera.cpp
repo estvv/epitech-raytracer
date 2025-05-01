@@ -9,7 +9,6 @@
 #include "Camera.hpp"
 
 // Constructors
-
 RayTracer::Camera::Camera() : _resolution(1920, 1080)
 {
     this->_origin = Math::Point3D(0, 0, 0);

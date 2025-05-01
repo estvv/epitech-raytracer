@@ -16,9 +16,6 @@
 #include "IObjects.hpp"
 #include "Color.hpp"
 
-// Macros
-#define EPSILON 1e-4
-
 namespace RayTracer
 {
     class Cylinder : public virtual IObjects

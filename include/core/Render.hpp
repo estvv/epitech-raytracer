@@ -10,9 +10,6 @@
 // Libraries
 #include "Scene.hpp"
 
-// Macros
-#define EPSILON 1e-4
-
 namespace RayTracer
 {
     class Rendering

@@ -8,7 +8,7 @@
 #include "Core.hpp"
 
 // Constructors
-RayTracer::Core::Core(const std::string &filepath) : _parser(filepath)
+RayTracer::Core::Core(const std::string &filepath) : _filepath(filepath)
 {
 }
 
@@ -19,6 +19,19 @@ RayTracer::Core::~Core()
 
 int RayTracer::Core::process(void)
 {
-    this->_render.render(this->_parser.createScene());
+    std::shared_ptr<Scene> scene;
+
+    try {
+        RayTracer::Parsing::Parser parser(this->_filepath);
+
+        scene = parser.createScene();
+    } catch (const RayTracer::Errors::ParsingError &e) {
+        std::cerr << e.what() << std::endl;
+        return 84;
+    } catch (const RayTracer::Errors::ConfigError &e) {
+        std::cerr << e.what() << std::endl;
+        return 84;
+    }
+    this->_render.render(scene);
     return 0;
 }

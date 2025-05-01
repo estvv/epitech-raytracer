@@ -8,22 +8,24 @@
 // Headers
 #include "Errors.hpp"
 
-// Constructors
-Errors::Errors(const std::string &error) : _errorMessage(error)
+// Parsing errors
+RayTracer::Errors::ParsingError::ParsingError(const std::string &msg): std::runtime_error("ParsingError: " + msg)
 {
 }
 
-Errors::Errors(const char *error) : _errorMessage(error)
+RayTracer::Errors::FileNotFound::FileNotFound(const std::string &filepath) : ParsingError("File Not Found: " + filepath)
 {
 }
 
-// Destructors
-Errors::~Errors()
+// Config errors
+RayTracer::Errors::ConfigError::ConfigError(const std::string &msg): std::runtime_error("ConfigError: " + msg)
 {
 }
 
-// Methods
-const char *Errors::what() const throw()
+RayTracer::Errors::MissingAttributeError::MissingAttributeError(const std::string &attribute) : ParsingError("Missing attribute: '" + attribute + "'.")
 {
-    return this->_errorMessage.c_str();
+}
+
+RayTracer::Errors::BadTypeError::BadTypeError(const std::string &attribute, const std::string &expectedType) : ParsingError("Bad type for attribute '" + attribute + "' (expected: " + expectedType + ").")
+{
 }
