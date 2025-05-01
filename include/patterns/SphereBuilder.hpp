@@ -23,7 +23,7 @@ namespace RayTracer
             SphereBuilder &addCenter(const Math::Point3D &center);
 
             // Builder
-            std::shared_ptr<IObjects> build(void);
+            std::shared_ptr<IPrimitives> build(void);
 
         private:
             Color _color;

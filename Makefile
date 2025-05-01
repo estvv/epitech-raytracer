@@ -6,39 +6,55 @@
 ##
 
 # COMPILER
-CXX	=	g++
+CXX =	g++
+AR	=	ar
 
 # EXECUTABLE
-BINARY	=	raytracer
+NAME		=	raytracer
+LIB_NAME	=	lib.a
 
-# DIRECTORIES
-INCLUDE_DIR	=	include
+# HEADERS
+INCLUDE_DIR 	=	include
+INCLUDES		=	$(addprefix -I, $(shell find $(INCLUDE_DIR) -type d))
+
+# SOURCE
 SRC_DIR		=	source
+SRCS		=	$(shell find $(SRC_DIR) -name "*.cpp")
+OBJS		=	$(SRCS:.cpp=.o)
 
-# INCLUDE FILES
-INCLUDE_FLAGS	=	$(addprefix -I, $(shell find $(INCLUDE_DIR) -type d))
+# LIBRARY
+LIB_DIRS		=	$(SRC_DIR)/utils $(SRC_DIR)/patterns $(SRC_DIR)/math
+LIB_SRCS		=	$(shell find $(LIB_DIRS) -name '*.cpp')
+LIB_OBJS		=	$(LIB_SRCS:.cpp=.o)
 
-# SOURCE FILES
-SRC_FILES		=	$(shell find $(SRC_DIR) -name "*.cpp" -not -path "$(PLUGINS_DIR)/*")
-
-# OBJECTS FILES
-OBJECTS		=	$(SRC_FILES:.cpp=.o)
+# PLUGINS
+PLUGINS_IN_DIR	=	source/plugins
+PLUGINS_OUT_DIR =	plugins
+PLUGIN_SRCS	=	$(notdir $(basename $($(shell find $(PLUGINS_IN_DIR) -name "*.cpp"))))
+PLUGINS_OBJS	=	$(addprefix $(PLUGINS_OUT_DIR)/,$(addsuffix .so,$(PLUGIN_SRCS)))
 
 # FLAGS
-CXXFLAGS	=	$(INCLUDE_FLAGS) -lconfig++ -Wall -Werror -Wextra -W -fPIC -g3
+CXXFLAGS	=	$(INCLUDES) -lconfig++ -Wall -Werror -Wextra -fPIC -g3
 
-all: $(BINARY)
+all:	$(NAME) $(PLUGINS_OBJS) $(LIB_NAME)
 
-$(BINARY): $(OBJECTS)
+$(NAME):	$(OBJS)
 	$(CXX) $(CXXFLAGS) -o $@ $^
 
+$(LIB_NAME):	$(LIB_OBJS)
+	$(AR) rcs $@ $^
+
+$(PLUGINS_OUT_DIR)/%.so:
+	$(CXX) $(CXXFLAGS) -shared -o $@ $(filter %/$*.cpp,$(PLUGINS_SRC)) $(LIB_NAME)
+
 clean:
-	$(RM) $(OBJECTS)
-	$(RM) vgcore.*
+	$(RM) $(OBJS)
+	$(RM) $(PLUGINS_OBJS)
+	$(RM) $(LIB_NAME)
 
-fclean: clean
-	$(RM) $(BINARY)
+fclean:	clean
+	$(RM) $(NAME)
 
-re: fclean all
+re:	fclean all
 
-.PHONY: all clean fclean re run
+.PHONY:	all clean fclean re

@@ -14,13 +14,13 @@
 #include <iostream>
 
 // Functions
-/*extern "C"
-{
-    std::unique_ptr<RayTracer::IObjects3D> createPrimitive(void)
-    {
-        return std::make_unique<RayTracer::Cylinder>();
-    }
-}*/
+// extern "C"
+// {
+//     std::shared_ptr<RayTracer::IPrimitives> createPrimitive(void)
+//     {
+//         return std::make_shared<RayTracer::Cylinder>();
+//     }
+// }
 
 // Constructors
 RayTracer::Cylinder::Cylinder()

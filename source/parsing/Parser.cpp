@@ -37,10 +37,11 @@ std::shared_ptr<RayTracer::Camera> RayTracer::Parsing::Parser::createCamera(void
             .build();
 }
 
-std::vector<std::shared_ptr<RayTracer::IObjects>> RayTracer::Parsing::Parser::createObjects(void)
+std::vector<std::shared_ptr<RayTracer::IPrimitives>> RayTracer::Parsing::Parser::createObjects(void)
 {
-    Object objectsConfig = this->_root.get("objects");
-    std::vector<std::shared_ptr<RayTracer::IObjects>> objects;
+    Object objectsConfig = this->_root.get("primitives");
+    std::vector<std::shared_ptr<RayTracer::IPrimitives>> objects;
+    // RayTracer::PluginsLoader loader();
 
     for (int i = 0; i < objectsConfig.length(); i++) {
         Object object = objectsConfig.get()[i];

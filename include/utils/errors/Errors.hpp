@@ -49,5 +49,11 @@ namespace RayTracer
             public:
                 BadTypeError(const std::string &attribute, const std::string &expectedType);
         };
+
+        class PluginError : public std::runtime_error
+        {
+            public:
+                PluginError(const std::string &msg);
+        };
     }
 }

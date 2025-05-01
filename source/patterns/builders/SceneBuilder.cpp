@@ -14,7 +14,7 @@ RayTracer::SceneBuilder &RayTracer::SceneBuilder::addCamera(const std::shared_pt
     return *this;
 }
 
-RayTracer::SceneBuilder &RayTracer::SceneBuilder::addObjects(std::vector<std::shared_ptr<RayTracer::IObjects>> objects)
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addObjects(std::vector<std::shared_ptr<RayTracer::IPrimitives>> objects)
 {
     this->_objects = objects;
     return *this;

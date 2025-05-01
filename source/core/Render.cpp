@@ -10,6 +10,7 @@
 #include "Cylinder.hpp"
 #include "Color.hpp"
 #include <iostream>
+#include <fstream>
 
 // Constructors
 RayTracer::Rendering::Rendering()
@@ -21,27 +22,28 @@ RayTracer::Rendering::~Rendering()
 {
 }
 
-void write_color(RayTracer::Color color)
+void write_color(std::ofstream &ofs, RayTracer::Color color)
 {
     color.clamp();
     int r = static_cast<int>(color.getRed());
     int g = static_cast<int>(color.getGreen());
     int b = static_cast<int>(color.getBlue());
 
-    std::cout << r << " " << g << " " << b << std::endl;
+    ofs << r << " " << g << " " << b << std::endl;
 }
 
-void RayTracer::Rendering::render(std::shared_ptr<Scene> scene)
+void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::string &filepath)
 {
+    std::ofstream ofs(filepath);
     std::shared_ptr<RayTracer::Camera> cam = scene->getCamera();
     std::vector<std::shared_ptr<RayTracer::ILights>> lights = scene->getLights();
-    std::shared_ptr<RayTracer::IObjects> closestObject = nullptr;
+    std::shared_ptr<RayTracer::IPrimitives> closestObject = nullptr;
     double closestDistance = INFINITY;
     RayTracer::Ray ray;
     double u = 0;
     double v = 0;
 
-    std::cout << "P3" << std::endl << cam->resolution().getX() << " " << cam->resolution().getY() << std::endl << "255" << std::endl;
+    ofs << "P3" << std::endl << cam->resolution().getX() << " " << cam->resolution().getY() << std::endl << "255" << std::endl;
 
     for (double y = 0; y < cam->resolution().getY(); y++) {
         for (double x = 0; x < cam->resolution().getX(); x++) {
@@ -94,12 +96,12 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene)
                     }
                 }
 
-                write_color(finalColor);
+                write_color(ofs, finalColor);
             } else {
                 // Formule pr le ciel
                 double a = 0.5 * (v + 1);
 
-                write_color((RayTracer::Color(1, 1, 1) * (1 - a) + RayTracer::Color(0.5, 0.7, 1) * a) * 255);
+                write_color(ofs, (RayTracer::Color(1, 1, 1) * (1 - a) + RayTracer::Color(0.5, 0.7, 1) * a) * 255);
             }
         }
     }

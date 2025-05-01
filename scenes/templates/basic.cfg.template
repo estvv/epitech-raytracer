@@ -13,7 +13,7 @@ scene:
 # Camera settings
 camera:
 {
-    @include "utils/camera/basic_camera.cfg"
+    @include "utils/camera/camera.cfg"
     # Overwrite possibility
     # fov = 80.0
 }
@@ -59,8 +59,8 @@ materials:
     }
 )
 
-# Objects list
-objects:
+# Primitives list
+primitives:
 (
     {
         type = "sphere",

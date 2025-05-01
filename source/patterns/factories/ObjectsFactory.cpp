@@ -15,18 +15,18 @@ RayTracer::ObjectsFactory::ObjectsFactory()
 }
 
 // Methods
-std::shared_ptr<RayTracer::IObjects> RayTracer::ObjectsFactory::createObject(const std::string &type)
+std::shared_ptr<RayTracer::IPrimitives> RayTracer::ObjectsFactory::createObject(const std::string &type)
 {
     return this->_factory.find(type)->second();
 }
 
 // Factory
-std::shared_ptr<RayTracer::IObjects> RayTracer::ObjectsFactory::createSphere(void)
+std::shared_ptr<RayTracer::IPrimitives> RayTracer::ObjectsFactory::createSphere(void)
 {
     return std::make_shared<RayTracer::Sphere>();
 }
 
-std::shared_ptr<RayTracer::IObjects> RayTracer::ObjectsFactory::createCylinder(void)
+std::shared_ptr<RayTracer::IPrimitives> RayTracer::ObjectsFactory::createCylinder(void)
 {
     return std::make_shared<RayTracer::Cylinder>();
 }

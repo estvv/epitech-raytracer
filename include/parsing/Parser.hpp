@@ -17,19 +17,23 @@
 #include "Camera.hpp"
 #include "Errors.hpp"
 
+// Config
+#include "Root.hpp"
+#include "Object.hpp"
+
 // Builders
 #include "SceneBuilder.hpp"
 #include "SphereBuilder.hpp"
 #include "CylinderBuilder.hpp"
-// #include "PlaneBuilder.hpp"
+#include "PlaneBuilder.hpp"
 #include "CameraBuilder.hpp"
+
 #include "Sphere.hpp"
 #include "Plane.hpp"
 #include "Cylinder.hpp"
-#include "ILights.hpp"
 #include "Directional.hpp"
-#include "Root.hpp"
-#include "Object.hpp"
+
+#include "PluginsLoader.hpp"
 
 namespace RayTracer
 {
@@ -47,7 +51,7 @@ namespace RayTracer
                 // Methods
                 std::shared_ptr<RayTracer::Scene> createScene(void);
                 std::shared_ptr<RayTracer::Camera> createCamera(void);
-                std::vector<std::shared_ptr<RayTracer::IObjects>> createObjects(void);
+                std::vector<std::shared_ptr<RayTracer::IPrimitives>> createObjects(void);
                 std::vector<std::shared_ptr<RayTracer::ILights>> createLights(void);
 
             private:

@@ -27,7 +27,7 @@ RayTracer::SphereBuilder &RayTracer::SphereBuilder::addRadius(double radius)
 }
 
 // Builder
-std::shared_ptr<RayTracer::IObjects> RayTracer::SphereBuilder::build(void)
+std::shared_ptr<RayTracer::IPrimitives> RayTracer::SphereBuilder::build(void)
 {
     std::shared_ptr<Sphere> sphere = std::dynamic_pointer_cast<Sphere>(this->_factory.createObject("sphere"));
 

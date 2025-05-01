@@ -7,9 +7,12 @@
 
 #pragma once
 
-#include "Point3D.hpp"
+// Libraries
+#include <memory>
 
+// Headers
 #include "ILights.hpp"
+#include "Point3D.hpp"
 
 namespace RayTracer
 {

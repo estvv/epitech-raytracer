@@ -13,12 +13,12 @@
 
 // Headers
 #include "Point3D.hpp"
-#include "IObjects.hpp"
+#include "IPrimitives.hpp"
 #include "Color.hpp"
 
 namespace RayTracer
 {
-    class Cylinder : public virtual IObjects
+    class Cylinder : public virtual IPrimitives
     {
         public:
             // Constructors

@@ -37,7 +37,7 @@ RayTracer::PlaneBuilder &RayTracer::PlaneBuilder::addPostion(double position)
     return *this;
 }
 
-std::shared_ptr<RayTracer::IObjects> RayTracer::PlaneBuilder::build(void)
+std::shared_ptr<RayTracer::IPrimitives> RayTracer::PlaneBuilder::build(void)
 {
     return std::make_shared<RayTracer::Plane>(this->_color, this->_axis, this->_angle, this->_position);
 }

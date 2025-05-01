@@ -27,7 +27,7 @@ namespace RayTracer
             PlaneBuilder &addPostion(double position);
 
             // Builder
-            std::shared_ptr<IObjects> build(void);
+            std::shared_ptr<IPrimitives> build(void);
 
         private:
             Color _color;

@@ -22,7 +22,7 @@ namespace RayTracer
             ~Rendering();
 
             // Methods
-            void render(std::shared_ptr<Scene> scene);
+            void render(std::shared_ptr<Scene> scene, const std::string &filepath);
 
         private:
     };

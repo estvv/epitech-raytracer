@@ -13,7 +13,7 @@
 
 // Headers
 #include "Point3D.hpp"
-#include "IObjects.hpp"
+#include "IPrimitives.hpp"
 #include "Color.hpp"
 
 // Macros
@@ -21,7 +21,7 @@
 
 namespace RayTracer
 {
-    class Sphere : public virtual IObjects
+    class Sphere : public virtual IPrimitives
     {
         public:
             // Constructors

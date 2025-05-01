@@ -5,7 +5,17 @@
 ** Directional
 */
 
+// Headers
 #include "Directional.hpp"
+
+// Functions
+// extern "C"
+// {
+//     std::shared_ptr<RayTracer::ILights> createLight(void)
+//     {
+//         return std::make_shared<RayTracer::Directional>();
+//     }
+// }
 
 // Constructors
 RayTracer::Directional::Directional()

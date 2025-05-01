@@ -17,6 +17,17 @@ RayTracer::Core::~Core()
 {
 }
 
+// Functions
+std::string getOutputFile(const std::string &cfg)
+{
+    std::filesystem::path input(cfg);
+    std::filesystem::path outputDir = "./screenshots";
+    std::filesystem::path filename = input.stem();
+
+    return (outputDir / (filename.string() + ".ppm")).string();
+}
+
+// Methods
 int RayTracer::Core::process(void)
 {
     std::shared_ptr<Scene> scene;
@@ -32,6 +43,6 @@ int RayTracer::Core::process(void)
         std::cerr << e.what() << std::endl;
         return 84;
     }
-    this->_render.render(scene);
+    this->_render.render(scene, getOutputFile(this->_filepath));
     return 0;
 }

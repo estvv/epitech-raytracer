@@ -38,7 +38,7 @@ RayTracer::CylinderBuilder &RayTracer::CylinderBuilder::addHeight(double height)
 }
 
 // Builder
-std::shared_ptr<RayTracer::IObjects> RayTracer::CylinderBuilder::build(void)
+std::shared_ptr<RayTracer::IPrimitives> RayTracer::CylinderBuilder::build(void)
 {
     return  std::make_shared<RayTracer::Cylinder>(this->_color, this->_radius, this->_height, this->_origin);
 }

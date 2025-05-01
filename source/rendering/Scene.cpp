@@ -9,7 +9,7 @@
 #include "ILights.hpp"
 
 // Constructors
-RayTracer::Scene::Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_ptr<RayTracer::IObjects>> objects, std::vector<std::shared_ptr<RayTracer::ILights>> lights, double ambient, double diffuse)
+RayTracer::Scene::Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_ptr<RayTracer::IPrimitives>> objects, std::vector<std::shared_ptr<RayTracer::ILights>> lights, double ambient, double diffuse)
 {
     this->_camera = camera;
     this->_objects = objects;
@@ -41,7 +41,7 @@ std::shared_ptr<RayTracer::Camera> RayTracer::Scene::getCamera(void) const
     return this->_camera;
 }
 
-std::vector<std::shared_ptr<RayTracer::IObjects>> RayTracer::Scene::getObjects(void) const
+std::vector<std::shared_ptr<RayTracer::IPrimitives>> RayTracer::Scene::getObjects(void) const
 {
     return this->_objects;
 }

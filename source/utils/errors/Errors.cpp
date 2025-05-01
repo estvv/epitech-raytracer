@@ -29,3 +29,7 @@ RayTracer::Errors::MissingAttributeError::MissingAttributeError(const std::strin
 RayTracer::Errors::BadTypeError::BadTypeError(const std::string &attribute, const std::string &expectedType) : ParsingError("Bad type for attribute '" + attribute + "' (expected: " + expectedType + ").")
 {
 }
+
+RayTracer::Errors::PluginError::PluginError(const std::string &msg) : std::runtime_error("Plugin error: " + msg)
+{
+}
