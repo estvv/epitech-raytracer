@@ -14,13 +14,13 @@ RayTracer::SceneBuilder &RayTracer::SceneBuilder::addCamera(const std::shared_pt
     return *this;
 }
 
-RayTracer::SceneBuilder &RayTracer::SceneBuilder::addObjects(std::vector<std::shared_ptr<RayTracer::IPrimitives>> objects)
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addObjects(std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::IPrimitives>>> objects)
 {
     this->_objects = objects;
     return *this;
 }
 
-RayTracer::SceneBuilder &RayTracer::SceneBuilder::addLights(std::vector<std::shared_ptr<RayTracer::ILights>> lights)
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addLights(std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::ILights>>> lights)
 {
     this->_lights = lights;
     return *this;

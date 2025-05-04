@@ -7,8 +7,12 @@
 
 #pragma once
 
+// Libraries
+#include <ostream>
+
 // Headers
 #include "Vector3D.hpp"
+
 
 namespace RayTracer
 {
@@ -48,4 +52,7 @@ namespace RayTracer
                 double _z;
         };
     };
+
+    // Functions
+    std::ostream &operator<<(std::ostream &os, const Math::Point3D &point);
 };

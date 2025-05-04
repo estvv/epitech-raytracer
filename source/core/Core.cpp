@@ -42,6 +42,9 @@ int RayTracer::Core::process(void)
     } catch (const RayTracer::Errors::ConfigError &e) {
         std::cerr << e.what() << std::endl;
         return 84;
+    } catch (const RayTracer::Errors::PluginError &e) {
+        std::cerr << e.what() << std::endl;
+        return 84;
     }
     this->_render.render(scene, getOutputFile(this->_filepath));
     return 0;

@@ -10,15 +10,19 @@
 // Libraries
 #include <memory>
 #include <iostream>
+
+// Headers
 #include "Errors.hpp"
 
 // Methods
 template<class T>
 std::shared_ptr<T> RayTracer::PluginsLoader::getInstance(const std::string &name)
 {
-    auto my_func = reinterpret_cast<std::unique_ptr<T>(*)()>(dlsym(this->_content.get(), name.c_str()));
+    std::shared_ptr<T>(*my_func)();
+
+    my_func = reinterpret_cast<std::shared_ptr<T>(*)()>(dlsym(this->_content.get(), name.c_str()));
 
     if (!my_func)
-        throw RayTracer::Errors::PluginError(std::string(this->_filename) + ": is not a correct plugin.");
+        throw RayTracer::Errors::PluginError(dlerror());
     return my_func();
 }

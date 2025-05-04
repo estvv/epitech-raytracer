@@ -5,6 +5,7 @@
 ** Parser
 */
 
+// Headers
 #include "Parser.hpp"
 
 // Constructors
@@ -31,45 +32,52 @@ std::shared_ptr<RayTracer::Camera> RayTracer::Parsing::Parser::createCamera(void
 
     return RayTracer::CameraBuilder()
             .addFOV(camera.get("fov"))
-            .addOrigin(camera.get("position").asPoint3D("x", "y", "z"))
-            .addRotation(camera.get("rotation").asVector3D("x", "y", "z"))
+            .addOrigin(camera.get("position").asPoint3D())
+            .addRotation(camera.get("rotation").asVector3D())
             .addResolution(camera.get("resolution").asPoint2D("width", "height"))
             .build();
 }
 
-std::vector<std::shared_ptr<RayTracer::IPrimitives>> RayTracer::Parsing::Parser::createObjects(void)
+std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::IPrimitives>>> RayTracer::Parsing::Parser::createObjects(void)
 {
     Object objectsConfig = this->_root.get("primitives");
-    std::vector<std::shared_ptr<RayTracer::IPrimitives>> objects;
-    // RayTracer::PluginsLoader loader();
+    std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::IPrimitives>>> objects;
 
     for (int i = 0; i < objectsConfig.length(); i++) {
         Object object = objectsConfig.get()[i];
         std::string type = object.get("type");
+        RayTracer::PluginsLoader loader("./plugins/" + type + ".so");
+        std::shared_ptr<IPrimitives> primitive = loader.getInstance<RayTracer::IPrimitives>("createPrimitive");
 
-        if (type == "sphere") {
-            objects.push_back(RayTracer::SphereBuilder()
-                            .addColor(object.get("color").asColor("r", "g", "b"))
-                            .addCenter(object.get("position").asPoint3D("x", "y", "z"))
-                            .addRadius(object.get("radius"))
-                            .build());
+        for (auto &[key, val] : object.asGroup()) {
+            if (key == "material" || key == "type")
+                continue;
+            if (!primitive->setAttribute(key, val))
+                throw RayTracer::Errors::PluginError("Can't set: " + key);
         }
+        objects.push_back(std::make_tuple(std::make_shared<RayTracer::PluginsLoader>(loader), primitive));
     }
     return objects;
 }
 
-std::vector<std::shared_ptr<RayTracer::ILights>> RayTracer::Parsing::Parser::createLights(void)
+std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::ILights>>> RayTracer::Parsing::Parser::createLights(void)
 {
     Object lightsConfig = this->_root.get("lights");
-    std::vector<std::shared_ptr<RayTracer::ILights>> lights;
+    std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::ILights>>> lights;
 
     for (int i = 0; i < lightsConfig.length(); i++) {
         Object light = lightsConfig.get()[i];
         std::string type = light.get("type");
+        RayTracer::PluginsLoader loader("./plugins/" + type + ".so");
+        std::shared_ptr<ILights> lightObj = loader.getInstance<RayTracer::ILights>("createLight");
 
-        if (type == "directional") {
-            lights.push_back(std::make_shared<RayTracer::Directional>(light.get("direction").asPoint3D("x", "y", "z"), light.get("color").asColor("r", "g", "b")));
+        for (auto &[key, val] : light.asGroup()) {
+            if (key == "type" || key == "intensity")
+                continue;
+            if (!lightObj->setAttribute(key, val))
+                throw RayTracer::Errors::PluginError("Can't set: " + key);
         }
+        lights.push_back(std::make_tuple(std::make_shared<RayTracer::PluginsLoader>(loader), lightObj));
     }
     return lights;
 }

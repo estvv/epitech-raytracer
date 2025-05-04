@@ -5,12 +5,8 @@
 ** Rendering
 */
 
+// Headers
 #include "Render.hpp"
-#include "Sphere.hpp"
-#include "Cylinder.hpp"
-#include "Color.hpp"
-#include <iostream>
-#include <fstream>
 
 // Constructors
 RayTracer::Rendering::Rendering()
@@ -36,13 +32,14 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::strin
 {
     std::ofstream ofs(filepath);
     std::shared_ptr<RayTracer::Camera> cam = scene->getCamera();
-    std::vector<std::shared_ptr<RayTracer::ILights>> lights = scene->getLights();
-    std::shared_ptr<RayTracer::IPrimitives> closestObject = nullptr;
+    std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::ILights>>> lights = scene->getLights();
+    std::shared_ptr<RayTracer::IPrimitives> closestPrim = nullptr;
     double closestDistance = INFINITY;
     RayTracer::Ray ray;
     double u = 0;
     double v = 0;
 
+    Logger::debug("Rendering [" + Logger::coloring("0%", MY_ORANGE) + "]");
     ofs << "P3" << std::endl << cam->resolution().getX() << " " << cam->resolution().getY() << std::endl << "255" << std::endl;
 
     for (double y = 0; y < cam->resolution().getY(); y++) {
@@ -50,36 +47,48 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::strin
             u = x / cam->resolution().getX();
             v = y / cam->resolution().getY();
             ray = cam->ray(v, u);
-            closestObject = nullptr;
+            closestPrim = nullptr;
             closestDistance = INFINITY;
 
             // Récupère l'objet le plus proche et sa distance
-            for (auto &prim : scene->getObjects()) {
-                if (prim->getHitDistance(ray) < closestDistance) {
-                    closestDistance = prim->getHitDistance(ray);
-                    closestObject = prim;
+            for (auto &[loader, prim] : scene->getObjects()) {
+                if (!prim)
+                    continue;
+
+                // std::cout << prim->getType() << std::endl;
+
+                double hitDistance = prim->getHitDistance(ray);
+
+                if (hitDistance < closestDistance) {
+                    closestDistance = hitDistance;
+                    closestPrim = prim;
                 }
             }
 
-            if (closestObject) {
+            if (closestPrim) {
                 // Calcul du point hit
                 RayTracer::Math::Point3D hitPoint = ray.getOrigin() + ray.getDirection() * closestDistance;
                 // Création d'un vecteur normal (perpendiculaire à l'objet) par rapport à ce point
                 // Il va servir pour le calcul de la formule de Lambert et pour le rayon de lumière
-                RayTracer::Math::Vector3D normal = closestObject->normalAt(hitPoint);
+                RayTracer::Math::Vector3D normal = closestPrim->normalAt(hitPoint);
                 // Init de la couleur de ce pixel -> il va changer en fonction des lumières touchées etc
                 RayTracer::Color finalColor(0, 0, 0);
 
-                for (auto &light : lights) {
+                for (auto &[loader, light] : lights) {
+                    if (!light) {
+                        continue;
+                    }
                     // Création d'un rayon de lumière se basant sur son origin et l'hitpoint
                     RayTracer::Math::Vector3D lightDir = (light->getOrigin() - hitPoint).normalized();
                     RayTracer::Ray lightRay(hitPoint + normal * EPSILON, lightDir);
 
                     // Cas où l'objet est en shadow
                     bool inShadow = false;
-                    for (auto &obj : scene->getObjects()) {
+                    for (auto &[loader, prim] : scene->getObjects()) {
+                        if (!prim)
+                            continue;
                         // Check si le rayon de la lumière choisie n'est pas déjà en collision avec un autre objet
-                        if (obj != closestObject && obj->getHitDistance(lightRay) < INFINITY) {
+                        if (prim != closestPrim && prim->getHitDistance(lightRay) < INFINITY) {
                             inShadow = true;
                             break;
                         }
@@ -91,7 +100,7 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::strin
                         double diffuse = std::max(0.0, normal.dot(lightDir));
                         double intensity = ambient + diffuse;
 
-                        RayTracer::Color color = closestObject->getColor();
+                        RayTracer::Color color = closestPrim->getColor();
                         finalColor += RayTracer::Color(color.getRed() * intensity, color.getGreen() * intensity, color.getBlue() * intensity);
                     }
                 }
@@ -105,4 +114,5 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::strin
             }
         }
     }
+    Logger::debug("Rendering [" + Logger::coloring("100%", MY_ORANGE) + "]");
 }

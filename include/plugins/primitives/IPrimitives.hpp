@@ -10,6 +10,7 @@
 // Libraries
 #include "Ray.hpp"
 #include "Color.hpp"
+#include "Object.hpp"
 
 namespace RayTracer
 {
@@ -21,10 +22,15 @@ namespace RayTracer
 
             // Getters
             virtual Color getColor(void) const = 0;
+            virtual std::string getType(void) const = 0;
 
             // Methods
             virtual Math::Vector3D normalAt(const Math::Point3D &point) const = 0;
             virtual double getHitDistance(const Ray &ray) const = 0;
+
+            // Attributes
+            virtual void initAttributes(void) = 0;
+            virtual bool setAttribute(const std::string &key, Parsing::Object value) = 0;
 
         private:
     };

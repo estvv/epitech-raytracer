@@ -11,6 +11,9 @@
 #include <libconfig.h++>
 #include <string.h>
 #include <ostream>
+#include <tuple>
+#include <functional>
+#include <map>
 
 // Headers
 #include "Scene.hpp"
@@ -23,16 +26,7 @@
 
 // Builders
 #include "SceneBuilder.hpp"
-#include "SphereBuilder.hpp"
-#include "CylinderBuilder.hpp"
-#include "PlaneBuilder.hpp"
 #include "CameraBuilder.hpp"
-
-#include "Sphere.hpp"
-#include "Plane.hpp"
-#include "Cylinder.hpp"
-#include "Directional.hpp"
-
 #include "PluginsLoader.hpp"
 
 namespace RayTracer
@@ -51,8 +45,8 @@ namespace RayTracer
                 // Methods
                 std::shared_ptr<RayTracer::Scene> createScene(void);
                 std::shared_ptr<RayTracer::Camera> createCamera(void);
-                std::vector<std::shared_ptr<RayTracer::IPrimitives>> createObjects(void);
-                std::vector<std::shared_ptr<RayTracer::ILights>> createLights(void);
+                std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::IPrimitives>>> createObjects(void);
+                std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::ILights>>> createLights(void);
 
             private:
                 Root _root;

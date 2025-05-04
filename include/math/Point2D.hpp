@@ -7,6 +7,9 @@
 
 #pragma once
 
+// Libraries
+#include <ostream>
+
 namespace RayTracer
 {
     namespace Math
@@ -37,4 +40,7 @@ namespace RayTracer
                 double _y;
         };
     };
+
+    // Functions
+    std::ostream &operator<<(std::ostream &os, const Math::Point2D &point);
 };

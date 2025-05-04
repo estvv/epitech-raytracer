@@ -8,6 +8,12 @@
 // Headers
 #include "Point3D.hpp"
 
+// Functions
+std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Math::Point3D &point)
+{
+	return os << "(Point3D: " << point.getX() << ", " << point.getY() << ", " << point.getY() << ")";
+}
+
 // Constructors
 RayTracer::Math::Point3D::Point3D()
 {

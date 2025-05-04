@@ -15,6 +15,8 @@
 #include "IPrimitives.hpp"
 #include "Axis.hpp"
 #include "Color.hpp"
+#include "AttributesManager.hpp"
+#include "Logger.hpp"
 
 namespace RayTracer
 {
@@ -30,18 +32,33 @@ namespace RayTracer
 
             // Getters
             Color getColor(void) const;
-            Math::Point3D angle(void) const;
-            Math::Axis axis(void) const;
-            double position(void) const;
+            Math::Point3D getAngle(void) const;
+            Math::Axis getAxis(void) const;
+            double getPosition(void) const;
+            std::string getType(void) const;
+
+            // Setters
+            void setColor(const Color &color);
+            void setAngle(const Math::Point3D &point);
+            void setAxis(const Math::Axis &axis);
+            void setPosition(const double &position);
 
             // Methods
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
+
+            // Attributes
+            void initAttributes(void);
+            bool setAttribute(const std::string &key, Parsing::Object value);
 
         private:
             Color _color;
             Math::Point3D _angle;
             Math::Axis _axis;
             double _position;
+            AttributesManager _setter;
     };
-}
+
+    // Functions
+    std::ostream &operator<<(std::ostream &os, const RayTracer::Plane &Plane);
+};

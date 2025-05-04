@@ -8,7 +8,14 @@
 #pragma once
 
 // Libraries
+#include <iostream>
+#include <fstream>
+
+// Headers
 #include "Scene.hpp"
+#include "Color.hpp"
+#include "Sphere.hpp"
+#include "Logger.hpp"
 
 namespace RayTracer
 {

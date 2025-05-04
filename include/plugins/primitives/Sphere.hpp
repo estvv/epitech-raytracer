@@ -10,11 +10,16 @@
 // Libraries
 #include <cmath>
 #include <vector>
+#include <map>
+#include <memory>
+#include <functional>
 
 // Headers
 #include "Point3D.hpp"
 #include "IPrimitives.hpp"
 #include "Color.hpp"
+#include "AttributesManager.hpp"
+#include "Logger.hpp"
 
 // Macros
 #define EPSILON 1e-4
@@ -35,6 +40,7 @@ namespace RayTracer
             Math::Point3D getCenter(void) const;
             double getRadius(void) const;
             Color getColor(void) const;
+            std::string getType(void) const;
 
             // Setters
             void setCenter(Math::Point3D center);
@@ -45,9 +51,17 @@ namespace RayTracer
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
 
-        private:
-            Color _color;
-            double _radius;
-            Math::Point3D _center;
+            // Attributes
+            void initAttributes(void);
+            bool setAttribute(const std::string &key, Parsing::Object value);
+
+            private:
+                Color _color;
+                double _radius;
+                Math::Point3D _center;
+                AttributesManager _setter;
     };
+
+    // Functions
+    std::ostream &operator<<(std::ostream &os, const RayTracer::Sphere &sphere);
 }

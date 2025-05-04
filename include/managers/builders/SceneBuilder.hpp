@@ -24,8 +24,8 @@ namespace RayTracer
         public:
             // Methods
             SceneBuilder &addCamera(const std::shared_ptr<Camera> &camera);
-            SceneBuilder &addObjects(std::vector<std::shared_ptr<IPrimitives>> objects);
-            SceneBuilder &addLights(std::vector<std::shared_ptr<ILights>> lights);
+            SceneBuilder &addObjects(std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::IPrimitives>>> objects);
+            SceneBuilder &addLights(std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::ILights>>> lights);
             SceneBuilder &addAmbient(double ambient);
             SceneBuilder &addDiffuse(double diffuse);
 
@@ -36,7 +36,7 @@ namespace RayTracer
             std::shared_ptr<Camera> _camera;
             double _diffuse;
             double _ambient;
-            std::vector<std::shared_ptr<IPrimitives>> _objects;
-            std::vector<std::shared_ptr<ILights>> _lights;
+            std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::IPrimitives>>> _objects;
+            std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::ILights>>> _lights;
     };
 }

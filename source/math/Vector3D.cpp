@@ -8,6 +8,12 @@
 // Headers
 #include "Vector3D.hpp"
 
+// Functions
+std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Math::Vector3D &vector)
+{
+	return os << "(Vector3D: " << vector.getX() << ", " << vector.getY() << ", " << vector.getY() << ")";
+}
+
 // Constructors
 RayTracer::Math::Vector3D::Vector3D()
 {

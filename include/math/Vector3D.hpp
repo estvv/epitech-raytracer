@@ -9,6 +9,7 @@
 
 // Libraries
 #include <cmath>
+#include <ostream>
 
 namespace RayTracer
 {
@@ -65,4 +66,7 @@ namespace RayTracer
                 double _z;
         };
     };
+
+    // Functions
+    std::ostream &operator<<(std::ostream &os, const Math::Vector3D &ray);
 };

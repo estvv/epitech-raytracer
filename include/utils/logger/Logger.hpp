@@ -25,14 +25,22 @@ class Logger
 {
     public:
         // Colors Methods
-        static const std::string coloring(const std::string &msg,  const char *COLOR);
+        static const std::string coloring(const std::string &msg, const char *COLOR);
 
         // Times Methods
         static std::string getTimestamp(void);
 
         // Methods
         static void info(const std::string &msg);
+        static void info(const std::stringstream &ss);
         static void debug(const std::string &msg);
         static void warn(const std::string &msg);
         static void error(const std::string &msg);
 };
+
+// Functions
+template <typename T>
+static std::string toString(const T &myclass);
+
+// Templates
+#include "Logger.tpp"

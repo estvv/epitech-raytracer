@@ -5,11 +5,11 @@
 ** Scene
 */
 
+// Headers
 #include "Scene.hpp"
-#include "ILights.hpp"
 
 // Constructors
-RayTracer::Scene::Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_ptr<RayTracer::IPrimitives>> objects, std::vector<std::shared_ptr<RayTracer::ILights>> lights, double ambient, double diffuse)
+RayTracer::Scene::Scene(std::shared_ptr<Camera> camera, std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::IPrimitives>>> objects, std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::ILights>>> lights, double ambient, double diffuse)
 {
     this->_camera = camera;
     this->_objects = objects;
@@ -41,12 +41,12 @@ std::shared_ptr<RayTracer::Camera> RayTracer::Scene::getCamera(void) const
     return this->_camera;
 }
 
-std::vector<std::shared_ptr<RayTracer::IPrimitives>> RayTracer::Scene::getObjects(void) const
+std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::IPrimitives>>> RayTracer::Scene::getObjects(void) const
 {
     return this->_objects;
 }
 
-std::vector<std::shared_ptr<RayTracer::ILights>> RayTracer::Scene::getLights(void) const
+std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::ILights>>> RayTracer::Scene::getLights(void) const
 {
     return this->_lights;
 }

@@ -5,7 +5,14 @@
 ** Point2D
 */
 
+// Headers
 #include "Point2D.hpp"
+
+// Functions
+std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Math::Point2D &point)
+{
+	return os << "(Point2D: " << point.getX() << ", " << point.getY() << ")";
+}
 
 // Constructors
 RayTracer::Math::Point2D::Point2D()

@@ -8,25 +8,29 @@
 // Headers
 #include "Cylinder.hpp"
 
-// Libraries
-#include <memory>
-#include <initializer_list>
-#include <iostream>
-
 // Functions
-// extern "C"
-// {
-//     std::shared_ptr<RayTracer::IPrimitives> createPrimitive(void)
-//     {
-//         return std::make_shared<RayTracer::Cylinder>();
-//     }
-// }
+extern "C"
+{
+    std::shared_ptr<RayTracer::IPrimitives> createPrimitive(void)
+    {
+        return std::make_shared<RayTracer::Cylinder>();
+    }
+}
+
+std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Cylinder &cylinder)
+{
+    return os << "(Cylinder: (Color: " << cylinder.getColor() << "), (Radius: " << cylinder.getRadius() << "), (Height: " << cylinder.getHeight() << "), (Center: " << cylinder.getCenter() << "))";
+}
 
 // Constructors
 RayTracer::Cylinder::Cylinder()
 {
-    this->_center = RayTracer::Math::Point3D();
+    this->_color = RayTracer::Color();
     this->_radius = 0;
+    this->_height = 0;
+    this->_center = RayTracer::Math::Point3D();
+    this->initAttributes();
+    Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
 RayTracer::Cylinder::Cylinder(Color color, double radius, double height, RayTracer::Math::Point3D center)
@@ -35,6 +39,8 @@ RayTracer::Cylinder::Cylinder(Color color, double radius, double height, RayTrac
     this->_radius = radius;
     this->_height = height;
     this->_center = center;
+    this->initAttributes();
+    Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
 // Destructors
@@ -43,17 +49,17 @@ RayTracer::Cylinder::~Cylinder()
 }
 
 // Getters
-RayTracer::Math::Point3D RayTracer::Cylinder::center(void) const
+RayTracer::Math::Point3D RayTracer::Cylinder::getCenter(void) const
 {
     return this->_center;
 }
 
-double RayTracer::Cylinder::radius(void) const
+double RayTracer::Cylinder::getRadius(void) const
 {
     return this->_radius;
 }
 
-double RayTracer::Cylinder::height(void) const
+double RayTracer::Cylinder::getHeight(void) const
 {
     return this->_height;
 }
@@ -61,6 +67,32 @@ double RayTracer::Cylinder::height(void) const
 RayTracer::Color RayTracer::Cylinder::getColor(void) const
 {
     return this->_color;
+}
+
+std::string RayTracer::Cylinder::getType(void) const
+{
+    return "Cylinder";
+}
+
+// Setters
+void RayTracer::Cylinder::setColor(const Color &color)
+{
+    this->_color = color;
+}
+
+void RayTracer::Cylinder::setRadius(const double &radius)
+{
+    this->_radius = radius;
+}
+
+void RayTracer::Cylinder::setHeight(const double &height)
+{
+    this->_height = height;
+}
+
+void RayTracer::Cylinder::setCenter(const Math::Point3D &center)
+{
+    this->_center = center;
 }
 
 // Methods
@@ -71,7 +103,7 @@ RayTracer::Math::Vector3D RayTracer::Cylinder::normalAt(const RayTracer::Math::P
 
 double RayTracer::Cylinder::getHitDistance(const RayTracer::Ray &ray) const
 {
-    RayTracer::Math::Vector3D oc = ray.getOrigin() - this->center();
+    RayTracer::Math::Vector3D oc = ray.getOrigin() - this->getCenter();
     RayTracer::Math::Vector3D d = ray.getDirection();
     double a = d.getX() * d.getX() + d.getZ() * d.getZ();
     double b = 2 * (oc.getX() * d.getX() + oc.getZ() * d.getZ());
@@ -121,4 +153,15 @@ double RayTracer::Cylinder::getHitDistance(const RayTracer::Ray &ray) const
     }
 
     return false;
+}
+
+// Attributes
+void RayTracer::Cylinder::initAttributes(void)
+{
+    this->_setter.registerAttribute("color", [&](Parsing::Object value) {this->setColor(static_cast<Color>(value));});
+}
+
+bool RayTracer::Cylinder::setAttribute(const std::string &key, Parsing::Object value)
+{
+    return this->_setter.setAttribute(key, value);
 }

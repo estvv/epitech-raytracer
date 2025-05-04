@@ -7,7 +7,9 @@
 
 #pragma once
 
+// Libraries
 #include <iostream>
+#include <algorithm>
 
 namespace RayTracer
 {
@@ -56,4 +58,7 @@ namespace RayTracer
             double _g;
             double _b;
     };
+
+    // Functions
+    std::ostream &operator<<(std::ostream &os, const Color &color);
 };

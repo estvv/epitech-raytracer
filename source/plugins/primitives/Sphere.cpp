@@ -5,26 +5,35 @@
 ** Sphere
 */
 
+// Libraries
+#include <memory>
+#include <string>
+#include <functional>
+
 // Headers
 #include "Sphere.hpp"
 
-// Libraries
-#include <memory>
-
 // Functions
-// extern "C"
-// {
-//     std::shared_ptr<RayTracer::IPrimitives> createPrimitive(void)
-//     {
-//         return std::make_shared<RayTracer::Sphere>();
-//     }
-// }
+extern "C"
+{
+    std::shared_ptr<RayTracer::IPrimitives> createPrimitive(void)
+    {
+        return std::make_shared<RayTracer::Sphere>();
+    }
+}
+
+std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Sphere &sphere)
+{
+    return os << "(Sphere: (Color: " << sphere.getColor() << "), (Center: " << sphere.getCenter() << "), (Radius: " << sphere.getRadius() << "))";
+}
 
 // Constructors
 RayTracer::Sphere::Sphere()
 {
     this->_center = RayTracer::Math::Point3D();
     this->_radius = 0;
+    this->initAttributes();
+    Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
 RayTracer::Sphere::Sphere(Color color, double radius, Math::Point3D center)
@@ -32,6 +41,8 @@ RayTracer::Sphere::Sphere(Color color, double radius, Math::Point3D center)
     this->_color = color;
     this->_center = center;
     this->_radius = radius;
+    this->initAttributes();
+    Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
 // Destructors
@@ -53,6 +64,11 @@ double RayTracer::Sphere::getRadius(void) const
 RayTracer::Color RayTracer::Sphere::getColor(void) const
 {
     return this->_color;
+}
+
+std::string RayTracer::Sphere::getType(void) const
+{
+    return "Sphere";
 }
 
 // Setters
@@ -98,4 +114,18 @@ double RayTracer::Sphere::getHitDistance(const RayTracer::Ray &ray) const
             return t2;
         return INFINITY;
     }
+    return INFINITY;
+}
+
+// Attributes
+void RayTracer::Sphere::initAttributes(void)
+{
+    this->_setter.registerAttribute("color", [&](Parsing::Object value) {this->setColor(static_cast<Color>(value));});
+    this->_setter.registerAttribute("position", [&](Parsing::Object value) {this->setCenter(static_cast<Math::Point3D>(value));});
+    this->_setter.registerAttribute("radius", [&](Parsing::Object value) {this->setRadius(static_cast<double>(value));});
+}
+
+bool RayTracer::Sphere::setAttribute(const std::string &key, Parsing::Object value)
+{
+    return this->_setter.setAttribute(key, value);
 }

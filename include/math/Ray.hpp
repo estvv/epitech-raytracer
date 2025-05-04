@@ -7,6 +7,9 @@
 
 #pragma once
 
+// Libraries
+#include <iostream>
+
 // Headers
 #include "Point3D.hpp"
 
@@ -30,4 +33,7 @@ namespace RayTracer
             Math::Point3D _origin;
             Math::Vector3D _direction;
     };
-}
+
+    // Functions
+    std::ostream &operator<<(std::ostream &os, const Ray &ray);
+};

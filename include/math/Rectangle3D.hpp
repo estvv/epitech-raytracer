@@ -29,6 +29,16 @@ namespace RayTracer
                 // Operators
                 Rectangle3D &operator=(const Rectangle3D &rect);
 
+                // Getters
+                Point3D getOrigin(void) const;
+                Vector3D getBottom(void) const;
+                Vector3D getLeft(void) const;
+
+                // Setters
+                void setOrigin(const Point3D &point);
+                void setBottom(const Vector3D &vector);
+                void setLeft(const Vector3D &vector);
+
                 // Methods
                 Point3D pointAt(double u, double v);
 
@@ -38,4 +48,7 @@ namespace RayTracer
                 Vector3D _left;
         };
     };
+
+    // Functions
+    std::ostream &operator<<(std::ostream &os, const Math::Rectangle3D &rectangle);
 };
