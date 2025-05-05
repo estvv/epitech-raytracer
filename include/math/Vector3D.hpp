@@ -61,6 +61,7 @@ namespace RayTracer
                 double length(void) const;
                 double dot(const Vector3D &vector) const;
                 Vector3D normalized(void) const;
+                Vector3D cross(const Vector3D &other) const;
 
             private:
                 double _x;

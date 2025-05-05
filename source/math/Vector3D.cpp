@@ -211,6 +211,15 @@ RayTracer::Math::Vector3D RayTracer::Math::Vector3D::normalized(void) const
     double len = this->length();
 
     if (len != 0)
-        return Vector3D(this->_x / len, this->_y / len, this->_z / len);
+    return Vector3D(this->_x / len, this->_y / len, this->_z / len);
     return *this;
+}
+
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::cross(const Vector3D &other) const
+{
+    return Vector3D(
+        this->_y * other._z - this->_z * other._y,
+        this->_z * other._x - this->_x * other._z,
+        this->_x * other._y - this->_y * other._x
+    );
 }
