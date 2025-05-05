@@ -111,5 +111,5 @@ void RayTracer::Math::Rectangle3D::setLeft(const RayTracer::Math::Vector3D &vect
 // Methods
 RayTracer::Math::Point3D RayTracer::Math::Rectangle3D::pointAt(double u, double v)
 {
-    return this->_origin + this->_left * u + this->_bottom * v;
+    return this->_origin + this->_bottom * u + this->_left * v;
 }

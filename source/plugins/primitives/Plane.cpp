@@ -149,7 +149,7 @@ RayTracer::Math::Vector3D RayTracer::Plane::normalAt(const RayTracer::Math::Poin
     if (this->_axis == RayTracer::Math::Axis::Z)
         return {0, 0, 1};
     else if (this->_axis == RayTracer::Math::Axis::Y)
-        return {0, 1, 0};
+        return {0, -1, 0};
     else if (this->_axis == RayTracer::Math::Axis::X)
         return {1, 0, 0};
     else
