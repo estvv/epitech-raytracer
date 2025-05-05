@@ -9,6 +9,7 @@
 
 // Libraries
 #include <iostream>
+#include <filesystem>
 
 // Headers
 #include "Parser.hpp"
@@ -29,7 +30,7 @@ namespace RayTracer
             int process(void);
 
         private:
-            Parser _parser;
+            std::string _filepath;
             Rendering _render;
     };
 };

@@ -8,6 +8,12 @@
 // Headers
 #include "Vector3D.hpp"
 
+// Functions
+std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Math::Vector3D &vector)
+{
+	return os << "(Vector3D: " << vector.getX() << ", " << vector.getY() << ", " << vector.getY() << ")";
+}
+
 // Constructors
 RayTracer::Math::Vector3D::Vector3D()
 {
@@ -30,6 +36,13 @@ RayTracer::Math::Vector3D::Vector3D(const Vector3D &vector)
     this->_z = vector._z;
 }
 
+RayTracer::Math::Vector3D::Vector3D(Vector3D &&vector)
+{
+    this->_x = vector._x;
+    this->_y = vector._y;
+    this->_z = vector._z;
+}
+
 // Destructors
 RayTracer::Math::Vector3D::~Vector3D()
 {
@@ -37,6 +50,14 @@ RayTracer::Math::Vector3D::~Vector3D()
 
 // Operators
 RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator=(const Vector3D &vector)
+{
+    this->_x = vector._x;
+    this->_y = vector._y;
+    this->_z = vector._z;
+    return *this;
+}
+
+RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator=(Vector3D &&vector)
 {
     this->_x = vector._x;
     this->_y = vector._y;

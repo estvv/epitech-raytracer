@@ -11,19 +11,49 @@
 #include <stdexcept>
 #include <string>
 
-class Errors : virtual public std::exception
+#pragma once
+
+#include <stdexcept>
+#include <string>
+
+namespace RayTracer
 {
-    public:
-        // Constructors
-        Errors(const std::string &error);
-        Errors(const char *error);
+    namespace Errors
+    {
+        class ParsingError : public std::runtime_error
+        {
+            public:
+                ParsingError(const std::string &msg);
+        };
 
-        // Destructors
-        ~Errors();
+        class FileNotFound : public ParsingError
+        {
+            public:
+                FileNotFound(const std::string &filepath);
+        };
 
-        // Methods
-        const char *what() const throw();
+        class ConfigError : public std::runtime_error
+        {
+            public:
+                ConfigError(const std::string &msg);
+        };
 
-    private:
-        std::string _errorMessage;
-};
+        class MissingAttributeError : public ParsingError
+        {
+            public:
+                MissingAttributeError(const std::string &attribute);
+        };
+
+        class BadTypeError : public ParsingError
+        {
+            public:
+                BadTypeError(const std::string &attribute, const std::string &expectedType);
+        };
+
+        class PluginError : public std::runtime_error
+        {
+            public:
+                PluginError(const std::string &msg);
+        };
+    }
+}

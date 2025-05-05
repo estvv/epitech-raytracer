@@ -8,10 +8,14 @@
 #pragma once
 
 // Libraries
-#include "Scene.hpp"
+#include <iostream>
+#include <fstream>
 
-// Macros
-#define EPSILON 1e-4
+// Headers
+#include "Scene.hpp"
+#include "Color.hpp"
+#include "Sphere.hpp"
+#include "Logger.hpp"
 
 namespace RayTracer
 {
@@ -25,7 +29,7 @@ namespace RayTracer
             ~Rendering();
 
             // Methods
-            void render(std::shared_ptr<Scene> scene);
+            void render(std::shared_ptr<Scene> scene, const std::string &filepath);
 
         private:
     };

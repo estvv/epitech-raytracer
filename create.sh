@@ -20,7 +20,7 @@ fi
 
 make
 
-./$EXE_FILE "$SCENE" > "$OUTPUT_PPM"
+./$EXE_FILE "$SCENE"
 
 magick "$OUTPUT_PPM" "$OUTPUT_PNG"
 

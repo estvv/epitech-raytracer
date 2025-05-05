@@ -5,8 +5,14 @@
 ** Color
 */
 
+// Headers
 #include "Color.hpp"
-#include <algorithm>
+
+// Functions
+std::ostream &RayTracer::operator<<(std::ostream &os, const Color &color)
+{
+	return os << "(Color: " << color.getRed() << ", " << color.getGreen() << ", " << color.getBlue() << ")";
+}
 
 // Constructors
 RayTracer::Color::Color()

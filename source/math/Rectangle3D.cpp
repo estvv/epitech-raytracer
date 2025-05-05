@@ -8,6 +8,12 @@
 // Headers
 #include "Rectangle3D.hpp"
 
+// Functions
+std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Math::Rectangle3D &rectangle)
+{
+	return os << "(Rectangle3D: (Origin: " << rectangle.getOrigin() << "), (Bottom: " << rectangle.getBottom() << "), (Left: " << rectangle.getLeft() << "))";
+}
+
 // Constructors
 RayTracer::Math::Rectangle3D::Rectangle3D()
 {
@@ -30,6 +36,13 @@ RayTracer::Math::Rectangle3D::Rectangle3D(const Rectangle3D &rect)
     this->_left = rect._left;
 }
 
+RayTracer::Math::Rectangle3D::Rectangle3D(Rectangle3D &&rect)
+{
+    this->_origin = rect._origin;
+    this->_bottom = rect._bottom;
+    this->_left = rect._left;
+}
+
 // Destructors
 RayTracer::Math::Rectangle3D::~Rectangle3D()
 {
@@ -44,8 +57,59 @@ RayTracer::Math::Rectangle3D &RayTracer::Math::Rectangle3D::operator=(const Rect
     return *this;
 }
 
+RayTracer::Math::Rectangle3D &RayTracer::Math::Rectangle3D::operator=(Rectangle3D &&rect)
+{
+    this->_origin = rect._origin;
+    this->_bottom = rect._bottom;
+    this->_left = rect._left;
+    return *this;
+}
+
+bool RayTracer::Math::Rectangle3D::operator==(const Rectangle3D &rect)
+{
+    return this->_origin == rect._origin && this->_bottom == rect._bottom && this->_left == rect._left;
+}
+
+bool RayTracer::Math::Rectangle3D::operator!=(const Rectangle3D &rect)
+{
+    return this->_origin != rect._origin || this->_bottom != rect._bottom || this->_left != rect._left;
+}
+
+// Getters
+RayTracer::Math::Point3D RayTracer::Math::Rectangle3D::getOrigin(void) const
+{
+    return this->_origin;
+}
+
+RayTracer::Math::Vector3D RayTracer::Math::Rectangle3D::getBottom(void) const
+{
+    return this->_bottom;
+}
+
+RayTracer::Math::Vector3D RayTracer::Math::Rectangle3D::getLeft(void) const
+{
+    return this->_left;
+}
+
+
+// Setters
+void RayTracer::Math::Rectangle3D::setOrigin(const RayTracer::Math::Point3D &point)
+{
+    this->_origin = point;
+}
+
+void RayTracer::Math::Rectangle3D::setBottom(const RayTracer::Math::Vector3D &vector)
+{
+    this->_bottom = vector;
+}
+
+void RayTracer::Math::Rectangle3D::setLeft(const RayTracer::Math::Vector3D &vector)
+{
+    this->_left = vector;
+}
+
 // Methods
 RayTracer::Math::Point3D RayTracer::Math::Rectangle3D::pointAt(double u, double v)
 {
-    return this->_origin + this->_left * u + this->_bottom * v;
+    return this->_origin + this->_bottom * u + this->_left * v;
 }

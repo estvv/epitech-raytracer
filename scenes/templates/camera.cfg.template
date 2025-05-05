@@ -1,0 +1,24 @@
+# Camera settings
+fov = 0.0,
+resolution:
+{
+    width = 0.0,
+    height = 0.0
+},
+position:
+{
+    x = 0.0,
+    y = 0.0,
+    z = 0.0
+},
+rotation:
+{
+    x = 0.0,
+    y = 0.0,
+    z = 0.0
+},
+lens:
+{
+    aperture = 0.0,
+    focus = 0.0
+}

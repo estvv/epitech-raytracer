@@ -9,6 +9,7 @@
 
 #include "Point3D.hpp"
 #include "Color.hpp"
+#include "Object.hpp"
 
 namespace RayTracer
 {
@@ -20,5 +21,9 @@ namespace RayTracer
             // Getters
             virtual RayTracer::Math::Point3D getOrigin(void) const = 0;
             virtual RayTracer::Color getColor(void) const = 0;
+
+            // Attributes
+            virtual void initAttributes(void) = 0;
+            virtual bool setAttribute(const std::string &key, Parsing::Object value) = 0;
     };
 };
