@@ -24,13 +24,15 @@ namespace RayTracer
         public:
             // Constructors
             Scene(std::shared_ptr<Camera> camera, std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::IPrimitives>>> objects, std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::ILights>>> lights, double ambient, double diffuse);
-            Scene(const Scene &other);
+            Scene(const Scene &scene);
+            Scene(Scene &&scene);
 
             // Destructors
             ~Scene();
 
             // Operators
-            Scene &operator=(const Scene &other);
+            Scene &operator=(const Scene &scene);
+            Scene &operator=(Scene &&scene);
 
             // Getters
             std::shared_ptr<Camera> getCamera(void) const;

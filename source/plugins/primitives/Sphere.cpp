@@ -45,9 +45,50 @@ RayTracer::Sphere::Sphere(Color color, double radius, Math::Point3D center)
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
+RayTracer::Sphere::Sphere(const Sphere &sphere)
+{
+    this->setCenter(sphere.getCenter());
+    this->setRadius(sphere.getRadius());
+    this->setColor(sphere.getColor());
+}
+
+RayTracer::Sphere::Sphere(Sphere &&sphere)
+{
+    this->setCenter(sphere.getCenter());
+    this->setRadius(sphere.getRadius());
+    this->setColor(sphere.getColor());
+}
+
 // Destructors
 RayTracer::Sphere::~Sphere()
 {
+}
+
+// Operators
+RayTracer::Sphere &RayTracer::Sphere::operator=(const Sphere &sphere)
+{
+    this->setCenter(sphere.getCenter());
+    this->setColor(sphere.getColor());
+    this->setRadius(sphere.getRadius());
+    return *this;
+}
+
+RayTracer::Sphere &RayTracer::Sphere::operator=(Sphere &&sphere)
+{
+    this->setCenter(sphere.getCenter());
+    this->setColor(sphere.getColor());
+    this->setRadius(sphere.getRadius());
+    return *this;
+}
+
+bool RayTracer::Sphere::operator==(const Sphere &sphere) const
+{
+    return this->getCenter() == sphere.getCenter() && this->getColor() == sphere.getColor() && this->getRadius() == sphere.getRadius();
+}
+
+bool RayTracer::Sphere::operator!=(const Sphere &sphere) const
+{
+    return this->getCenter() != sphere.getCenter() || this->getColor() != sphere.getColor() || this->getRadius() != sphere.getRadius();
 }
 
 // Getters

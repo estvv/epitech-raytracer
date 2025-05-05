@@ -28,9 +28,18 @@ namespace RayTracer
             // Constructors
             Cylinder();
             Cylinder(Color color, double radius, double height, Math::Point3D center);
+            Cylinder(const Cylinder &cylinder);
+            Cylinder(Cylinder &&cylinder);
 
             // Destructors
             ~Cylinder();
+
+            // Operators
+            Cylinder &operator=(const Cylinder &cylinder);
+            Cylinder &operator=(Cylinder &&cylinder);
+
+            bool operator==(const Cylinder &cylinder) const;
+            bool operator!=(const Cylinder &cylinder) const;
 
             // Getters
             Color getColor(void) const;
@@ -46,7 +55,6 @@ namespace RayTracer
             void setCenter(const Math::Point3D &center);
 
             // Methods
-            // bool hits(const RayTracer::Ray &ray) const;
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
 

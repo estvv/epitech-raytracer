@@ -43,9 +43,54 @@ RayTracer::Cylinder::Cylinder(Color color, double radius, double height, RayTrac
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
+RayTracer::Cylinder::Cylinder(const Cylinder &cylinder)
+{
+    this->setCenter(cylinder.getCenter());
+    this->setColor(cylinder.getColor());
+    this->setHeight(cylinder.getHeight());
+    this->setRadius(cylinder.getRadius());
+}
+
+RayTracer::Cylinder::Cylinder(Cylinder &&cylinder)
+{
+    this->setCenter(cylinder.getCenter());
+    this->setColor(cylinder.getColor());
+    this->setHeight(cylinder.getHeight());
+    this->setRadius(cylinder.getRadius());
+}
+
 // Destructors
 RayTracer::Cylinder::~Cylinder()
 {
+}
+
+// Operators
+RayTracer::Cylinder &RayTracer::Cylinder::operator=(const Cylinder &cylinder)
+{
+    this->setCenter(cylinder.getCenter());
+    this->setColor(cylinder.getColor());
+    this->setHeight(cylinder.getHeight());
+    this->setRadius(cylinder.getRadius());
+    return *this;
+}
+
+RayTracer::Cylinder &RayTracer::Cylinder::operator=(Cylinder &&cylinder)
+{
+    this->setCenter(cylinder.getCenter());
+    this->setColor(cylinder.getColor());
+    this->setHeight(cylinder.getHeight());
+    this->setRadius(cylinder.getRadius());
+    return *this;
+}
+
+bool RayTracer::Cylinder::operator==(const Cylinder &cylinder) const
+{
+    return this->getCenter() == cylinder.getCenter() && this->getColor() == cylinder.getColor() && this->getHeight() == cylinder.getHeight() && this->getRadius() == cylinder.getRadius();
+}
+
+bool RayTracer::Cylinder::operator!=(const Cylinder &cylinder) const
+{
+    return !(*this == cylinder);
 }
 
 // Getters
@@ -159,6 +204,9 @@ double RayTracer::Cylinder::getHitDistance(const RayTracer::Ray &ray) const
 void RayTracer::Cylinder::initAttributes(void)
 {
     this->_setter.registerAttribute("color", [&](Parsing::Object value) {this->setColor(static_cast<Color>(value));});
+    this->_setter.registerAttribute("position", [&](Parsing::Object value) {this->setCenter(static_cast<Math::Point3D>(value));});
+    this->_setter.registerAttribute("radius", [&](Parsing::Object value) {this->setRadius(static_cast<double>(value));});
+    this->_setter.registerAttribute("height", [&](Parsing::Object value) {this->setHeight(static_cast<double>(value));});
 }
 
 bool RayTracer::Cylinder::setAttribute(const std::string &key, Parsing::Object value)

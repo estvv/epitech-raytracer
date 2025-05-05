@@ -46,9 +46,54 @@ RayTracer::Plane::Plane(Color color, RayTracer::Math::Axis axis, Math::Point3D a
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
+RayTracer::Plane::Plane(const Plane &plane)
+{
+    this->setColor(plane.getColor());
+    this->setAngle(plane.getAngle());
+    this->setAxis(plane.getAxis());
+    this->setPosition(plane.getPosition());
+}
+
+RayTracer::Plane::Plane(Plane &&plane)
+{
+    this->setColor(plane.getColor());
+    this->setAngle(plane.getAngle());
+    this->setAxis(plane.getAxis());
+    this->setPosition(plane.getPosition());
+}
+
 // Destructors
 RayTracer::Plane::~Plane()
 {
+}
+
+// Operators
+RayTracer::Plane &RayTracer::Plane::operator=(const Plane &plane)
+{
+    this->setColor(plane.getColor());
+    this->setAngle(plane.getAngle());
+    this->setAxis(plane.getAxis());
+    this->setPosition(plane.getPosition());
+    return *this;
+}
+
+RayTracer::Plane &RayTracer::Plane::operator=(Plane &&plane)
+{
+    this->setColor(plane.getColor());
+    this->setAngle(plane.getAngle());
+    this->setAxis(plane.getAxis());
+    this->setPosition(plane.getPosition());
+    return *this;
+}
+
+bool RayTracer::Plane::operator==(const Plane &plane) const
+{
+    return this->getAngle() == plane.getAngle() && this->getColor() == plane.getColor() && this->getAxis() == plane.getAxis() && this->getPosition() == plane.getPosition();
+}
+
+bool RayTracer::Plane::operator!=(const Plane &plane) const
+{
+    return this->getAngle() != plane.getAngle() || this->getColor() != plane.getColor() || this->getAxis() != plane.getAxis() || this->getPosition() != plane.getPosition();
 }
 
 // Getters

@@ -36,6 +36,13 @@ RayTracer::Math::Vector3D::Vector3D(const Vector3D &vector)
     this->_z = vector._z;
 }
 
+RayTracer::Math::Vector3D::Vector3D(Vector3D &&vector)
+{
+    this->_x = vector._x;
+    this->_y = vector._y;
+    this->_z = vector._z;
+}
+
 // Destructors
 RayTracer::Math::Vector3D::~Vector3D()
 {
@@ -43,6 +50,14 @@ RayTracer::Math::Vector3D::~Vector3D()
 
 // Operators
 RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator=(const Vector3D &vector)
+{
+    this->_x = vector._x;
+    this->_y = vector._y;
+    this->_z = vector._z;
+    return *this;
+}
+
+RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator=(Vector3D &&vector)
 {
     this->_x = vector._x;
     this->_y = vector._y;

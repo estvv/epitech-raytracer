@@ -26,12 +26,17 @@ namespace RayTracer
             Directional();
             Directional(Math::Point3D origin, Color color);
             Directional(const Directional &light);
+            Directional(Directional &&light);
 
             // Destructors
             ~Directional();
 
             // Operators
             Directional &operator=(const Directional &light);
+            Directional &operator=(Directional &&light);
+
+            bool operator==(const Directional &light);
+            bool operator!=(const Directional &light);
 
             // Getters
             Math::Point3D getOrigin(void) const;
@@ -52,5 +57,5 @@ namespace RayTracer
     };
 
     // Functions
-    std::ostream &operator<<(std::ostream &os, const RayTracer::Directional &light);
+    std::ostream &operator<<(std::ostream &os, const Directional &light);
 };

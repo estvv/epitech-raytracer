@@ -18,9 +18,14 @@ RayTracer::Scene::Scene(std::shared_ptr<Camera> camera, std::vector<std::tuple<s
     this->_diffuse = diffuse;
 }
 
-RayTracer::Scene::Scene(const Scene &other)
+RayTracer::Scene::Scene(const Scene &scene)
 {
-    this->_camera = other._camera;
+    this->_camera = scene._camera;
+}
+
+RayTracer::Scene::Scene(Scene &&scene)
+{
+    this->_camera = scene._camera;
 }
 
 // Destructors
@@ -29,9 +34,15 @@ RayTracer::Scene::~Scene()
 }
 
 // Operators
-RayTracer::Scene &RayTracer::Scene::operator=(const RayTracer::Scene &other)
+RayTracer::Scene &RayTracer::Scene::operator=(const RayTracer::Scene &scene)
 {
-    this->_camera = other._camera;
+    this->_camera = scene._camera;
+    return *this;
+}
+
+RayTracer::Scene &RayTracer::Scene::operator=(RayTracer::Scene &&scene)
+{
+    this->_camera = scene._camera;
     return *this;
 }
 

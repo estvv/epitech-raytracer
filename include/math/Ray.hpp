@@ -12,6 +12,7 @@
 
 // Headers
 #include "Point3D.hpp"
+#include "Logger.hpp"
 
 namespace RayTracer
 {
@@ -21,6 +22,15 @@ namespace RayTracer
             // Constructors
             Ray();
             Ray(Math::Point3D origin, Math::Vector3D direction);
+            Ray(const Ray &ray);
+            Ray(Ray &&ray);
+
+            // Operators
+            Ray &operator=(const Ray &vector);
+            Ray &operator=(Ray &&vector);
+
+            bool operator==(const Ray &vector) const;
+            bool operator!=(const Ray &vector) const;
 
             // Destructors
             ~Ray();
@@ -28,6 +38,10 @@ namespace RayTracer
             // Getters
             Math::Point3D getOrigin(void) const;
             Math::Vector3D getDirection(void) const;
+
+            // Setters
+            void setOrigin(const Math::Point3D &origin);
+            void setDirection(const Math::Vector3D &direction);
 
         private:
             Math::Point3D _origin;

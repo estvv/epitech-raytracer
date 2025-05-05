@@ -22,12 +22,17 @@ namespace RayTracer
                 Rectangle3D();
                 Rectangle3D(Point3D origin, Vector3D bottom, Vector3D left);
                 Rectangle3D(const Rectangle3D &rect);
+                Rectangle3D(Rectangle3D &&rect);
 
                 // Destructors
                 ~Rectangle3D();
 
                 // Operators
                 Rectangle3D &operator=(const Rectangle3D &rect);
+                Rectangle3D &operator=(Rectangle3D &&rect);
+
+                bool operator==(const Rectangle3D &rect);
+                bool operator!=(const Rectangle3D &rect);
 
                 // Getters
                 Point3D getOrigin(void) const;

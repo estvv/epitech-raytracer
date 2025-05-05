@@ -32,9 +32,18 @@ namespace RayTracer
             // Constructors
             Sphere();
             Sphere(Color color, double radius, Math::Point3D center);
+            Sphere(const Sphere &sphere);
+            Sphere(Sphere &&sphere);
 
             // Destructors
             ~Sphere();
+
+            // Operators
+            Sphere &operator=(const Sphere &sphere);
+            Sphere &operator=(Sphere &&sphere);
+
+            bool operator==(const Sphere &sphere) const;
+            bool operator!=(const Sphere &sphere) const;
 
             // Getters
             Math::Point3D getCenter(void) const;

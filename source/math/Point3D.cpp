@@ -36,6 +36,13 @@ RayTracer::Math::Point3D::Point3D(const Point3D &point)
     this->_z = point._z;
 }
 
+RayTracer::Math::Point3D::Point3D(Point3D &&point)
+{
+    this->_x = point._x;
+    this->_y = point._y;
+    this->_z = point._z;
+}
+
 // Destructors
 RayTracer::Math::Point3D::~Point3D()
 {
@@ -43,6 +50,14 @@ RayTracer::Math::Point3D::~Point3D()
 
 // Operators
 RayTracer::Math::Point3D &RayTracer::Math::Point3D::operator=(const Point3D &point)
+{
+    this->_x = point._x;
+    this->_y = point._y;
+    this->_z = point._z;
+    return *this;
+}
+
+RayTracer::Math::Point3D &RayTracer::Math::Point3D::operator=(Point3D &&point)
 {
     this->_x = point._x;
     this->_y = point._y;
@@ -94,4 +109,20 @@ double RayTracer::Math::Point3D::getY(void) const
 double RayTracer::Math::Point3D::getZ(void) const
 {
     return this->_z;
+}
+
+// Setters
+void RayTracer::Math::Point3D::setX(const double &x)
+{
+    this->_x = x;
+}
+
+void RayTracer::Math::Point3D::setY(const double &y)
+{
+    this->_y = y;
+}
+
+void RayTracer::Math::Point3D::setZ(const double &z)
+{
+    this->_z = z;
 }

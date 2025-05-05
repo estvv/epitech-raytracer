@@ -26,9 +26,18 @@ namespace RayTracer
             // Constructors
             Plane();
             Plane(Color color, Math::Axis axis, Math::Point3D angle, double position);
+            Plane(const Plane &plane);
+            Plane(Plane &&plane);
 
             // Destructors
             ~Plane();
+
+            // Operators
+            Plane &operator=(const Plane &plane);
+            Plane &operator=(Plane &&plane);
+
+            bool operator==(const Plane &plane) const;
+            bool operator!=(const Plane &plane) const;
 
             // Getters
             Color getColor(void) const;

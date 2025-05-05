@@ -17,7 +17,7 @@ extern "C"
     }
 }
 
-std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Directional &light)
+std::ostream &RayTracer::operator<<(std::ostream &os, const Directional &light)
 {
     return os << "(Directional: (Color: " << light.getColor() << "), (Origin: " << light.getOrigin() << "))";
 }
@@ -41,8 +41,14 @@ RayTracer::Directional::Directional(Math::Point3D origin, Color color)
 
 RayTracer::Directional::Directional(const Directional &light)
 {
-    this->_origin = light._origin;
-    this->_color = light._color;
+    this->setOrigin(light.getOrigin());
+    this->setColor(light.getColor());
+}
+
+RayTracer::Directional::Directional(Directional &&light)
+{
+    this->setOrigin(light.getOrigin());
+    this->setColor(light.getColor());
 }
 
 // Destructors
@@ -51,10 +57,28 @@ RayTracer::Directional::~Directional()
 }
 
 // Operators
-RayTracer::Directional &RayTracer::Directional::operator=(const RayTracer::Directional &light)
+RayTracer::Directional &RayTracer::Directional::operator=(const Directional &light)
 {
-    this->_origin = light._origin;
+    this->setOrigin(light.getOrigin());
+    this->setColor(light.getColor());
     return *this;
+}
+
+RayTracer::Directional &RayTracer::Directional::operator=(Directional &&light)
+{
+    this->setOrigin(light.getOrigin());
+    this->setColor(light.getColor());
+    return *this;
+}
+
+bool RayTracer::Directional::operator==(const Directional &light)
+{
+    return this->getOrigin() == light.getOrigin() && this->getColor() == light.getColor();
+}
+
+bool RayTracer::Directional::operator!=(const Directional &light)
+{
+    return this->getOrigin() != light.getOrigin() || this->getColor() != light.getColor();
 }
 
 // Getters

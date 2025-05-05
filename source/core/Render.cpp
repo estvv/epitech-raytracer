@@ -40,12 +40,12 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::strin
     double v = 0;
 
     Logger::debug("Rendering [" + Logger::coloring("0%", MY_ORANGE) + "]");
-    ofs << "P3" << std::endl << cam->resolution().getX() << " " << cam->resolution().getY() << std::endl << "255" << std::endl;
+    ofs << "P3" << std::endl << cam->getResolution().getX() << " " << cam->getResolution().getY() << std::endl << "255" << std::endl;
 
-    for (double y = 0; y < cam->resolution().getY(); y++) {
-        for (double x = 0; x < cam->resolution().getX(); x++) {
-            u = x / cam->resolution().getX();
-            v = y / cam->resolution().getY();
+    for (double y = 0; y < cam->getResolution().getY(); y++) {
+        for (double x = 0; x < cam->getResolution().getX(); x++) {
+            u = x / cam->getResolution().getX();
+            v = y / cam->getResolution().getY();
             ray = cam->ray(v, u);
             closestPrim = nullptr;
             closestDistance = INFINITY;

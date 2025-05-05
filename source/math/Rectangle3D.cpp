@@ -36,6 +36,13 @@ RayTracer::Math::Rectangle3D::Rectangle3D(const Rectangle3D &rect)
     this->_left = rect._left;
 }
 
+RayTracer::Math::Rectangle3D::Rectangle3D(Rectangle3D &&rect)
+{
+    this->_origin = rect._origin;
+    this->_bottom = rect._bottom;
+    this->_left = rect._left;
+}
+
 // Destructors
 RayTracer::Math::Rectangle3D::~Rectangle3D()
 {
@@ -48,6 +55,24 @@ RayTracer::Math::Rectangle3D &RayTracer::Math::Rectangle3D::operator=(const Rect
     this->_bottom = rect._bottom;
     this->_left = rect._left;
     return *this;
+}
+
+RayTracer::Math::Rectangle3D &RayTracer::Math::Rectangle3D::operator=(Rectangle3D &&rect)
+{
+    this->_origin = rect._origin;
+    this->_bottom = rect._bottom;
+    this->_left = rect._left;
+    return *this;
+}
+
+bool RayTracer::Math::Rectangle3D::operator==(const Rectangle3D &rect)
+{
+    return this->_origin == rect._origin && this->_bottom == rect._bottom && this->_left == rect._left;
+}
+
+bool RayTracer::Math::Rectangle3D::operator!=(const Rectangle3D &rect)
+{
+    return this->_origin != rect._origin || this->_bottom != rect._bottom || this->_left != rect._left;
 }
 
 // Getters
