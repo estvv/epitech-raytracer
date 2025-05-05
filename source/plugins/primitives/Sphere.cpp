@@ -32,15 +32,17 @@ RayTracer::Sphere::Sphere()
 {
     this->_center = RayTracer::Math::Point3D();
     this->_radius = 0;
+    this->_material = "";
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Sphere::Sphere(Color color, double radius, Math::Point3D center)
+RayTracer::Sphere::Sphere(Color color, double radius, Math::Point3D center, std::string material)
 {
     this->_color = color;
     this->_center = center;
     this->_radius = radius;
+    this->_material = material;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -112,20 +114,30 @@ std::string RayTracer::Sphere::getType(void) const
     return "Sphere";
 }
 
+std::string RayTracer::Sphere::getMaterial(void) const
+{
+    return this->_material;
+}
+
 // Setters
-void RayTracer::Sphere::setCenter(Math::Point3D center)
+void RayTracer::Sphere::setCenter(const Math::Point3D &center)
 {
     this->_center = center;
 }
 
-void RayTracer::Sphere::setRadius(double radius)
+void RayTracer::Sphere::setRadius(const double &radius)
 {
     this->_radius = radius;
 }
 
-void RayTracer::Sphere::setColor(Color color)
+void RayTracer::Sphere::setColor(const Color &color)
 {
     this->_color = color;
+}
+
+void RayTracer::Sphere::setMaterial(const std::string &material)
+{
+    this->_material = material;
 }
 
 // Methods
@@ -164,6 +176,7 @@ void RayTracer::Sphere::initAttributes(void)
     this->_setter.registerAttribute("color", [&](Parsing::Object value) {this->setColor(static_cast<Color>(value));});
     this->_setter.registerAttribute("position", [&](Parsing::Object value) {this->setCenter(static_cast<Math::Point3D>(value));});
     this->_setter.registerAttribute("radius", [&](Parsing::Object value) {this->setRadius(static_cast<double>(value));});
+    this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
 }
 
 bool RayTracer::Sphere::setAttribute(const std::string &key, Parsing::Object value)

@@ -7,6 +7,7 @@
 
 #pragma once
 
+// Headers
 #include "Point3D.hpp"
 #include "Color.hpp"
 #include "Object.hpp"

@@ -32,12 +32,13 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::strin
 {
     std::ofstream ofs(filepath);
     std::shared_ptr<RayTracer::Camera> cam = scene->getCamera();
-    std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::ILights>>> lights = scene->getLights();
+    std::vector<Light> lights = scene->getLights();
     std::shared_ptr<RayTracer::IPrimitives> closestPrim = nullptr;
     double closestDistance = INFINITY;
     RayTracer::Ray ray;
     double u = 0;
     double v = 0;
+    int old = 0;
 
     Logger::debug("Rendering [" + Logger::coloring("0%", MY_ORANGE) + "]");
     ofs << "P3" << std::endl << cam->getResolution().getX() << " " << cam->getResolution().getY() << std::endl << "255" << std::endl;
@@ -51,57 +52,63 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::strin
             closestDistance = INFINITY;
 
             // Récupère l'objet le plus proche et sa distance
-            for (auto &[loader, prim] : scene->getObjects()) {
-                if (!prim)
+            for (auto &primitive : scene->getPrimitives()) {
+                if (!primitive)
                     continue;
 
-                // std::cout << prim->getType() << std::endl;
-
-                double hitDistance = prim->getHitDistance(ray);
+                double hitDistance = primitive.getPrimitive()->getHitDistance(ray);
 
                 if (hitDistance < closestDistance) {
                     closestDistance = hitDistance;
-                    closestPrim = prim;
+                    closestPrim = primitive.getPrimitive();
                 }
             }
 
             if (closestPrim) {
-                // Calcul du point hit
-                RayTracer::Math::Point3D hitPoint = ray.getOrigin() + ray.getDirection() * closestDistance;
-                // Création d'un vecteur normal (perpendiculaire à l'objet) par rapport à ce point
-                // Il va servir pour le calcul de la formule de Lambert et pour le rayon de lumière
-                RayTracer::Math::Vector3D normal = closestPrim->normalAt(hitPoint);
-                // Init de la couleur de ce pixel -> il va changer en fonction des lumières touchées etc
                 RayTracer::Color finalColor(0, 0, 0);
 
-                for (auto &[loader, light] : lights) {
-                    if (!light) {
-                        continue;
-                    }
-                    // Création d'un rayon de lumière se basant sur son origin et l'hitpoint
-                    RayTracer::Math::Vector3D lightDir = (light->getOrigin() - hitPoint).normalized();
-                    RayTracer::Ray lightRay(hitPoint + normal * EPSILON, lightDir);
+                if (closestPrim->getMaterial() == "flat") {
+                    finalColor = closestPrim->getColor();
+                } else if (closestPrim->getMaterial() == "diffuse") {
+                    // Calcul du point hit
+                    RayTracer::Math::Point3D hitPoint = ray.getOrigin() + ray.getDirection() * closestDistance;
+                    // Création d'un vecteur normal (perpendiculaire à l'objet) par rapport à ce point
+                    // Il va servir pour le calcul de la formule de Lambert et pour le rayon de lumière
+                    RayTracer::Math::Vector3D normal = closestPrim->normalAt(hitPoint);
+                    // Init de la couleur de ce pixel -> il va changer en fonction des lumières touchées etc
 
-                    // Cas où l'objet est en shadow
-                    bool inShadow = false;
-                    for (auto &[loader, prim] : scene->getObjects()) {
-                        if (!prim)
+                    for (auto &light : lights) {
+                        if (!light)
                             continue;
-                        // Check si le rayon de la lumière choisie n'est pas déjà en collision avec un autre objet
-                        if (prim != closestPrim && prim->getHitDistance(lightRay) < INFINITY) {
-                            inShadow = true;
-                            break;
-                        }
-                    }
 
-                    if (!inShadow) {
+                        // Création d'un rayon de lumière se basant sur son origin et l'hitpoint
+                        RayTracer::Math::Vector3D lightDir = (light.getLight()->getOrigin() - hitPoint).normalized();
+                        RayTracer::Ray lightRay(hitPoint + normal * EPSILON, lightDir);
+
+                        // Cas où l'objet est en shadow
+                        bool inShadow = false;
+                        for (auto &primitive : scene->getPrimitives()) {
+                            if (!primitive)
+                                continue;
+
+                            // Check si le rayon de la lumière choisie n'est pas déjà en collision avec un autre objet
+                            if (primitive.getPrimitive() != closestPrim && primitive.getPrimitive()->getHitDistance(lightRay) < INFINITY) {
+                                inShadow = true;
+                                break;
+                            }
+                        }
+
                         double ambient = scene->getAmbient();
                         // Diffuse de Lambert
                         double diffuse = std::max(0.0, normal.dot(lightDir));
                         double intensity = ambient + diffuse;
 
                         RayTracer::Color color = closestPrim->getColor();
-                        finalColor += RayTracer::Color(color.getRed() * intensity, color.getGreen() * intensity, color.getBlue() * intensity);
+                        if (!inShadow) {
+                            finalColor = RayTracer::Color(color.getRed() * intensity, color.getGreen() * intensity, color.getBlue() * intensity);
+                        } else {
+                            finalColor = RayTracer::Color(color.getRed() / intensity, color.getGreen() / intensity, color.getBlue() / intensity);
+                        }
                     }
                 }
 
@@ -111,6 +118,12 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::strin
                 double a = 0.5 * (v + 1);
 
                 write_color(ofs, (RayTracer::Color(1, 1, 1) * (1 - a) + RayTracer::Color(0.5, 0.7, 1) * a) * 255);
+            }
+            double percentage = (y + x) * 100 / (cam->getResolution().getY() + cam->getResolution().getX());
+
+            if (percentage - old >= 1) {
+                old = percentage;
+                Logger::debug("Rendering [" + Logger::coloring(std::to_string((int)percentage) + "%", MY_ORANGE) + "]");
             }
         }
     }

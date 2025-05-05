@@ -10,12 +10,14 @@
 // Libraries
 #include <vector>
 #include <memory>
+#include <map>
 
 // Headers
-#include "IPrimitives.hpp"
-#include "ILights.hpp"
 #include "Camera.hpp"
 #include "PluginsLoader.hpp"
+#include "Primitive.hpp"
+#include "Light.hpp"
+#include "Material.hpp"
 
 namespace RayTracer
 {
@@ -23,7 +25,7 @@ namespace RayTracer
     {
         public:
             // Constructors
-            Scene(std::shared_ptr<Camera> camera, std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::IPrimitives>>> objects, std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::ILights>>> lights, double ambient, double diffuse);
+            Scene(std::shared_ptr<Camera> camera, std::vector<Primitive> primitives, std::vector<Light> lights, std::map<std::string, Material> material, double ambient, double diffuse);
             Scene(const Scene &scene);
             Scene(Scene &&scene);
 
@@ -36,8 +38,9 @@ namespace RayTracer
 
             // Getters
             std::shared_ptr<Camera> getCamera(void) const;
-            std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::IPrimitives>>> getObjects(void) const;
-            std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::ILights>>> getLights(void) const;
+            std::vector<Primitive> getPrimitives(void) const;
+            std::vector<Light> getLights(void) const;
+            std::map<std::string, Material> getMaterials(void) const;
             double getAmbient(void) const;
             double getDiffuse(void) const;
 
@@ -45,7 +48,8 @@ namespace RayTracer
             double _ambient;
             double _diffuse;
             std::shared_ptr<Camera> _camera;
-            std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::ILights>>> _lights;
-            std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::IPrimitives>>> _objects;
+            std::vector<Light> _lights;
+            std::vector<Primitive> _primitives;
+            std::map<std::string, Material> _materials;
     };
 };

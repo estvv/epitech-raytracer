@@ -14,15 +14,21 @@ RayTracer::SceneBuilder &RayTracer::SceneBuilder::addCamera(const std::shared_pt
     return *this;
 }
 
-RayTracer::SceneBuilder &RayTracer::SceneBuilder::addObjects(std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::IPrimitives>>> objects)
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addPrimitives(std::vector<Primitive> primitives)
 {
-    this->_objects = objects;
+    this->_primitives = primitives;
     return *this;
 }
 
-RayTracer::SceneBuilder &RayTracer::SceneBuilder::addLights(std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::ILights>>> lights)
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addLights(std::vector<Light> lights)
 {
     this->_lights = lights;
+    return *this;
+}
+
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addMaterials(std::map<std::string, Material> material)
+{
+    this->_materials = material;
     return *this;
 }
 
@@ -41,5 +47,5 @@ RayTracer::SceneBuilder &RayTracer::SceneBuilder::addDiffuse(double diffuse)
 // Builder
 std::shared_ptr<RayTracer::Scene> RayTracer::SceneBuilder::build(void)
 {
-    return std::make_shared<RayTracer::Scene>(this->_camera, this->_objects, this->_lights, this->_ambient, this->_diffuse);
+    return std::make_shared<RayTracer::Scene>(this->_camera, this->_primitives, this->_lights, this->_materials, this->_ambient, this->_diffuse);
 }

@@ -29,6 +29,11 @@
 #include "CameraBuilder.hpp"
 #include "PluginsLoader.hpp"
 
+// Plugins
+#include "Primitive.hpp"
+#include "Light.hpp"
+#include "Material.hpp"
+
 namespace RayTracer
 {
     namespace Parsing
@@ -43,10 +48,11 @@ namespace RayTracer
                 ~Parser();
 
                 // Methods
-                std::shared_ptr<RayTracer::Scene> createScene(void);
-                std::shared_ptr<RayTracer::Camera> createCamera(void);
-                std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::IPrimitives>>> createObjects(void);
-                std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::ILights>>> createLights(void);
+                std::shared_ptr<Scene> createScene(void);
+                std::shared_ptr<Camera> createCamera(void);
+                std::vector<Primitive> createPrimitives(void);
+                std::vector<Light> createLights(void);
+                std::map<std::string, Material> createMaterials(void);
 
             private:
                 Root _root;

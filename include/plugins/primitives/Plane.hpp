@@ -25,7 +25,7 @@ namespace RayTracer
         public:
             // Constructors
             Plane();
-            Plane(Color color, Math::Axis axis, Math::Point3D angle, double position);
+            Plane(Color color, Math::Axis axis, Math::Point3D angle, double position, std::string material);
             Plane(const Plane &plane);
             Plane(Plane &&plane);
 
@@ -44,6 +44,7 @@ namespace RayTracer
             Math::Point3D getAngle(void) const;
             Math::Axis getAxis(void) const;
             double getPosition(void) const;
+            std::string getMaterial(void) const;
             std::string getType(void) const;
 
             // Setters
@@ -51,6 +52,7 @@ namespace RayTracer
             void setAngle(const Math::Point3D &point);
             void setAxis(const Math::Axis &axis);
             void setPosition(const double &position);
+            void setMaterial(const std::string &material);
 
             // Methods
             Math::Vector3D normalAt(const Math::Point3D &point) const;
@@ -65,6 +67,7 @@ namespace RayTracer
             Math::Point3D _angle;
             Math::Axis _axis;
             double _position;
+            std::string _material;
             AttributesManager _setter;
     };
 
