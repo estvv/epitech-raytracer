@@ -70,7 +70,7 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::strin
                 RayTracer::Math::Point3D hitPoint = ray.getOrigin() + ray.getDirection() * closestDistance;
                 // Création d'un vecteur normal (perpendiculaire à l'objet) par rapport à ce point
                 // Il va servir pour le calcul de la formule de Lambert et pour le rayon de lumière
-                RayTracer::Math::Vector3D normal = closestPrim->normalAt(hitPoint);
+                RayTracer::Math::Vector3D normal = closestPrim->normalAt(hitPoint).normalized();
                 // Init de la couleur de ce pixel -> il va changer en fonction des lumières touchées etc
                 RayTracer::Color finalColor(0, 0, 0);
 
@@ -96,12 +96,24 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::strin
 
                     if (!inShadow) {
                         double ambient = scene->getAmbient();
-                        // Diffuse de Lambert
+
+                        // Diffuse
                         double diffuse = std::max(0.0, normal.dot(lightDir));
-                        double intensity = ambient + diffuse;
+
+                        // Specular
+                        RayTracer::Math::Vector3D viewDir = (cam->getOrigin() - hitPoint).normalized();
+                        RayTracer::Math::Vector3D reflectDir = (normal * (2.0 * normal.dot(lightDir)) - lightDir).normalized();
+                        double spec = std::pow(std::max(0.0, reflectDir.dot(viewDir)), 34.0); // default 34 shininess
+
+                        double specularIntensity = 0.5;
 
                         RayTracer::Color color = closestPrim->getColor();
-                        finalColor += RayTracer::Color(color.getRed() * intensity, color.getGreen() * intensity, color.getBlue() * intensity);
+
+                        RayTracer::Color ambientColor = color * ambient;
+                        RayTracer::Color diffuseColor = color * diffuse;
+                        RayTracer::Color specularColor = RayTracer::Color(255.0, 255.0, 255.0) * (spec * specularIntensity);
+
+                        finalColor += ambientColor + diffuseColor + specularColor;
                     }
                 }
 
@@ -110,7 +122,7 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::strin
                 // Formule pr le ciel
                 double a = 0.5 * (v + 1);
 
-                write_color(ofs, (RayTracer::Color(1, 1, 1) * (1 - a) + RayTracer::Color(0.5, 0.7, 1) * a) * 255);
+                write_color(ofs, (RayTracer::Color(1.0, 1.0, 1.0) * (1.0 - a) + RayTracer::Color(0.5, 0.7, 1.0) * a) * 255.0);
             }
         }
     }

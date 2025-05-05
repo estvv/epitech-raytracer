@@ -11,7 +11,7 @@
 // Functions
 std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Math::Vector3D &vector)
 {
-	return os << "(Vector3D: " << vector.getX() << ", " << vector.getY() << ", " << vector.getY() << ")";
+	return os << "(Vector3D: " << vector.getX() << ", " << vector.getY() << ", " << vector.getZ() << ")";
 }
 
 // Constructors
@@ -198,7 +198,7 @@ double RayTracer::Math::Vector3D::getZ(void) const
 // Methods
 double RayTracer::Math::Vector3D::length(void) const
 {
-    return abs(sqrt(pow(this->_x, 2) + pow(this->_y, 2) + pow(this->_z, 2)));
+    return sqrt(pow(this->_x, 2) + pow(this->_y, 2) + pow(this->_z, 2));
 }
 
 double RayTracer::Math::Vector3D::dot(const Vector3D &other) const
@@ -210,7 +210,11 @@ RayTracer::Math::Vector3D RayTracer::Math::Vector3D::normalized(void) const
 {
     double len = this->length();
 
-    if (len != 0)
-        return Vector3D(this->_x / len, this->_y / len, this->_z / len);
-    return *this;
+    // if (len != 0)
+    //     return Vector3D(this->_x / len, this->_y / len, this->_z / len);
+    // return *this;
+
+    if (len == 0)
+        return Vector3D(0, 0, 0);
+    return Vector3D(this->_x / len, this->_y / len, this->_z / len);
 }
