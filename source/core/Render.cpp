@@ -110,6 +110,33 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::strin
                             finalColor = RayTracer::Color(color.getRed() / intensity, color.getGreen() / intensity, color.getBlue() / intensity);
                         }
                     }
+                } else if (closestPrim->getMaterial() == "metal") {
+                    RayTracer::Math::Point3D hitPoint = ray.getOrigin() + ray.getDirection() * closestDistance;
+                    RayTracer::Math::Vector3D normal = closestPrim->normalAt(hitPoint);
+
+                    RayTracer::Math::Vector3D reflected = ray.getDirection().normalized().reflect(normal).normalized();
+                    RayTracer::Ray reflectedRay(hitPoint + normal * EPSILON, reflected);
+
+                    double reflectedDistance = INFINITY;
+                    std::shared_ptr<RayTracer::IPrimitives> reflectedPrim = nullptr;
+
+                    for (auto &primitive : scene->getPrimitives()) {
+                        if (!primitive)
+                            continue;
+
+                        double hitDist = primitive.getPrimitive()->getHitDistance(reflectedRay);
+                        if (hitDist < reflectedDistance) {
+                            reflectedDistance = hitDist;
+                            reflectedPrim = primitive.getPrimitive();
+                        }
+                    }
+
+                    if (reflectedPrim) {
+                        finalColor = reflectedPrim->getColor() * 0.8;
+                    } else {
+                        double a = 0.5 * (reflected.getY() + 1.0);
+                        finalColor = (RayTracer::Color(1, 1, 1) * (1 - a) + RayTracer::Color(0.5, 0.7, 1) * a) * 255;
+                    }
                 }
 
                 write_color(ofs, finalColor);

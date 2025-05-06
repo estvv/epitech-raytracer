@@ -26,14 +26,14 @@ RayTracer::Flat::Flat()
 {
     this->_color = Color();
     this->initAttributes();
-    Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
+    Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
 RayTracer::Flat::Flat(const Color &color)
 {
     this->_color = color;
     this->initAttributes();
-    Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
+    Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
 RayTracer::Flat::Flat(const Flat &flat)
@@ -78,6 +78,27 @@ bool RayTracer::Flat::operator!=(const Flat &flat) const
 RayTracer::Color RayTracer::Flat::getColor(void) const
 {
     return this->_color;
+}
+
+double RayTracer::Flat::getReflectivity(void) const
+{
+    return 0;
+}
+
+double RayTracer::Flat::getRefractivity(void) const
+{
+    return 0;
+}
+
+double RayTracer::Flat::getFuzz(void) const
+{
+    return 0;
+}
+
+// Methods
+void RayTracer::Flat::display(void)
+{
+    Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
 }
 
 // Setters

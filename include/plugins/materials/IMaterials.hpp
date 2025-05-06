@@ -19,6 +19,14 @@ namespace RayTracer
         public:
             virtual ~IMaterials() = default;
 
+            // Getters
+            virtual double getReflectivity(void) const = 0;
+            virtual double getRefractivity(void) const = 0;
+            virtual double getFuzz(void) const = 0;
+
+            // Methods
+            virtual void display(void) = 0;
+
             // Attributes
             virtual void initAttributes(void) = 0;
             virtual bool setAttribute(const std::string &key, Parsing::Object value) = 0;

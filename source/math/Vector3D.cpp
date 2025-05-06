@@ -214,3 +214,8 @@ RayTracer::Math::Vector3D RayTracer::Math::Vector3D::normalized(void) const
         return Vector3D(this->_x / len, this->_y / len, this->_z / len);
     return *this;
 }
+
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::reflect(const Vector3D &normal) const
+{
+    return *this - normal * (2 * this->dot(normal));
+}

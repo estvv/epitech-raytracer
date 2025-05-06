@@ -45,7 +45,7 @@ $(NAME):	$(OBJS)
 $(LIB_NAME):	$(LIB_OBJS)
 	$(AR) rcs $@ $^
 
-$(PLUGINS_OUT_DIR)/%.so: $(PLUGINS_IN_DIR)/*/%.cpp
+$(PLUGINS_OUT_DIR)/%.so:	$(PLUGINS_IN_DIR)/*/%.cpp
 	$(CXX) $(CXXFLAGS) -shared -o $@ $< $(LIB_NAME)
 
 clean:

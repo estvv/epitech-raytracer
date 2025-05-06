@@ -22,7 +22,7 @@ extern "C"
 
 std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Plane &plane)
 {
-    return os << "(Plane: (Color: " << plane.getColor() << "), (Angle: " << plane.getAngle() << "), (Axis: " << plane.getAxis() << "), (Position: " << plane.getPosition() << "))";
+    return os << "(Plane: (Color: " << plane.getColor() << "), (Angle: " << plane.getAngle() << "), (Axis: " << plane.getAxis() << "), (Position: " << plane.getPosition() << "), (Material: " << plane.getMaterial() << "))";
 }
 
 // Constructors
@@ -33,7 +33,7 @@ RayTracer::Plane::Plane()
     this->_axis = RayTracer::Math::NONE;
     this->_position = 0;
     this->initAttributes();
-    Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
+    Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
 RayTracer::Plane::Plane(Color color, RayTracer::Math::Axis axis, Math::Point3D angle, double position, std::string material)
@@ -44,7 +44,7 @@ RayTracer::Plane::Plane(Color color, RayTracer::Math::Axis axis, Math::Point3D a
     this->_position = position;
     this->_material = material;
     this->initAttributes();
-    Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
+    Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
 RayTracer::Plane::Plane(const Plane &plane)
@@ -204,6 +204,11 @@ double RayTracer::Plane::getHitDistance(const RayTracer::Ray &ray) const
     }
 
     return INFINITY;
+}
+
+void RayTracer::Plane::display(void)
+{
+    Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
 }
 
 // Attributes

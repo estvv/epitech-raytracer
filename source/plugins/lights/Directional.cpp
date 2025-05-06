@@ -28,7 +28,7 @@ RayTracer::Directional::Directional()
     this->_origin = Math::Point3D();
     this->_color = Color(255, 255, 255);
     this->initAttributes();
-    Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
+    Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
 RayTracer::Directional::Directional(Math::Point3D origin, Color color)
@@ -36,7 +36,7 @@ RayTracer::Directional::Directional(Math::Point3D origin, Color color)
     this->_origin = origin;
     this->_color = color;
     this->initAttributes();
-    Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
+    Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
 RayTracer::Directional::Directional(const Directional &light)
@@ -101,6 +101,12 @@ void RayTracer::Directional::setColor(const Color &color)
 void RayTracer::Directional::setOrigin(const Math::Point3D &origin)
 {
     this->_origin = origin;
+}
+
+// Methods
+void RayTracer::Directional::display(void)
+{
+    Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
 }
 
 // Attributes

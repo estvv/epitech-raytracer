@@ -27,14 +27,14 @@ RayTracer::Diffuse::Diffuse()
 {
     this->_color = Color();
     this->initAttributes();
-    Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
+    Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
 RayTracer::Diffuse::Diffuse(const Color &color)
 {
     this->_color = color;
     this->initAttributes();
-    Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
+    Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
 RayTracer::Diffuse::Diffuse(const Diffuse &Diffuse)
@@ -81,10 +81,31 @@ RayTracer::Color RayTracer::Diffuse::getColor(void) const
     return this->_color;
 }
 
+double RayTracer::Diffuse::getReflectivity(void) const
+{
+    return 0;
+}
+
+double RayTracer::Diffuse::getRefractivity(void) const
+{
+    return 0;
+}
+
+double RayTracer::Diffuse::getFuzz(void) const
+{
+    return 0;
+}
+
 // Setters
 void RayTracer::Diffuse::setColor(const Color &color)
 {
     this->_color = color;
+}
+
+// Methods
+void RayTracer::Diffuse::display(void)
+{
+    Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
 }
 
 // Attributes

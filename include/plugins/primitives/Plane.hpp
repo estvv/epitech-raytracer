@@ -57,6 +57,7 @@ namespace RayTracer
             // Methods
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
+            void display(void);
 
             // Attributes
             void initAttributes(void);

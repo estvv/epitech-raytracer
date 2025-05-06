@@ -24,7 +24,7 @@ extern "C"
 
 std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Sphere &sphere)
 {
-    return os << "(Sphere: (Color: " << sphere.getColor() << "), (Center: " << sphere.getCenter() << "), (Radius: " << sphere.getRadius() << "))";
+    return os << "(Sphere: (Color: " << sphere.getColor() << "), (Center: " << sphere.getCenter() << "), (Radius: " << sphere.getRadius() << "), (Material: " << sphere.getMaterial() << "))";
 }
 
 // Constructors
@@ -34,7 +34,7 @@ RayTracer::Sphere::Sphere()
     this->_radius = 0;
     this->_material = "";
     this->initAttributes();
-    Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
+    Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
 RayTracer::Sphere::Sphere(Color color, double radius, Math::Point3D center, std::string material)
@@ -44,7 +44,7 @@ RayTracer::Sphere::Sphere(Color color, double radius, Math::Point3D center, std:
     this->_radius = radius;
     this->_material = material;
     this->initAttributes();
-    Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
+    Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
 RayTracer::Sphere::Sphere(const Sphere &sphere)
@@ -168,6 +168,11 @@ double RayTracer::Sphere::getHitDistance(const RayTracer::Ray &ray) const
         return INFINITY;
     }
     return INFINITY;
+}
+
+void RayTracer::Sphere::display(void)
+{
+    Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
 }
 
 // Attributes

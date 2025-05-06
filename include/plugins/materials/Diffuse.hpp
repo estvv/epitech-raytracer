@@ -40,9 +40,15 @@ namespace RayTracer
 
             // Getters
             Color getColor(void) const;
+            double getReflectivity(void) const;
+            double getRefractivity(void) const;
+            double getFuzz(void) const;
 
             // Setters
             void setColor(const Color &color);
+
+            // Methods
+            void display(void);
 
             // Attributes
             void initAttributes(void);
