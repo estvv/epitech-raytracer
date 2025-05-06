@@ -101,14 +101,14 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::strin
                         double diffuse = std::max(0.0, normal.dot(lightDir));
 
                         // Specular
+                        double specularIntensity = 0.5; // how white the reflection is
+                        double shineFocus = 30.0; // 30.0 or 50.0 is default. the higher the focus the smaller the shininess dot
+
                         RayTracer::Math::Vector3D viewDir = (cam->getOrigin() - hitPoint).normalized();
                         RayTracer::Math::Vector3D reflectDir = (normal * (2.0 * normal.dot(lightDir)) - lightDir).normalized();
-                        double spec = std::pow(std::max(0.0, reflectDir.dot(viewDir)), 34.0); // default 34 shininess
-
-                        double specularIntensity = 0.5;
+                        double spec = std::pow(std::max(0.0, reflectDir.dot(viewDir)), shineFocus);
 
                         RayTracer::Color color = closestPrim->getColor();
-
                         RayTracer::Color ambientColor = color * ambient;
                         RayTracer::Color diffuseColor = color * diffuse;
                         RayTracer::Color specularColor = RayTracer::Color(255.0, 255.0, 255.0) * (spec * specularIntensity);
