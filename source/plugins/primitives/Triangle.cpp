@@ -192,8 +192,8 @@ RayTracer::Math::Vector3D RayTracer::Triangle::normalAt(const RayTracer::Math::P
 
 double RayTracer::Triangle::getHitDistance(const RayTracer::Ray &ray) const
 {
-    Math::Vector3D edge1 = _b - _a;
-    Math::Vector3D edge2 = _c - _a;
+    Math::Vector3D edge1 = this->_b - this->_a;
+    Math::Vector3D edge2 = this->_c - this->_a;
     
     Math::Vector3D h = ray.getDirection().cross(edge2);
     double det = edge1.dot(h);
@@ -203,7 +203,7 @@ double RayTracer::Triangle::getHitDistance(const RayTracer::Ray &ray) const
 
     double invDet = 1.0 / det;
 
-    Math::Vector3D s = ray.getOrigin() - _a;
+    Math::Vector3D s = ray.getOrigin() - this->_a;
     double u = s.dot(h) * invDet;
     if (u < 0.0 || u > 1.0)
         return INFINITY;
@@ -226,6 +226,9 @@ void RayTracer::Triangle::initAttributes(void)
     this->_setter.registerAttribute("color", [&](Parsing::Object value) {this->setColor(static_cast<Color>(value));});
     this->_setter.registerAttribute("axis", [&](Parsing::Object value) {this->setAxis(static_cast<Math::Axis>(value));});
     this->_setter.registerAttribute("position", [&](Parsing::Object value) {this->setPosition(static_cast<double>(value));});
+    this->_setter.registerAttribute("positionA", [&](Parsing::Object value) {this->setA(static_cast<RayTracer::Math::Point3D>(value));});
+    this->_setter.registerAttribute("positionB", [&](Parsing::Object value) {this->setB(static_cast<RayTracer::Math::Point3D>(value));});
+    this->_setter.registerAttribute("positionC", [&](Parsing::Object value) {this->setC(static_cast<RayTracer::Math::Point3D>(value));});
 }
 
 bool RayTracer::Triangle::setAttribute(const std::string &key, Parsing::Object value)
