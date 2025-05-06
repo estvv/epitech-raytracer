@@ -9,7 +9,7 @@
 
 // Headers
 #include "IMaterials.hpp"
-#include "PluginsLoader.hpp"
+#include "PluginsManager.hpp"
 
 namespace RayTracer
 {
@@ -17,21 +17,20 @@ namespace RayTracer
     {
         public:
             // Constructors
-            Material(const std::shared_ptr<PluginsLoader> &loader, const std::shared_ptr<IMaterials> &material);
+            Material(const std::shared_ptr<PluginsManager> &loader, const std::shared_ptr<IMaterials> &material);
 
             // Destructors
             ~Material();
 
             // Operators
             operator bool(void) const;
-            IMaterials *operator->(void) const;
 
             // Getters
             std::shared_ptr<IMaterials> getMaterial(void) const;
-            std::shared_ptr<PluginsLoader> getLoader(void) const;
+            std::shared_ptr<PluginsManager> getLoader(void) const;
 
         private:
-            std::shared_ptr<PluginsLoader> _loader;
+            std::shared_ptr<PluginsManager> _loader;
             std::shared_ptr<IMaterials> _material;
     };
 };

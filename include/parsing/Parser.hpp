@@ -27,7 +27,7 @@
 // Builders
 #include "SceneBuilder.hpp"
 #include "CameraBuilder.hpp"
-#include "PluginsLoader.hpp"
+#include "PluginsManager.hpp"
 
 // Plugins
 #include "Primitive.hpp"

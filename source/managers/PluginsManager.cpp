@@ -2,14 +2,14 @@
 ** EPITECH PROJECT, 2025
 ** raytracer
 ** File description:
-** PluginsLoader
+** PluginsManager
 */
 
 // Headers
-#include "PluginsLoader.hpp"
+#include "PluginsManager.hpp"
 
 // Constructors
-RayTracer::PluginsLoader::PluginsLoader(const std::string &filename)
+RayTracer::PluginsManager::PluginsManager(const std::string &filename)
 {
     this->_filename = filename;
     auto handle = dlopen(filename.c_str(), RTLD_LAZY);
@@ -21,6 +21,6 @@ RayTracer::PluginsLoader::PluginsLoader(const std::string &filename)
 }
 
 // Destructors
-RayTracer::PluginsLoader::~PluginsLoader()
+RayTracer::PluginsManager::~PluginsManager()
 {
 }
