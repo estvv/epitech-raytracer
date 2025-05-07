@@ -39,10 +39,23 @@ std::string RayTracer::Models::Lambert::getType(void) const
     return "Lambert";
 }
 
+double RayTracer::Models::Lambert::getExposure(void) const
+{
+    return this->_exposure;
+}
+
+//Setters
+void RayTracer::Models::Lambert::setExposure(double exposure)
+{
+    this->_exposure = exposure;
+}
+
 // Methods
 RayTracer::Color RayTracer::Models::Lambert::compute(const ModelInfos &infos) const
 {
-    double diffuse = std::max(0.0, infos.getNormal().dot(infos.getLightDir()));
+    double dotNL = std::max(0.0, infos.getNormal().dot(infos.getLightDir()));
+    double exposure = /* 1.0; */this->getExposure();
+    double diffuse = std::pow(dotNL, 1.0 / std::max(0.01, exposure));
 
     if (!infos.getInShadow())
         return (infos.getBaseColor() * diffuse);
@@ -59,6 +72,7 @@ void RayTracer::Models::Lambert::display(void) const
 // Attributes
 void RayTracer::Models::Lambert::initAttributes(void)
 {
+    this->_setter.registerAttribute("exposure", [&](Parsing::Object value) {this->setExposure(static_cast<double>(value));});
 }
 
 bool RayTracer::Models::Lambert::setAttribute(const std::string &key, Parsing::Object value)

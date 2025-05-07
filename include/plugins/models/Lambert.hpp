@@ -36,6 +36,10 @@ namespace RayTracer
 
                 // Getters
                 std::string getType(void) const;
+                double getExposure(void) const;
+
+                //Setters
+                void setExposure(double);
 
                 // Methods
                 Color compute(const ModelInfos &infos) const;
@@ -43,6 +47,7 @@ namespace RayTracer
 
             private:
                 AttributesManager _setter;
+                double _exposure;
         };
 
         // Functions
