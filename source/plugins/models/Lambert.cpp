@@ -47,7 +47,7 @@ RayTracer::Color RayTracer::Models::Lambert::compute(const ModelInfos &infos) co
     if (!infos.getInShadow())
         return (infos.getBaseColor() * diffuse);
     else
-        return (infos.getBaseColor() / diffuse);
+        return Color(0, 0, 0);
 }
 
 void RayTracer::Models::Lambert::display(void) const
