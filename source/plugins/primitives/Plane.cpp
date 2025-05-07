@@ -195,6 +195,8 @@ double RayTracer::Plane::getHitDistance(const RayTracer::Ray &ray) const
     return INFINITY;
 }
 
+void RayTracer::Plane::rotation(void) {}
+
 // Attributes
 void RayTracer::Plane::initAttributes(void)
 {

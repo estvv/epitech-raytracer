@@ -42,6 +42,11 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::strin
     Logger::debug("Rendering [" + Logger::coloring("0%", MY_ORANGE) + "]");
     ofs << "P3" << std::endl << cam->getResolution().getX() << " " << cam->getResolution().getY() << std::endl << "255" << std::endl;
 
+    for (auto &[loader, prim] : scene->getObjects()) {
+        if (!prim)
+            continue;
+        prim->rotation();
+    }
     for (double y = 0; y < cam->getResolution().getY(); y++) {
         for (double x = 0; x < cam->getResolution().getX(); x++) {
             u = x / cam->getResolution().getX();

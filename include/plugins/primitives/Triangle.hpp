@@ -25,7 +25,7 @@ namespace RayTracer
         public:
             // Constructors
             Triangle();
-            Triangle(Color color, Math::Axis axis, Math::Point3D a, Math::Point3D b, Math::Point3D c, double position);
+            Triangle(Color color, Math::Axis axis, Math::Point3D a, Math::Point3D b, Math::Point3D c, Math::Vector3D normal, Math::Point3D centroid, double position, double angle);
             Triangle(const Triangle &plane);
             Triangle(Triangle &&plane);
 
@@ -44,8 +44,11 @@ namespace RayTracer
             Math::Point3D getA(void) const;
             Math::Point3D getB(void) const;
             Math::Point3D getC(void) const;
+            Math::Vector3D getNormal(void) const;
+            Math::Point3D getCentroid(void) const;
             Math::Axis getAxis(void) const;
             double getPosition(void) const;
+            double getRotation(void) const;
             std::string getType(void) const;
 
             // Setters
@@ -53,12 +56,16 @@ namespace RayTracer
             void setA(const Math::Point3D &point);
             void setB(const Math::Point3D &point);
             void setC(const Math::Point3D &point);
+            void setNormal(const Math::Vector3D &normal);
+            void setCentroid(const Math::Point3D &centroid);
             void setAxis(const Math::Axis &axis);
             void setPosition(const double &position);
+            void setRotation(const double &rotation);
 
             // Methods
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
+            void rotation(void);
 
             // Attributes
             void initAttributes(void);
@@ -69,8 +76,11 @@ namespace RayTracer
             Math::Point3D _a;
             Math::Point3D _b;
             Math::Point3D _c;
+            Math::Vector3D _normal;
             Math::Axis _axis;
             double _position;
+            Math::Point3D _centroid;
+            double _angle;
             AttributesManager _setter;
     };
 

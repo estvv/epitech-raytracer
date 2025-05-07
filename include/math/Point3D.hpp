@@ -18,6 +18,7 @@ namespace RayTracer
 {
     namespace Math
     {
+        class Vector3D;
         class Point3D
         {
             public:
@@ -52,6 +53,9 @@ namespace RayTracer
                 void setX(const double &x);
                 void setY(const double &y);
                 void setZ(const double &z);
+
+                // Methods
+                RayTracer::Math::Point3D rotation(double angle, Point3D centroid, RayTracer::Math::Axis axis) const;
 
             private:
                 double _x;

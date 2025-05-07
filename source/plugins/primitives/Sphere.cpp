@@ -166,6 +166,8 @@ void RayTracer::Sphere::initAttributes(void)
     this->_setter.registerAttribute("radius", [&](Parsing::Object value) {this->setRadius(static_cast<double>(value));});
 }
 
+void RayTracer::Sphere::rotation(void) {}
+
 bool RayTracer::Sphere::setAttribute(const std::string &key, Parsing::Object value)
 {
     return this->_setter.setAttribute(key, value);

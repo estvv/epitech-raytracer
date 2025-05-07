@@ -119,6 +119,10 @@ std::string RayTracer::Cylinder::getType(void) const
     return "Cylinder";
 }
 
+RayTracer::Math::Axis RayTracer::Cylinder::getAxis(void) const
+{
+    return this->_axis;
+}
 // Setters
 void RayTracer::Cylinder::setColor(const Color &color)
 {
@@ -138,6 +142,16 @@ void RayTracer::Cylinder::setHeight(const double &height)
 void RayTracer::Cylinder::setCenter(const Math::Point3D &center)
 {
     this->_center = center;
+}
+
+void RayTracer::Cylinder::setRotation(const double &rotation)
+{
+    this->_rotation = rotation;
+}
+
+void RayTracer::Cylinder::setAxis(const Math::Axis &axis)
+{
+    this->_axis = axis;
 }
 
 // Methods
@@ -201,6 +215,13 @@ double RayTracer::Cylinder::getHitDistance(const RayTracer::Ray &ray) const
     return INFINITY;
 }
 
+void RayTracer::Cylinder::rotation(void)
+{
+    std::cout << this->getCenter().getX() << " " << this->getCenter().getY() << " " << this->getCenter().getZ() << std::endl;
+    this->setCenter(this->getCenter().rotation(this->_rotation, this->getCenter(), this->getAxis()));
+    std::cout << this->getCenter().getX() << " " << this->getCenter().getY() << " " << this->getCenter().getZ() << std::endl;
+}
+
 // Attributes
 void RayTracer::Cylinder::initAttributes(void)
 {
@@ -208,6 +229,8 @@ void RayTracer::Cylinder::initAttributes(void)
     this->_setter.registerAttribute("position", [&](Parsing::Object value) {this->setCenter(static_cast<Math::Point3D>(value));});
     this->_setter.registerAttribute("radius", [&](Parsing::Object value) {this->setRadius(static_cast<double>(value));});
     this->_setter.registerAttribute("height", [&](Parsing::Object value) {this->setHeight(static_cast<double>(value));});
+    this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<double>(value));});
+    this->_setter.registerAttribute("axis", [&](Parsing::Object value) {this->setAxis(static_cast<Math::Axis>(value));});
 }
 
 bool RayTracer::Cylinder::setAttribute(const std::string &key, Parsing::Object value)

@@ -71,6 +71,21 @@ RayTracer::Parsing::Object::operator Math::Point3D(void) const
     }
 }
 
+RayTracer::Parsing::Object::operator Math::Vector3D(void) const
+{
+    try {
+        double x = this->_setting.lookup("x");
+        double y = this->_setting.lookup("y");
+        double z = this->_setting.lookup("z");
+
+        return RayTracer::Math::Vector3D(x, y, z);
+    } catch (const libconfig::SettingNotFoundException &e) {
+        throw RayTracer::Errors::MissingAttributeError(std::string(e.getPath()));
+    } catch (const libconfig::SettingTypeException &e) {
+        throw RayTracer::Errors::BadTypeError(std::string(e.getPath()), "double");
+    }
+}
+
 RayTracer::Parsing::Object::operator Math::Axis(void) const
 {
     try {
@@ -170,7 +185,6 @@ RayTracer::Math::Point3D RayTracer::Parsing::Object::asPoint3D(const std::string
         double x = this->_setting.lookup(kx);
         double y = this->_setting.lookup(ky);
         double z = this->_setting.lookup(kz);
-
         return RayTracer::Math::Point3D(x, y, z);
     } catch (const libconfig::SettingNotFoundException &e) {
         throw RayTracer::Errors::MissingAttributeError(std::string(e.getPath()));
