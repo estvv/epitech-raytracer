@@ -37,13 +37,17 @@ namespace RayTracer
             Color &operator-=(const Color &color);
             Color operator*(const Color &color) const;
             Color &operator*=(const Color &color);
+            Color operator/(const Color &color) const;
+            Color &operator/=(const Color &color);
 
-            Color operator+(const double &value) const;
-            Color &operator+=(const double &value);
-            Color operator-(const double &value) const;
-            Color &operator-=(const double &value);
-            Color operator*(const double &value) const;
-            Color &operator*=(const double &value);
+            Color operator+(double value) const;
+            Color &operator+=(double value);
+            Color operator-(double value) const;
+            Color &operator-=(double value);
+            Color operator*(double value) const;
+            Color &operator*=(double value);
+            Color operator/(double value) const;
+            Color &operator/=(double value);
 
             // Getters
             double getRed(void) const;

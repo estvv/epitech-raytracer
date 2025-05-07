@@ -30,7 +30,7 @@ std::shared_ptr<RayTracer::Camera> RayTracer::Parsing::Parser::createCamera(void
 {
     Object camera = this->_root.get("camera");
 
-    return RayTracer::CameraBuilder()
+    return CameraBuilder()
             .addFOV(camera.get("fov"))
             .addOrigin(camera.get("position").asPoint3D())
             .addRotation(camera.get("rotation").asVector3D())
@@ -38,10 +38,10 @@ std::shared_ptr<RayTracer::Camera> RayTracer::Parsing::Parser::createCamera(void
             .build();
 }
 
-std::vector<RayTracer::Primitive> RayTracer::Parsing::Parser::createPrimitives(void)
+std::vector<std::shared_ptr<RayTracer::Primitive>> RayTracer::Parsing::Parser::createPrimitives(void)
 {
     Object primitivesConfig = this->_root.get("primitives");
-    std::vector<Primitive> primitives;
+    std::vector<std::shared_ptr<Primitive>> primitives;
 
     for (int i = 0; i < primitivesConfig.length(); i++) {
         Object primitive = primitivesConfig.get()[i];
@@ -56,15 +56,15 @@ std::vector<RayTracer::Primitive> RayTracer::Parsing::Parser::createPrimitives(v
                 throw RayTracer::Errors::PluginError("Can't set: " + key);
         }
         primitiveObj->display();
-        primitives.push_back(Primitive(std::make_shared<RayTracer::PluginsManager>(loader), primitiveObj));
+        primitives.push_back(std::make_shared<Primitive>(std::make_shared<RayTracer::PluginsManager>(loader), primitiveObj));
     }
     return primitives;
 }
 
-std::vector<RayTracer::Light> RayTracer::Parsing::Parser::createLights(void)
+std::vector<std::shared_ptr<RayTracer::Light>> RayTracer::Parsing::Parser::createLights(void)
 {
     Object lightsConfig = this->_root.get("lights");
-    std::vector<Light> lights;
+    std::vector<std::shared_ptr<Light>> lights;
 
     for (int i = 0; i < lightsConfig.length(); i++) {
         Object light = lightsConfig.get()[i];
@@ -79,30 +79,53 @@ std::vector<RayTracer::Light> RayTracer::Parsing::Parser::createLights(void)
                 throw RayTracer::Errors::PluginError("Can't set: " + key);
         }
         lightObj->display();
-        lights.push_back(Light(std::make_shared<RayTracer::PluginsManager>(loader), lightObj));
+        lights.push_back(std::make_shared<Light>(std::make_shared<RayTracer::PluginsManager>(loader), lightObj));
     }
     return lights;
 }
 
-std::map<std::string, RayTracer::Material> RayTracer::Parsing::Parser::createMaterials(void)
+std::vector<std::shared_ptr<RayTracer::Models::Model>> RayTracer::Parsing::Parser::createModels(Object modelsConfig)
 {
-    Object materialConfig = this->_root.get("materials");
-    std::map<std::string, Material> materials;
+    Object modelConfig = modelsConfig.get("models");
+    std::vector<std::shared_ptr<Models::Model>> models;
 
-    for (int i = 0; i < materialConfig.length(); i++) {
-        Object material = materialConfig.get()[i];
-        std::string type = material.get("type");
-        RayTracer::PluginsManager loader("./plugins/" + type + ".so");
-        std::shared_ptr<IMaterials> materialObj = loader.getInstance<RayTracer::IMaterials>("createMaterial");
+    for (int i = 0; i < modelConfig.length(); i++) {
+        Object light = modelConfig.get()[i];
+        std::string name = light.get("name");
+        RayTracer::PluginsManager loader("./plugins/" + name + ".so");
+        std::shared_ptr<Models::IModels> modelObj = loader.getInstance<RayTracer::Models::IModels>("createModel");
 
-        for (auto &[key, val] : material.asGroup()) {
-            if (key == "type" || key == "name" || key == "fuzz" || key == "reflectivity")
+        for (auto &[key, val] : light.asGroup()) {
+            if (key == "name")
                 continue;
-            if (!materialObj->setAttribute(key, val))
+            if (!modelObj->setAttribute(key, val))
                 throw RayTracer::Errors::PluginError("Can't set: " + key);
         }
-        materialObj->display();
-        materials.emplace(material.get("name"), Material(std::make_shared<RayTracer::PluginsManager>(loader), materialObj));
+        modelObj->display();
+        models.push_back(std::make_shared<Models::Model>(std::make_shared<RayTracer::PluginsManager>(loader), modelObj));
+    }
+    return models;
+}
+
+std::map<std::string, std::shared_ptr<RayTracer::Material>> RayTracer::Parsing::Parser::createMaterials(void)
+{
+    Object materialConfig = this->_root.get("materials");
+    std::map<std::string, std::shared_ptr<Material>> materials;
+
+    for (int i = 0; i < materialConfig.length(); i++) {
+        Object materialObj = materialConfig.get()[i];
+        Object reflection = materialObj.get("reflection");
+        Object refraction = materialObj.get("refraction");
+
+        std::shared_ptr<Material> material = MaterialBuilder()
+                                            .addModels(this->createModels(materialObj))
+                                            .addReflection(reflection.get("reflectivity"), reflection.get("fuzz"))
+                                            .addRefraction(refraction.get("refractivity"), refraction.get("ior"))
+                                            .addRoughness(materialObj.get("roughness"))
+                                            .build();
+
+        material->display();
+        materials.emplace(materialObj.get("name"), material);
     }
     return materials;
 }
@@ -111,7 +134,7 @@ std::shared_ptr<RayTracer::Scene> RayTracer::Parsing::Parser::createScene(void)
 {
     Object sceneConfig = this->_root.get("scene");
 
-    return RayTracer::SceneBuilder()
+    return SceneBuilder()
             .addCamera(this->createCamera())
             .addLights(this->createLights())
             .addMaterials(this->createMaterials())

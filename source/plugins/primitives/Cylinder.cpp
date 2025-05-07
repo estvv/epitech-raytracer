@@ -131,12 +131,12 @@ void RayTracer::Cylinder::setColor(const Color &color)
     this->_color = color;
 }
 
-void RayTracer::Cylinder::setRadius(const double &radius)
+void RayTracer::Cylinder::setRadius(double radius)
 {
     this->_radius = radius;
 }
 
-void RayTracer::Cylinder::setHeight(const double &height)
+void RayTracer::Cylinder::setHeight(double height)
 {
     this->_height = height;
 }

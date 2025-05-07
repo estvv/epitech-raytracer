@@ -7,9 +7,16 @@
 
 #pragma once
 
+// Libraries
+#include <memory>
+#include <vector>
+
 // Headers
-#include "IMaterials.hpp"
-#include "PluginsManager.hpp"
+#include "Color.hpp"
+#include "Lambert.hpp"
+#include "Phong.hpp"
+#include "Model.hpp"
+#include "Ray.hpp"
 
 namespace RayTracer
 {
@@ -17,20 +24,33 @@ namespace RayTracer
     {
         public:
             // Constructors
-            Material(const std::shared_ptr<PluginsManager> &loader, const std::shared_ptr<IMaterials> &material);
+            Material();
+            Material(const std::vector<std::shared_ptr<Models::Model>> &models, double reflectivity, double fuzz, double refractivity, double ior, double roughness);
 
             // Destructors
             ~Material();
 
-            // Operators
-            operator bool(void) const;
-
             // Getters
-            std::shared_ptr<IMaterials> getMaterial(void) const;
-            std::shared_ptr<PluginsManager> getLoader(void) const;
+            std::vector<std::shared_ptr<Models::Model>> getModels(void) const;
+            double getReflectivity(void) const;
+            double getFuzz(void) const;
+            double getRefractivity(void) const;
+            double getIOR(void) const;
+            double getRoughness(void) const;
+
+            // Methods
+            Color shade(const ModelInfos &infos) const;
+            void display(void) const;
 
         private:
-            std::shared_ptr<PluginsManager> _loader;
-            std::shared_ptr<IMaterials> _material;
+            double _reflectivity;
+            double _fuzz;
+            double _refractivity;
+            double _ior;
+            double _roughness;
+            std::vector<std::shared_ptr<Models::Model>> _models;
     };
+
+    // Functions
+    std::ostream &operator<<(std::ostream &os, const Material &material);
 };

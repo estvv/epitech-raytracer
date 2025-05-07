@@ -51,7 +51,7 @@ namespace RayTracer
             void setColor(const Color &color);
             void setAngle(const Math::Point3D &point);
             void setAxis(const Math::Axis &axis);
-            void setPosition(const double &position);
+            void setPosition(double position);
             void setMaterial(const std::string &material);
 
             // Methods

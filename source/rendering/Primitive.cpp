@@ -22,7 +22,7 @@ RayTracer::Primitive::~Primitive()
 // Operators
 RayTracer::Primitive::operator bool(void) const
 {
-    return static_cast<bool>(_primitive);
+    return static_cast<bool>(this->_primitive);
 }
 
 // Getters

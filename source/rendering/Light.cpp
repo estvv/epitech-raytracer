@@ -23,7 +23,7 @@ RayTracer::Light::~Light()
 // Operators
 RayTracer::Light::operator bool(void) const
 {
-    return static_cast<bool>(_light);
+    return static_cast<bool>(this->_light);
 }
 
 // Getters

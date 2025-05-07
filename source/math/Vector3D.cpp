@@ -127,12 +127,12 @@ RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator/=(const Vector3D 
     return *this;
 }
 
-RayTracer::Math::Vector3D RayTracer::Math::Vector3D::operator+(const double &value) const
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::operator+(double value) const
 {
     return RayTracer::Math::Vector3D(this->_x + value, this->_y + value, this->_z + value);
 }
 
-RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator+=(const double &value)
+RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator+=(double value)
 {
     this->_x += value;
     this->_y += value;
@@ -140,12 +140,12 @@ RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator+=(const double &v
     return *this;
 }
 
-RayTracer::Math::Vector3D RayTracer::Math::Vector3D::operator-(const double &value) const
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::operator-(double value) const
 {
     return RayTracer::Math::Vector3D(this->_x - value, this->_y - value, this->_z - value);
 }
 
-RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator-=(const double &value)
+RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator-=(double value)
 {
     this->_x -= value;
     this->_y -= value;
@@ -153,12 +153,12 @@ RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator-=(const double &v
     return *this;
 }
 
-RayTracer::Math::Vector3D RayTracer::Math::Vector3D::operator*(const double &value) const
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::operator*(double value) const
 {
     return RayTracer::Math::Vector3D(this->_x * value, this->_y * value, this->_z * value);
 }
 
-RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator*=(const double &value)
+RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator*=(double value)
 {
     this->_x *= value;
     this->_y *= value;
@@ -166,12 +166,12 @@ RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator*=(const double &v
     return *this;
 }
 
-RayTracer::Math::Vector3D RayTracer::Math::Vector3D::operator/(const double &value) const
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::operator/(double value) const
 {
     return RayTracer::Math::Vector3D(this->_x / value, this->_y / value, this->_z / value);
 }
 
-RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator/=(const double &value)
+RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator/=(double value)
 {
     this->_x /= value;
     this->_y /= value;
@@ -218,4 +218,9 @@ RayTracer::Math::Vector3D RayTracer::Math::Vector3D::normalized(void) const
 RayTracer::Math::Vector3D RayTracer::Math::Vector3D::reflect(const Vector3D &normal) const
 {
     return *this - normal * (2 * this->dot(normal));
+}
+
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::inverted(void) const
+{
+    return Vector3D(-this->_x, -this->_y, -this->_z);
 }

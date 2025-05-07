@@ -25,7 +25,7 @@ namespace RayTracer
     {
         public:
             // Constructors
-            Scene(std::shared_ptr<Camera> camera, std::vector<Primitive> primitives, std::vector<Light> lights, std::map<std::string, Material> material, double ambient, double diffuse);
+            Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_ptr<Primitive>> primitives, std::vector<std::shared_ptr<Light>> lights, std::map<std::string, std::shared_ptr<Material>> material, double ambient, double diffuse);
             Scene(const Scene &scene);
             Scene(Scene &&scene);
 
@@ -38,9 +38,9 @@ namespace RayTracer
 
             // Getters
             std::shared_ptr<Camera> getCamera(void) const;
-            std::vector<Primitive> getPrimitives(void) const;
-            std::vector<Light> getLights(void) const;
-            std::map<std::string, Material> getMaterials(void) const;
+            std::vector<std::shared_ptr<Primitive>> getPrimitives(void) const;
+            std::vector<std::shared_ptr<Light>> getLights(void) const;
+            std::map<std::string, std::shared_ptr<Material>> getMaterials(void) const;
             double getAmbient(void) const;
             double getDiffuse(void) const;
 
@@ -48,8 +48,8 @@ namespace RayTracer
             double _ambient;
             double _diffuse;
             std::shared_ptr<Camera> _camera;
-            std::vector<Light> _lights;
-            std::vector<Primitive> _primitives;
-            std::map<std::string, Material> _materials;
+            std::vector<std::shared_ptr<Light>> _lights;
+            std::vector<std::shared_ptr<Primitive>> _primitives;
+            std::map<std::string, std::shared_ptr<Material>> _materials;
     };
 };

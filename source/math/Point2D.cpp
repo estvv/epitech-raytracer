@@ -81,12 +81,12 @@ double RayTracer::Math::Point2D::getY(void) const
 }
 
 // Setters
-void RayTracer::Math::Point2D::setX(const double &x)
+void RayTracer::Math::Point2D::setX(double x)
 {
     this->_x = x;
 }
 
-void RayTracer::Math::Point2D::setY(const double &y)
+void RayTracer::Math::Point2D::setY(double y)
 {
     this->_y = y;
 }

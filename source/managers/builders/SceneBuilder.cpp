@@ -14,19 +14,19 @@ RayTracer::SceneBuilder &RayTracer::SceneBuilder::addCamera(const std::shared_pt
     return *this;
 }
 
-RayTracer::SceneBuilder &RayTracer::SceneBuilder::addPrimitives(std::vector<Primitive> primitives)
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addPrimitives(std::vector<std::shared_ptr<Primitive>> primitives)
 {
     this->_primitives = primitives;
     return *this;
 }
 
-RayTracer::SceneBuilder &RayTracer::SceneBuilder::addLights(std::vector<Light> lights)
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addLights(std::vector<std::shared_ptr<Light>> lights)
 {
     this->_lights = lights;
     return *this;
 }
 
-RayTracer::SceneBuilder &RayTracer::SceneBuilder::addMaterials(std::map<std::string, Material> material)
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addMaterials(std::map<std::string, std::shared_ptr<Material>> material)
 {
     this->_materials = material;
     return *this;

@@ -54,7 +54,7 @@ namespace RayTracer
 
             // Setters
             void setCenter(const Math::Point3D &center);
-            void setRadius(const double &radius);
+            void setRadius(double radius);
             void setColor(const Color &color);
             void setMaterial(const std::string &material);
 

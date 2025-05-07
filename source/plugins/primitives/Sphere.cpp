@@ -125,7 +125,7 @@ void RayTracer::Sphere::setCenter(const Math::Point3D &center)
     this->_center = center;
 }
 
-void RayTracer::Sphere::setRadius(const double &radius)
+void RayTracer::Sphere::setRadius(double radius)
 {
     this->_radius = radius;
 }

@@ -16,6 +16,8 @@
 #include "Color.hpp"
 #include "Sphere.hpp"
 #include "Logger.hpp"
+#include "ModelInfos.hpp"
+#include "Lambert.hpp"
 
 namespace RayTracer
 {

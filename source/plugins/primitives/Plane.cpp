@@ -144,7 +144,7 @@ void RayTracer::Plane::setAxis(const RayTracer::Math::Axis &axis)
     this->_axis = axis;
 }
 
-void RayTracer::Plane::setPosition(const double &position)
+void RayTracer::Plane::setPosition(double position)
 {
     this->_position = position;
 }
