@@ -98,7 +98,9 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::strin
                         double ambient = scene->getAmbient();
 
                         // Diffuse
-                        double diffuse = std::max(0.0, normal.dot(lightDir));
+                        double dotNL = std::max(0.0, normal.dot(lightDir));
+                        double exposure = 0.5;/* closestPrim->getExposure(); */
+                        double diffuse = std::pow(dotNL, 1.0 / std::max(0.01, exposure));
 
                         // Specular
                         double specularIntensity = 0.5; // how white the reflection is
