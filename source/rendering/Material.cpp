@@ -77,11 +77,6 @@ RayTracer::Color RayTracer::Material::shade(const ModelInfos &infos) const
 {
     Color result = infos.getBaseColor();
 
-    if (this->_models.empty())
-        return result;
-
-    result *= infos.getAmbient();
-
     for (auto &model : this->_models) {
         result += model->getModel()->compute(infos);
     }

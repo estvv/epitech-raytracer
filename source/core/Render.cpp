@@ -89,7 +89,7 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::strin
                     finalColor += material->shade(infos);
                 }
 
-                write_color(ofs, finalColor);
+                write_color(ofs, (finalColor * scene->getAmbient()));
             } else {
                 double a = 0.5 * (y / height + 1);
 
