@@ -1,0 +1,84 @@
+/*
+** EPITECH PROJECT, 2025
+** raytracer
+** File description:
+** Torus
+*/
+
+#pragma once
+
+// Libraries
+#include <cmath>
+#include <vector>
+#include <map>
+#include <memory>
+#include <functional>
+
+// Headers
+#include "Point3D.hpp"
+#include "IPrimitives.hpp"
+#include "Color.hpp"
+#include "AttributesManager.hpp"
+#include "Logger.hpp"
+
+// Macros
+#define EPSILON 1e-4
+
+namespace RayTracer
+{
+    class Torus : public virtual IPrimitives
+    {
+        public:
+            // Constructors
+            Torus();
+            Torus(Color color, double centerRadius, double externRadius, Math::Point3D center);
+            Torus(const Torus &torus);
+            Torus(Torus &&torus);
+
+            // Destructors
+            ~Torus();
+
+            // Operators
+            Torus &operator=(const Torus &torus);
+            Torus &operator=(Torus &&torus);
+
+            bool operator==(const Torus &torus) const;
+            bool operator!=(const Torus &torus) const;
+
+            // Getters
+            Math::Point3D getCenter(void) const;
+            double getCenterRadius(void) const;
+            double getExternRadius(void) const;
+            Color getColor(void) const;
+            std::string getType(void) const;
+
+            // Setters
+            void setCenter(Math::Point3D center);
+            void setCenterRadius(double radius);
+            void setExternRadius(double radius);
+            void setColor(Color color);
+
+            // Methods
+            Math::Vector3D normalAt(const Math::Point3D &point) const;
+            double getHitDistance(const RayTracer::Ray &ray) const;
+
+            // Attributes
+            void initAttributes(void);
+            bool setAttribute(const std::string &key, Parsing::Object value);
+
+            private:
+                Color _color;
+                double _centerRadius;
+                double _externRadius;
+                Math::Point3D _center;
+                AttributesManager _setter;
+    };
+
+    // Functions
+    std::ostream &operator<<(std::ostream &os, const RayTracer::Torus &torus);
+    bool isZero(double x);
+    double cbrt_safe(double x);
+    std::vector<double> solveQuadratic(double a, double b, double c);
+    std::vector<double> solveCubic(double a, double b, double c, double d);
+    std::vector<double> solveQuartic(double A, double B, double C, double D, double E);
+}
