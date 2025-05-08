@@ -27,19 +27,19 @@ namespace RayTracer
             public:
                 // Constructors
                 Phong();
-                Phong(double specularStrength, double shininess);
+                // Phong(double specularStrength, double shineFocus);
 
                 // Destructors
                 ~Phong();
 
                 // Getters
                 double getSpecularStrength(void) const;
-                double getShininess(void) const;
+                double getShineFocus(void) const;
                 std::string getType(void) const;
 
                 // Setters
                 void setSpecularStrength(double specularStrength);
-                void setShininess(double shininess);
+                void setShineFocus(double shineFocus);
 
                 // Methods
                 Color compute(const ModelInfos &infos) const;
@@ -51,7 +51,7 @@ namespace RayTracer
 
             private:
                 double _specularStrength;
-                double _shininess;
+                double _shineFocus;
                 AttributesManager _setter;
         };
 

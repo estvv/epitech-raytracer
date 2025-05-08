@@ -54,7 +54,7 @@ void RayTracer::Models::Lambert::setExposure(double exposure)
 RayTracer::Color RayTracer::Models::Lambert::compute(const ModelInfos &infos) const
 {
     double dotNL = std::max(0.0, infos.getNormal().dot(infos.getLightDir()));
-    double exposure = /* 1.0; */this->getExposure();
+    double exposure = this->getExposure();
     double diffuse = std::pow(dotNL, 1.0 / std::max(0.01, exposure));
 
     if (!infos.getInShadow())
