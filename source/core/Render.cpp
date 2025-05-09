@@ -63,7 +63,8 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::strin
                 Color finalColor(0, 0, 0);
                 Color baseColor = closestPrim->getColor();
                 Math::Point3D hitPoint = ray.getOrigin() + ray.getDirection() * closestDistance;
-                Math::Vector3D normal = closestPrim->normalAt(hitPoint);
+                Math::Vector3D normal = closestPrim->normalAt(hitPoint).normalized();
+                RayTracer::Math::Vector3D viewDir = (cam->getOrigin() - hitPoint).normalized();
 
                 for (auto &light : lights) {
                     if (!light)
@@ -83,7 +84,7 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::strin
                         }
                     }
 
-                    ModelInfos infos = ModelInfos(hitPoint, normal, Math::Vector3D(), lightDir, baseColor, scene->getAmbient(), inShadow);
+                    ModelInfos infos = ModelInfos(hitPoint, normal, viewDir, lightDir, baseColor, scene->getAmbient(), inShadow);
                     std::shared_ptr<Material> material = scene->getMaterials().at(closestPrim->getMaterial());
 
                     finalColor += material->shade(infos);

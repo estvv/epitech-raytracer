@@ -27,7 +27,7 @@ namespace RayTracer
             public:
                 // Constructors
                 Phong();
-                // Phong(double specularStrength, double shineFocus);
+                Phong(double specularStrength, double shineFocus);
 
                 // Destructors
                 ~Phong();
@@ -56,6 +56,6 @@ namespace RayTracer
         };
 
         // Functions
-        std::ostream &operator<<(std::ostream &os, const Phong &lambert);
+        std::ostream &operator<<(std::ostream &os, const Phong &phong);
     };
 };

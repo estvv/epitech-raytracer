@@ -16,26 +16,27 @@ extern "C"
     }
 }
 
-// std::ostream &RayTracer::Models::operator<<(std::ostream &os, const Models::Phong &phong)
-// {
-//     return os << "(Phong: (SpecularStrength: " << phong.getSpecularStrength() << "), (ShineFocus: " << phong.getShineFocus() << "))";
-// }
+std::ostream &RayTracer::Models::operator<<(std::ostream &os, const Models::Phong &phong)
+{
+    return os << "(Phong: (SpecularStrength: " << phong.getSpecularStrength() << "), (ShineFocus: " << phong.getShineFocus() << "))";
+}
 
 // Constructors
 RayTracer::Models::Phong::Phong()
 {
-    // this->_specularStrength = 0;
-    // this->_shineFocus = 0;
-    // Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
+    this->_specularStrength = 0;
+    this->_shineFocus = 0;
+    Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
     this->initAttributes();
 }
 
-// RayTracer::Models::Phong::Phong(double specularStrength, double shineFocus)
-// {
-//     this->_specularStrength = specularStrength;
-//     this->_shineFocus = shineFocus;
-//     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
-// }
+RayTracer::Models::Phong::Phong(double specularStrength, double shineFocus)
+{
+    this->_specularStrength = specularStrength;
+    this->_shineFocus = shineFocus;
+    Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
+    this->initAttributes();
+}
 
 // Destructors
 RayTracer::Models::Phong::~Phong()
@@ -72,9 +73,9 @@ void RayTracer::Models::Phong::setShineFocus(double shineFocus)
 // Methods
 void RayTracer::Models::Phong::display(void) const
 {
-    std::cout << "oui super" << std::endl;
+    // std::cout << "oui super" << std::endl;
 
-    // Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
+    Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
 }
 
 RayTracer::Color RayTracer::Models::Phong::compute(const ModelInfos &infos) const

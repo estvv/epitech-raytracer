@@ -198,7 +198,7 @@ double RayTracer::Math::Vector3D::getZ(void) const
 // Methods
 double RayTracer::Math::Vector3D::length(void) const
 {
-    return abs(sqrt(pow(this->_x, 2) + pow(this->_y, 2) + pow(this->_z, 2)));
+    return fabs(sqrt(pow(this->_x, 2) + pow(this->_y, 2) + pow(this->_z, 2)));
 }
 
 double RayTracer::Math::Vector3D::dot(const Vector3D &other) const
