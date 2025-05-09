@@ -20,6 +20,7 @@
 #include "Color.hpp"
 #include "AttributesManager.hpp"
 #include "Logger.hpp"
+#include "Equation.hpp"
 
 // Macros
 #define EPSILON 1e-4
@@ -50,6 +51,7 @@ namespace RayTracer
             double getCenterRadius(void) const;
             double getExternRadius(void) const;
             Color getColor(void) const;
+            Math::Axis getAxis(void) const;
             std::string getType(void) const;
 
             // Setters
@@ -57,6 +59,7 @@ namespace RayTracer
             void setCenterRadius(double radius);
             void setExternRadius(double radius);
             void setColor(Color color);
+            void setAxis(Math::Axis axis);
 
             // Methods
             Math::Vector3D normalAt(const Math::Point3D &point) const;
@@ -65,20 +68,17 @@ namespace RayTracer
             // Attributes
             void initAttributes(void);
             bool setAttribute(const std::string &key, Parsing::Object value);
+            void rotation(void) {};
 
             private:
                 Color _color;
                 double _centerRadius;
                 double _externRadius;
                 Math::Point3D _center;
+                Math::Axis _axis;
                 AttributesManager _setter;
     };
 
     // Functions
     std::ostream &operator<<(std::ostream &os, const RayTracer::Torus &torus);
-    bool isZero(double x);
-    double cbrt_safe(double x);
-    std::vector<double> solveQuadratic(double a, double b, double c);
-    std::vector<double> solveCubic(double a, double b, double c, double d);
-    std::vector<double> solveQuartic(double A, double B, double C, double D, double E);
 }
