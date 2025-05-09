@@ -49,6 +49,7 @@ namespace RayTracer
             Math::Axis getAxis(void) const;
             double getPosition(void) const;
             double getRotation(void) const;
+            std::string getMaterial(void) const;
             std::string getType(void) const;
 
             // Setters
@@ -61,10 +62,12 @@ namespace RayTracer
             void setAxis(const Math::Axis &axis);
             void setPosition(const double &position);
             void setRotation(const double &rotation);
+            void setMaterial(const std::string &material);
 
             // Methods
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
+            void display(void);
             void rotation(void);
 
             // Attributes
@@ -81,6 +84,7 @@ namespace RayTracer
             double _position;
             Math::Point3D _centroid;
             double _angle;
+            std::string _material;
             AttributesManager _setter;
     };
 

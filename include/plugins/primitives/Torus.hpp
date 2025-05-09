@@ -52,6 +52,7 @@ namespace RayTracer
             double getExternRadius(void) const;
             Color getColor(void) const;
             Math::Axis getAxis(void) const;
+            std::string getMaterial(void) const;
             std::string getType(void) const;
 
             // Setters
@@ -60,6 +61,8 @@ namespace RayTracer
             void setExternRadius(double radius);
             void setColor(Color color);
             void setAxis(Math::Axis axis);
+            void setMaterial(const std::string &material);
+
 
             // Methods
             Math::Vector3D normalAt(const Math::Point3D &point) const;
@@ -68,15 +71,17 @@ namespace RayTracer
             // Attributes
             void initAttributes(void);
             bool setAttribute(const std::string &key, Parsing::Object value);
-            void rotation(void) {};
+            void rotation(void);
+            void display(void);
 
-            private:
-                Color _color;
-                double _centerRadius;
-                double _externRadius;
-                Math::Point3D _center;
-                Math::Axis _axis;
-                AttributesManager _setter;
+        private:
+            Color _color;
+            double _centerRadius;
+            double _externRadius;
+            Math::Point3D _center;
+            Math::Axis _axis;
+            std::string _material;
+            AttributesManager _setter;
     };
 
     // Functions

@@ -267,6 +267,11 @@ void RayTracer::Triangle::rotation(void)
     this->setC(this->getC().rotation(this->_angle, this->_centroid, this->_axis));
     this->getNormal().rotation(this->_angle, this->_centroid, this->_axis);
 }
+
+void RayTracer::Triangle::display(void)
+{
+    Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
+}
 // Attributes
 void RayTracer::Triangle::initAttributes(void)
 {

@@ -123,6 +123,11 @@ RayTracer::Math::Axis RayTracer::Torus::getAxis(void) const
     return this->_axis;
 }
 
+std::string RayTracer::Torus::getMaterial(void) const
+{
+    return this->_material;
+}
+
 std::string RayTracer::Torus::getType(void) const
 {
     return "Torus";
@@ -152,6 +157,11 @@ void RayTracer::Torus::setColor(Color color)
 void RayTracer::Torus::setAxis(Math::Axis axis)
 {
     this->_axis = axis;
+}
+
+void RayTracer::Torus::setMaterial(const std::string &material)
+{
+    this->_material = material;
 }
 
 RayTracer::Math::Vector3D RayTracer::Torus::normalAt(const RayTracer::Math::Point3D &point) const
@@ -253,7 +263,16 @@ void RayTracer::Torus::initAttributes(void)
     this->_setter.registerAttribute("center_radius", [&](Parsing::Object value) {this->setCenterRadius(static_cast<double>(value));});
     this->_setter.registerAttribute("extern_radius", [&](Parsing::Object value) {this->setExternRadius(static_cast<double>(value));});
     this->_setter.registerAttribute("axis", [&](Parsing::Object value) {this->setAxis(static_cast<Math::Axis>(value));});
+    this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
 }
+
+void RayTracer::Torus::rotation(void) {}
+
+void RayTracer::Torus::display(void)
+{
+    Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
+}
+
 
 bool RayTracer::Torus::setAttribute(const std::string &key, Parsing::Object value)
 {
