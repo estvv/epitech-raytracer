@@ -12,7 +12,7 @@
 // Functions
 std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Math::Point3D &point)
 {
-	return os << "(Point3D: " << point.getX() << ", " << point.getY() << ", " << point.getY() << ")";
+	return os << "(Point3D: " << point.getX() << ", " << point.getY() << ", " << point.getZ() << ")";
 }
 
 // Constructors
