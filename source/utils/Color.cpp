@@ -106,12 +106,25 @@ RayTracer::Color &RayTracer::Color::operator*=(const Color &color)
 	return *this;
 }
 
-RayTracer::Color RayTracer::Color::operator+(const double &value) const
+RayTracer::Color RayTracer::Color::operator/(const Color &color) const
+{
+	return RayTracer::Color(this->_r / color._r, this->_g / color._g, this->_b / color._b);
+}
+
+RayTracer::Color &RayTracer::Color::operator/=(const Color &color)
+{
+	this->_r /= color._r;
+	this->_g /= color._g;
+	this->_b /= color._b;
+	return *this;
+}
+
+RayTracer::Color RayTracer::Color::operator+(double value) const
 {
 	return RayTracer::Color(this->_r + value, this->_g + value, this->_b + value);
 }
 
-RayTracer::Color &RayTracer::Color::operator+=(const double &value)
+RayTracer::Color &RayTracer::Color::operator+=(double value)
 {
 	this->_r += value;
 	this->_g += value;
@@ -119,12 +132,12 @@ RayTracer::Color &RayTracer::Color::operator+=(const double &value)
 	return *this;
 }
 
-RayTracer::Color RayTracer::Color::operator-(const double &value) const
+RayTracer::Color RayTracer::Color::operator-(double value) const
 {
 	return RayTracer::Color(this->_r - value, this->_g - value, this->_b - value);
 }
 
-RayTracer::Color &RayTracer::Color::operator-=(const double &value)
+RayTracer::Color &RayTracer::Color::operator-=(double value)
 {
 	this->_r -= value;
 	this->_g -= value;
@@ -132,16 +145,29 @@ RayTracer::Color &RayTracer::Color::operator-=(const double &value)
 	return *this;
 }
 
-RayTracer::Color RayTracer::Color::operator*(const double &value) const
+RayTracer::Color RayTracer::Color::operator*(double value) const
 {
 	return RayTracer::Color(this->_r * value, this->_g * value, this->_b * value);
 }
 
-RayTracer::Color &RayTracer::Color::operator*=(const double &value)
+RayTracer::Color &RayTracer::Color::operator*=(double value)
 {
 	this->_r *= value;
 	this->_g *= value;
 	this->_b *= value;
+	return *this;
+}
+
+RayTracer::Color RayTracer::Color::operator/(double value) const
+{
+	return RayTracer::Color(this->_r / value, this->_g / value, this->_b / value);
+}
+
+RayTracer::Color &RayTracer::Color::operator/=(double value)
+{
+	this->_r /= value;
+	this->_g /= value;
+	this->_b /= value;
 	return *this;
 }
 

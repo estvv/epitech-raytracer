@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2024
 ** raytracer
 ** File description:
-** PluginsLoader
+** PluginsManager
 */
 
 #pragma once
@@ -16,7 +16,7 @@
 
 // Methods
 template<class T>
-std::shared_ptr<T> RayTracer::PluginsLoader::getInstance(const std::string &name)
+std::shared_ptr<T> RayTracer::PluginsManager::getInstance(const std::string &name)
 {
     std::shared_ptr<T>(*my_func)();
 

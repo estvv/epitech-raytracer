@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** raytracer
 ** File description:
-** PluginsLoader
+** PluginsManager
 */
 
 #pragma once
@@ -17,14 +17,14 @@
 
 namespace RayTracer
 {
-    class PluginsLoader
+    class PluginsManager
     {
         public:
             // Constructors
-            PluginsLoader(const std::string &filename);
+            PluginsManager(const std::string &filename);
 
             // Destructors
-            ~PluginsLoader();
+            ~PluginsManager();
 
             // Methods
             template<class T>
@@ -37,4 +37,4 @@ namespace RayTracer
 };
 
 // Templates
-#include "PluginsLoader.tpp"
+#include "PluginsManager.tpp"

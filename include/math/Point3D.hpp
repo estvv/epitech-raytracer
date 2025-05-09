@@ -50,9 +50,9 @@ namespace RayTracer
                 double getZ(void) const;
 
                 // Setters
-                void setX(const double &x);
-                void setY(const double &y);
-                void setZ(const double &z);
+                void setX(double x);
+                void setY(double y);
+                void setZ(double z);
 
                 // Methods
                 RayTracer::Math::Point3D rotation(double angle, Point3D centroid, RayTracer::Math::Axis axis) const;

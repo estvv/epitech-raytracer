@@ -10,4 +10,4 @@ vgcore.*
 *.o
 *.so
 *.a
-*.png
+*.ppm

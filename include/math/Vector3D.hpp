@@ -46,14 +46,14 @@ namespace RayTracer
                 Vector3D operator/(const Vector3D &value) const;
                 Vector3D &operator/=(const Vector3D &value);
 
-                Vector3D operator+(const double &value) const;
-                Vector3D &operator+=(const double &value);
-                Vector3D operator-(const double &value) const;
-                Vector3D &operator-=(const double &value);
-                Vector3D operator*(const double &value) const;
-                Vector3D &operator*=(const double &value);
-                Vector3D operator/(const double &value) const;
-                Vector3D &operator/=(const double &value);
+                Vector3D operator+(double value) const;
+                Vector3D &operator+=(double value);
+                Vector3D operator-(double value) const;
+                Vector3D &operator-=(double value);
+                Vector3D operator*(double value) const;
+                Vector3D &operator*=(double value);
+                Vector3D operator/(double value) const;
+                Vector3D &operator/=(double value);
 
                 // Setters
                 void setX(const double &x);
@@ -71,6 +71,8 @@ namespace RayTracer
                 Vector3D normalized(void) const;
                 Vector3D cross(const Vector3D &other) const;
                 RayTracer::Math::Vector3D rotation(double angle, RayTracer::Math::Point3D &centroid, RayTracer::Math::Axis axis);
+                Vector3D reflect(const Vector3D &normal) const;
+                Vector3D inverted(void) const;
 
             private:
                 double _x;
