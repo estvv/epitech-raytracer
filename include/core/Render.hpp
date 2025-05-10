@@ -18,6 +18,7 @@
 #include "Logger.hpp"
 #include "ModelInfos.hpp"
 #include "Lambert.hpp"
+#include "Tracer.hpp"
 
 namespace RayTracer
 {
@@ -31,7 +32,7 @@ namespace RayTracer
             ~Rendering();
 
             // Methods
-            void render(std::shared_ptr<Scene> scene, const std::string &filepath);
+            void render(const std::shared_ptr<Scene> &scene, const std::string &filepath);
 
         private:
     };

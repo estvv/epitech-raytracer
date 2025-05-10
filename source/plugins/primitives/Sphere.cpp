@@ -150,7 +150,7 @@ double RayTracer::Sphere::getHitDistance(const RayTracer::Ray &ray) const
 {
     RayTracer::Math::Vector3D oc = ray.getOrigin() - this->_center;
     double a = ray.getDirection().dot(ray.getDirection());
-    double b = 2.0 * oc.dot(ray.getDirection());
+    double b = 2 * oc.dot(ray.getDirection());
     double c = oc.dot(oc) - this->_radius * this->_radius;
     double discriminant = b * b - 4 * a * c;
 
@@ -158,8 +158,8 @@ double RayTracer::Sphere::getHitDistance(const RayTracer::Ray &ray) const
         return INFINITY;
     } else {
         double sqrtDiscriminant = std::sqrt(discriminant);
-        double t1 = (-b - sqrtDiscriminant) / (2.0 * a);
-        double t2 = (-b + sqrtDiscriminant) / (2.0 * a);
+        double t1 = (-b - sqrtDiscriminant) / (2 * a);
+        double t2 = (-b + sqrtDiscriminant) / (2 * a);
 
         if (t1 > EPSILON)
             return t1;

@@ -44,8 +44,14 @@ RayTracer::SceneBuilder &RayTracer::SceneBuilder::addDiffuse(double diffuse)
     return *this;
 }
 
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addBackgroundColor(const Color &backgroundColor)
+{
+    this->_backgroundColor = backgroundColor;
+    return *this;
+}
+
 // Builder
 std::shared_ptr<RayTracer::Scene> RayTracer::SceneBuilder::build(void)
 {
-    return std::make_shared<RayTracer::Scene>(this->_camera, this->_primitives, this->_lights, this->_materials, this->_ambient, this->_diffuse);
+    return std::make_shared<RayTracer::Scene>(this->_camera, this->_primitives, this->_lights, this->_materials, this->_ambient, this->_diffuse, this->_backgroundColor);
 }

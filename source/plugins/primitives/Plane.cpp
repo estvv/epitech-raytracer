@@ -169,7 +169,6 @@ RayTracer::Math::Vector3D RayTracer::Plane::normalAt(const RayTracer::Math::Poin
 
 double RayTracer::Plane::getHitDistance(const RayTracer::Ray &ray) const
 {
-    // std::cout << *this << std::endl;
     if (this->_axis == RayTracer::Math::Axis::NONE)
         return INFINITY;
 

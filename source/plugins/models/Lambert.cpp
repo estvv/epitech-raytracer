@@ -16,16 +16,16 @@ extern "C"
     }
 }
 
-// std::ostream &RayTracer::Models::operator<<(std::ostream &os, const Lambert &lambert)
-// {
-//     return os << "(Lambert)";
-// }
+std::ostream &RayTracer::Models::operator<<(std::ostream &os, const Lambert &lambert)
+{
+    return os << "(Lambert: " << "(Exposure: " << lambert.getExposure() << "))";
+}
 
 // Constructors
 RayTracer::Models::Lambert::Lambert()
 {
     this->initAttributes();
-    // Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
+    Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
 // Destructors
@@ -55,7 +55,7 @@ RayTracer::Color RayTracer::Models::Lambert::compute(const ModelInfos &infos) co
 {
     double dotNL = std::max(0.0, infos.getNormal().dot(infos.getLightDir()));
     double exposure = this->getExposure();
-    double diffuse = std::pow(dotNL, 1.0 / std::max(0.01, exposure));
+    double diffuse = std::pow(dotNL, 1 / std::max(0.01, exposure));
 
     if (!infos.getInShadow())
         return (infos.getBaseColor() * diffuse);
@@ -65,8 +65,7 @@ RayTracer::Color RayTracer::Models::Lambert::compute(const ModelInfos &infos) co
 
 void RayTracer::Models::Lambert::display(void) const
 {
-    std::cout << "oui super" << std::endl;
-    // Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
+    Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
 }
 
 // Attributes

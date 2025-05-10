@@ -9,7 +9,7 @@
 #include "Scene.hpp"
 
 // Constructors
-RayTracer::Scene::Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_ptr<Primitive>> primitives, std::vector<std::shared_ptr<Light>> lights, std::map<std::string, std::shared_ptr<Material>> materials, double ambient, double diffuse)
+RayTracer::Scene::Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_ptr<Primitive>> primitives, std::vector<std::shared_ptr<Light>> lights, std::map<std::string, std::shared_ptr<Material>> materials, double ambient, double diffuse, const Color &backgroundColor)
 {
     this->_camera = camera;
     this->_primitives = primitives;
@@ -17,6 +17,7 @@ RayTracer::Scene::Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_
     this->_materials = materials;
     this->_ambient = ambient;
     this->_diffuse = diffuse;
+    this->_backgroundColor = backgroundColor;
 }
 
 RayTracer::Scene::Scene(const Scene &scene)
@@ -53,17 +54,17 @@ std::shared_ptr<RayTracer::Camera> RayTracer::Scene::getCamera(void) const
     return this->_camera;
 }
 
-std::vector<std::shared_ptr<RayTracer::Primitive>> RayTracer::Scene::getPrimitives(void) const
+const std::vector<std::shared_ptr<RayTracer::Primitive>> &RayTracer::Scene::getPrimitives(void) const
 {
     return this->_primitives;
 }
 
-std::vector<std::shared_ptr<RayTracer::Light>> RayTracer::Scene::getLights(void) const
+const std::vector<std::shared_ptr<RayTracer::Light>> &RayTracer::Scene::getLights(void) const
 {
     return this->_lights;
 }
 
-std::map<std::string, std::shared_ptr<RayTracer::Material>> RayTracer::Scene::getMaterials(void) const
+const std::map<std::string, std::shared_ptr<RayTracer::Material>> &RayTracer::Scene::getMaterials(void) const
 {
     return this->_materials;
 }
@@ -76,4 +77,9 @@ double RayTracer::Scene::getAmbient(void) const
 double RayTracer::Scene::getDiffuse(void) const
 {
     return this->_diffuse;
+}
+
+const RayTracer::Color &RayTracer::Scene::getBackgroundColor(void) const
+{
+    return this->_backgroundColor;
 }

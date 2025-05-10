@@ -51,6 +51,6 @@ namespace RayTracer
         };
 
         // Functions
-        // std::ostream &operator<<(std::ostream &os, const Lambert &lambert);
+        std::ostream &operator<<(std::ostream &os, const Lambert &lambert);
     };
 };

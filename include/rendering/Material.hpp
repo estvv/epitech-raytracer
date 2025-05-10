@@ -17,9 +17,12 @@
 #include "Phong.hpp"
 #include "Model.hpp"
 #include "Ray.hpp"
+#include "Tracer.hpp"
 
 namespace RayTracer
 {
+    class Tracer;
+
     class Material
     {
         public:
@@ -39,8 +42,9 @@ namespace RayTracer
             double getRoughness(void) const;
 
             // Methods
-            Color shade(const ModelInfos &infos) const;
+            Color applyModels(const ModelInfos &infos, const Tracer &tracer, int depth) const;
             void display(void) const;
+            Color applyReflectivity(const ModelInfos &infos, const Tracer &tracer, const Color &color, int depth) const;
 
         private:
             double _reflectivity;

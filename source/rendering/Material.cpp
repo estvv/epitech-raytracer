@@ -73,14 +73,44 @@ double RayTracer::Material::getRoughness(void) const
 }
 
 // Methods
-RayTracer::Color RayTracer::Material::shade(const ModelInfos &infos) const
+RayTracer::Color RayTracer::Material::applyModels(const ModelInfos &infos, const Tracer &tracer, int depth) const
 {
+    if (depth >= MAX_RECURSION_DEPTH)
+        return infos.getBaseColor();
+
     Color result = infos.getBaseColor();
 
-    for (auto &model : this->_models) {
+    for (auto &model : this->_models)
         result += model->getModel()->compute(infos);
-    }
+
+    if (this->_reflectivity > 0)
+        return applyReflectivity(infos, tracer, result, depth);
+
     return result;
+}
+
+RayTracer::Color RayTracer::Material::applyReflectivity(const ModelInfos &infos, const Tracer &tracer, const Color &color, int depth) const
+{
+    if (depth >= MAX_RECURSION_DEPTH)
+        return color;
+
+    // R = N * 2(N.V) - V
+    // N = normal
+    // V = direction de la caméra
+    // R = vecteur réfléchie
+    Math::Vector3D N = infos.getNormal().normalized();
+    Math::Vector3D V = infos.getViewDir().normalized();
+    Math::Vector3D R = (N * (2 * N.dot(V)) - V).normalized();
+
+    Ray reflectedRay(infos.getHitPoint() + N * EPSILON, R);
+    std::pair<Color, bool> colorInfos = tracer.trace(reflectedRay, depth + 1);
+    Color reflectedColor = colorInfos.first;
+    bool hit = colorInfos.second;
+
+    if (!hit)
+        reflectedColor = tracer.getSkyColor(reflectedRay);
+
+    return color * (1 - this->_reflectivity) + reflectedColor * this->_reflectivity;
 }
 
 void RayTracer::Material::display(void) const

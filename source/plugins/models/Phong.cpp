@@ -73,18 +73,16 @@ void RayTracer::Models::Phong::setShineFocus(double shineFocus)
 // Methods
 void RayTracer::Models::Phong::display(void) const
 {
-    // std::cout << "oui super" << std::endl;
-
     Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
 }
 
 RayTracer::Color RayTracer::Models::Phong::compute(const ModelInfos &infos) const
 {
-    RayTracer::Math::Vector3D normal = infos.getNormal();
-    RayTracer::Math::Vector3D lightDir = infos.getLightDir();
-    RayTracer::Math::Vector3D reflectDir = (normal * (2.0 * normal.dot(lightDir)) - lightDir).normalized();
+    Math::Vector3D normal = infos.getNormal();
+    Math::Vector3D lightDir = infos.getLightDir();
+    Math::Vector3D reflectDir = (normal * (2 * normal.dot(lightDir)) - lightDir).normalized();
     double spec = std::pow(std::max(0.0, reflectDir.dot(infos.getViewDir())), this->_shineFocus);
-    RayTracer::Color specularColor = RayTracer::Color(255.0, 255.0, 255.0) * (spec * this->_specularStrength);
+    Color specularColor = Color(255, 255, 255) * (spec * this->_specularStrength);
 
     return specularColor;
 }
