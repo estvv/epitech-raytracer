@@ -10,74 +10,34 @@ scene:
     }
 }
 
-# Camera settings
 camera:
 {
-    @include "utils/camera/camera.cfg"
-    # Overwrite possibility
-    # fov = 80.0
+    @include "utils/camera/camera.cfg",
+    fov = 70.0
 }
 
 # Materials list
 materials:
 (
     {
-        name = "mat_name",
-        type = "diffuse",
-        color:
-        {
-            r = 0.0,
-            g = 0.0,
-            b = 0.0,
-        },
-        reflectivity = 0.0,
-        refractivity = 0.0,
-    },
-    {
-        name = "mat_mirror_name",
-        type = "specular",
-        color:
-        {
-            r = 0.0,
-            g = 0.0,
-            b = 0.0,
-        },
-        reflectivity = 0.0,
-        refractivity = 0.0,
-    },
-    {
-        name = "mat_glass_name",
-        type = "refractive",
-        color:
-        {
-            r = 0.0,
-            g = 0.0,
-            b = 0.0,
-        },
-        reflectivity = 0.0,
-        refractivity = 0.0,
+        @include "utils/materials/matte.cfg"
     }
 )
 
-# Primitives list
-primitives:
+# Objects list
+objects:
 (
     {
-        type = "sphere",
+        @include "utils/primitives/sphere.cfg"
+        @include "utils/colors/red.cfg"
         position:
         {
             x = 0.0,
             y = 0.0,
-            z = 0.0,
+            z = 0.0
         },
-        radius = 0.0,
-        material = "name",
-    },
-    {
-        type = "plane",
-        axis = "name",
-        position = 0.0,
-        material = "name",
+        radius = 0.0
+        material = "matte"
     }
 )
 
@@ -85,35 +45,12 @@ primitives:
 lights:
 (
     {
-        type = "directional",
+        @include "utils/lights/directional.cfg"
         direction:
         {
             x = 0.0,
             y = 0.0,
-            z = 0.0,
-        },
-        color:
-        {
-            r = 0.0,
-            g = 0.0,
-            b = 0.0,
-        },
-        intensity = 0.0,
-    },
-    {
-        type = "multidirectional",
-        position:
-        {
-            x = 0.0,
-            y = 0.0,
-            z = 0.0,
-        },
-        color:
-        {
-            r = 0.0,
-            g = 0.0,
-            b = 0.0,
-        },
-        intensity = 0.0,
+            z = 0.0
+        }
     }
 )

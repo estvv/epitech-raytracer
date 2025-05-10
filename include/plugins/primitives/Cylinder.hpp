@@ -27,7 +27,7 @@ namespace RayTracer
         public:
             // Constructors
             Cylinder();
-            Cylinder(Color color, double radius, double height, Math::Point3D center);
+            Cylinder(Color color, double radius, double height, Math::Point3D center, std::string material);
             Cylinder(const Cylinder &cylinder);
             Cylinder(Cylinder &&cylinder);
 
@@ -46,17 +46,20 @@ namespace RayTracer
             double getRadius(void) const;
             double getHeight(void) const;
             Math::Point3D getCenter(void) const;
+            std::string getMaterial(void) const;
             std::string getType(void) const;
 
             // Setters
             void setColor(const Color &color);
-            void setRadius(const double &radius);
-            void setHeight(const double &height);
+            void setRadius(double radius);
+            void setHeight(double height);
             void setCenter(const Math::Point3D &center);
+            void setMaterial(const std::string &material);
 
             // Methods
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
+            void display(void);
 
             // Attributes
             void initAttributes(void);
@@ -67,6 +70,7 @@ namespace RayTracer
             double _radius;
             double _height;
             Math::Point3D _center;
+            std::string _material;
             AttributesManager _setter;
     };
 

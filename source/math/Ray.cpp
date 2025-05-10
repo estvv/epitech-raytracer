@@ -19,14 +19,14 @@ RayTracer::Ray::Ray()
 {
     this->_origin = Math::Point3D();
     this->_direction = Math::Vector3D();
-    // Logger::debug("Construction of: " + Logger::coloring(toString(*this), MY_BLUE));
+    // Logger::debug("Constructors:\t" + Logger::coloring(toString(*this), MY_BLUE));
 }
 
 RayTracer::Ray::Ray(RayTracer::Math::Point3D origin, RayTracer::Math::Vector3D direction)
 {
     this->_origin = origin;
     this->_direction = direction;
-    // Logger::debug("Construction of: " + Logger::coloring(toString(*this), MY_BLUE));
+    // Logger::debug("Constructors:\t" + Logger::coloring(toString(*this), MY_BLUE));
 }
 
 RayTracer::Ray::Ray(const Ray &ray)

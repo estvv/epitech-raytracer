@@ -42,7 +42,7 @@ namespace RayTracer
             Math::Rectangle3D getScreen(void) const;
 
             // Setters
-            void setFov(const double &fov);
+            void setFov(double fov);
             void setOrigin(const Math::Point3D &origin);
             void setRotation(const Math::Vector3D &rotation);
             void setResolution(const Math::Point2D &resolution);

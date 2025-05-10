@@ -112,17 +112,17 @@ double RayTracer::Math::Point3D::getZ(void) const
 }
 
 // Setters
-void RayTracer::Math::Point3D::setX(const double &x)
+void RayTracer::Math::Point3D::setX(double x)
 {
     this->_x = x;
 }
 
-void RayTracer::Math::Point3D::setY(const double &y)
+void RayTracer::Math::Point3D::setY(double y)
 {
     this->_y = y;
 }
 
-void RayTracer::Math::Point3D::setZ(const double &z)
+void RayTracer::Math::Point3D::setZ(double z)
 {
     this->_z = z;
 }

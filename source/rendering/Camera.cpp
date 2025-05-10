@@ -130,7 +130,7 @@ RayTracer::Math::Point2D RayTracer::Camera::getResolution(void) const
 }
 
 // Setters
-void RayTracer::Camera::setFov(const double &fov)
+void RayTracer::Camera::setFov(double fov)
 {
     this->_fov = fov;
 }

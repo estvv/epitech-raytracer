@@ -1,0 +1,56 @@
+/*
+** EPITECH PROJECT, 2025
+** raytracer
+** File description:
+** Material
+*/
+
+#pragma once
+
+// Libraries
+#include <memory>
+#include <vector>
+
+// Headers
+#include "Color.hpp"
+#include "Lambert.hpp"
+#include "Phong.hpp"
+#include "Model.hpp"
+#include "Ray.hpp"
+
+namespace RayTracer
+{
+    class Material
+    {
+        public:
+            // Constructors
+            Material();
+            Material(const std::vector<std::shared_ptr<Models::Model>> &models, double reflectivity, double fuzz, double refractivity, double ior, double roughness);
+
+            // Destructors
+            ~Material();
+
+            // Getters
+            std::vector<std::shared_ptr<Models::Model>> getModels(void) const;
+            double getReflectivity(void) const;
+            double getFuzz(void) const;
+            double getRefractivity(void) const;
+            double getIOR(void) const;
+            double getRoughness(void) const;
+
+            // Methods
+            Color shade(const ModelInfos &infos) const;
+            void display(void) const;
+
+        private:
+            double _reflectivity;
+            double _fuzz;
+            double _refractivity;
+            double _ior;
+            double _roughness;
+            std::vector<std::shared_ptr<Models::Model>> _models;
+    };
+
+    // Functions
+    std::ostream &operator<<(std::ostream &os, const Material &material);
+};
