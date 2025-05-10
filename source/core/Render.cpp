@@ -70,7 +70,9 @@ void RayTracer::Rendering::render(std::shared_ptr<Scene> scene, const std::strin
                     if (!light)
                         continue;
 
-                    Math::Vector3D lightDir = (light->getLight()->getOrigin() - hitPoint).normalized();
+                    // Math::Vector3D lightDir = (light->getLight()->getOrigin() - hitPoint).normalized();
+                    // Math::Vector3D lightDir = Math::Vector3D(0, 0, 1).normalized();
+                    Math::Vector3D lightDir = light->getLight()->calculateDirection(hitPoint).normalized();
                     Ray lightRay(hitPoint + normal * EPSILON, lightDir);
                     bool inShadow = false;
 

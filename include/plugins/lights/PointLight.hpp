@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** raytracer
 ** File description:
-** Directional
+** PointLight
 */
 
 #pragma once
@@ -19,24 +19,24 @@
 
 namespace RayTracer
 {
-    class Directional : public virtual ILights
+    class PointLight : public virtual ILights
     {
         public:
             // Constructors
-            Directional();
-            Directional(Math::Point3D origin, Color color);
-            Directional(const Directional &light);
-            Directional(Directional &&light);
+            PointLight();
+            PointLight(Math::Point3D origin, Color color);
+            PointLight(const PointLight &light);
+            PointLight(PointLight &&light);
 
             // Destructors
-            ~Directional();
+            ~PointLight();
 
             // Operators
-            Directional &operator=(const Directional &light);
-            Directional &operator=(Directional &&light);
+            PointLight &operator=(const PointLight &light);
+            PointLight &operator=(PointLight &&light);
 
-            bool operator==(const Directional &light);
-            bool operator!=(const Directional &light);
+            bool operator==(const PointLight &light);
+            bool operator!=(const PointLight &light);
 
             // Getters
             Math::Point3D getOrigin(void) const;
@@ -48,6 +48,7 @@ namespace RayTracer
 
             // Methods
             void display(void);
+            RayTracer::Math::Vector3D calculateDirection(RayTracer::Math::Point3D hitPoint) const;
 
             // Attributes
             void initAttributes(void);
@@ -60,5 +61,5 @@ namespace RayTracer
     };
 
     // Functions
-    std::ostream &operator<<(std::ostream &os, const Directional &light);
+    std::ostream &operator<<(std::ostream &os, const PointLight &light);
 };
