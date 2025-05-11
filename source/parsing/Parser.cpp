@@ -121,7 +121,7 @@ std::map<std::string, std::shared_ptr<RayTracer::Material>> RayTracer::Parsing::
                                             .addModels(this->createModels(materialObj))
                                             .addReflection(reflection.get("reflectivity"), reflection.get("fuzz"))
                                             .addRefraction(refraction.get("refractivity"), refraction.get("ior"))
-                                            .addRoughness(materialObj.get("roughness"))
+                                            .addTransparency(materialObj.get("transparency"))
                                             .build();
 
         material->display();

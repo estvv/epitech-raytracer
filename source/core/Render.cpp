@@ -46,7 +46,7 @@ void RayTracer::Rendering::render(const std::shared_ptr<Scene> &scene, const std
             Ray ray = cam->ray(static_cast<double>(x) / width, static_cast<double>(y) / height);
             Result res = tracer.trace(nullptr, ray, 0);
 
-            if (!res.getHit())
+            if (!res.isHit())
                 this->write_color(ofs, tracer.getSkyColor(ray));
             else
                 this->write_color(ofs, res.getColor() * scene->getAmbient());

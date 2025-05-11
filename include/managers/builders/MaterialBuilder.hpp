@@ -30,7 +30,7 @@ namespace RayTracer
             MaterialBuilder &addModels(std::vector<std::shared_ptr<Models::Model>> models);
             MaterialBuilder &addReflection(double reflectivity, double fuzz);
             MaterialBuilder &addRefraction(double refractivity, double ior);
-            MaterialBuilder &addRoughness(double roughness);
+            MaterialBuilder &addTransparency(double transparency);
 
             // Builder
             std::shared_ptr<Material> build(void);
@@ -41,6 +41,6 @@ namespace RayTracer
             double _fuzz;
             double _refractivity;
             double _ior;
-            double _roughness;
+            double _transparency;
     };
 };
