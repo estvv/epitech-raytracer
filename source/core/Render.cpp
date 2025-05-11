@@ -18,7 +18,7 @@ RayTracer::Rendering::~Rendering()
 {
 }
 
-void write_color(std::ofstream &ofs, RayTracer::Color color)
+void RayTracer::Rendering::write_color(std::ofstream &ofs, RayTracer::Color color)
 {
     color.clamp();
     int r = static_cast<int>(color.getRed());
@@ -44,12 +44,12 @@ void RayTracer::Rendering::render(const std::shared_ptr<Scene> &scene, const std
     for (int y = 0; y < height; y++) {
         for (int x = 0; x < width; x++) {
             Ray ray = cam->ray(static_cast<double>(x) / width, static_cast<double>(y) / height);
-            std::pair<Color, bool> color = tracer.trace(ray, 0);
+            Result res = tracer.trace(nullptr, ray, 0);
 
-            if (!color.second)
-                write_color(ofs, tracer.getSkyColor(ray));
+            if (!res.getHit())
+                this->write_color(ofs, tracer.getSkyColor(ray));
             else
-                write_color(ofs, color.first * scene->getAmbient());
+                this->write_color(ofs, res.getColor() * scene->getAmbient());
 
             double percentage = (y + x) * 100 / (cam->getResolution().getY() + cam->getResolution().getX());
 

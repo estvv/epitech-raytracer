@@ -139,7 +139,7 @@ std::shared_ptr<RayTracer::Scene> RayTracer::Parsing::Parser::createScene(void)
             .addLights(this->createLights())
             .addMaterials(this->createMaterials())
             .addAmbient(sceneConfig.get("ambient"))
-            .addDiffuse(sceneConfig.get("diffuse"))
+            .addDepth(sceneConfig.get("depth"))
             .addPrimitives(this->createPrimitives())
             .addBackgroundColor(sceneConfig.get("color").asColor())
             .build();

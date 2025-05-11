@@ -16,7 +16,6 @@
 #include "Color.hpp"
 #include "Sphere.hpp"
 #include "Logger.hpp"
-#include "ModelInfos.hpp"
 #include "Lambert.hpp"
 #include "Tracer.hpp"
 
@@ -32,6 +31,7 @@ namespace RayTracer
             ~Rendering();
 
             // Methods
+            void write_color(std::ofstream &ofs, RayTracer::Color color);
             void render(const std::shared_ptr<Scene> &scene, const std::string &filepath);
 
         private:

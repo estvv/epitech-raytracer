@@ -44,12 +44,12 @@ namespace RayTracer
             const std::vector<std::shared_ptr<Light>> &getLights(void) const;
             const std::map<std::string, std::shared_ptr<Material>> &getMaterials(void) const;
             double getAmbient(void) const;
-            double getDiffuse(void) const;
+            double getDepth(void) const;
             const Color &getBackgroundColor(void) const;
 
         private:
             double _ambient;
-            double _diffuse;
+            double _depth;
             std::shared_ptr<Camera> _camera;
             std::vector<std::shared_ptr<Light>> _lights;
             std::vector<std::shared_ptr<Primitive>> _primitives;

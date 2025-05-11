@@ -42,7 +42,7 @@ namespace RayTracer
                 void setShineFocus(double shineFocus);
 
                 // Methods
-                Color compute(const ModelInfos &infos) const;
+                Color compute(const Shading &infos) const;
                 void display(void) const;
 
                 // Attributes

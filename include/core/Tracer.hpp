@@ -11,10 +11,20 @@
 #include "Color.hpp"
 #include "Ray.hpp"
 #include "Macros.hpp"
+#include "Material.hpp"
+#include "Light.hpp"
+#include "Primitive.hpp"
+#include "Material.hpp"
+
+#include "Hit.hpp"
+#include "Result.hpp"
+#include "IPrimitives.hpp"
+
 
 namespace RayTracer
 {
     class Scene;
+    class Result;
 
     class Tracer
     {
@@ -26,7 +36,7 @@ namespace RayTracer
             ~Tracer();
 
             // Methods
-            std::pair<Color, bool> trace(const Ray &ray, int depth) const;
+            Result trace(const std::shared_ptr<IPrimitives> &hitPrim, const Ray &ray, int depth) const;
             Color getSkyColor(const Ray &ray) const;
 
         private:

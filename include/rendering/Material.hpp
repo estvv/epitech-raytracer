@@ -18,10 +18,12 @@
 #include "Model.hpp"
 #include "Ray.hpp"
 #include "Tracer.hpp"
+#include "Hit.hpp"
 
 namespace RayTracer
 {
     class Tracer;
+    class Hit;
 
     class Material
     {
@@ -42,9 +44,9 @@ namespace RayTracer
             double getRoughness(void) const;
 
             // Methods
-            Color applyModels(const ModelInfos &infos, const Tracer &tracer, int depth) const;
+            Color applyModels(const Shading &shading, const std::shared_ptr<Hit> &hit, const Tracer &tracer, int depth) const;
             void display(void) const;
-            Color applyReflectivity(const ModelInfos &infos, const Tracer &tracer, const Color &color, int depth) const;
+            Color applyReflectivity(const Shading &shading, const std::shared_ptr<Hit> &hit, const Tracer &tracer, const Color &color, int depth) const;
 
         private:
             double _reflectivity;

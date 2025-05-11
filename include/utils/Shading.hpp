@@ -2,34 +2,25 @@
 ** EPITECH PROJECT, 2025
 ** raytracer
 ** File description:
-** ModelInfos
+** Shading
 */
 
 #pragma once
 
-// Headers
+#include "Math.hpp"
 #include "Color.hpp"
-#include "Vector3D.hpp"
-#include "Point3D.hpp"
-#include "Light.hpp"
-
-#include <vector>
 
 namespace RayTracer
 {
-    class ModelInfos
+    class Shading
     {
         public:
             // Constructors
-            ModelInfos(
-                const Math::Point3D &hitPoint,
-                const Math::Vector3D &normal,
-                const Math::Vector3D &viewDir,
-                const Math::Vector3D &lightDir,
-                const Color &base,
-                double ambient,
-                bool inShadow
-            );
+            Shading();
+            Shading(const Math::Point3D &hit, const Math::Vector3D &normal, const Math::Vector3D &view, const Math::Vector3D &light, const Color &base, double ambient, double depth, bool shadow);
+
+            // Destructors
+            ~Shading();
 
             // Getters
             const Math::Point3D &getHitPoint(void) const;
@@ -38,15 +29,17 @@ namespace RayTracer
             const Math::Vector3D &getLightDir(void) const;
             const Color &getBaseColor(void) const;
             double getAmbient(void) const;
-            bool getInShadow(void) const;
+            double getDepth(void) const;
+            bool isInShadow(void) const;
 
         private:
             Math::Point3D _hitPoint;
             Math::Vector3D _normal;
             Math::Vector3D _viewDir;
             Math::Vector3D _lightDir;
-            Color _base;
+            Color _baseColor;
             double _ambient;
+            double _depth;
             bool _inShadow;
     };
 };

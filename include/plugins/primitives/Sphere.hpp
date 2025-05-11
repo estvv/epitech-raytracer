@@ -20,9 +20,7 @@
 #include "Color.hpp"
 #include "AttributesManager.hpp"
 #include "Logger.hpp"
-
-// Macros
-#define EPSILON 1e-4
+#include "Macros.hpp"
 
 namespace RayTracer
 {

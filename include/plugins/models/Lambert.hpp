@@ -42,7 +42,7 @@ namespace RayTracer
                 void setExposure(double);
 
                 // Methods
-                Color compute(const ModelInfos &infos) const;
+                Color compute(const Shading &infos) const;
                 void display(void) const;
 
             private:

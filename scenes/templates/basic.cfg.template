@@ -2,6 +2,7 @@
 scene:
 {
     ambient = 0.0,
+    depth = 0.0,
     color:
     {
         r = 0.0,

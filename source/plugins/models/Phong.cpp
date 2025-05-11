@@ -76,7 +76,7 @@ void RayTracer::Models::Phong::display(void) const
     Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
 }
 
-RayTracer::Color RayTracer::Models::Phong::compute(const ModelInfos &infos) const
+RayTracer::Color RayTracer::Models::Phong::compute(const Shading &infos) const
 {
     Math::Vector3D normal = infos.getNormal();
     Math::Vector3D lightDir = infos.getLightDir();
