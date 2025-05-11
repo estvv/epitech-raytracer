@@ -73,8 +73,6 @@ void RayTracer::Models::Phong::setShineFocus(double shineFocus)
 // Methods
 void RayTracer::Models::Phong::display(void) const
 {
-    // std::cout << "oui super" << std::endl;
-
     Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
 }
 

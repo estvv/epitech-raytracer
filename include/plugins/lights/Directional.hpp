@@ -24,7 +24,7 @@ namespace RayTracer
         public:
             // Constructors
             Directional();
-            Directional(Math::Point3D origin, Color color);
+            Directional(Math::Vector3D direction, Color color);
             Directional(const Directional &light);
             Directional(Directional &&light);
 
@@ -39,22 +39,23 @@ namespace RayTracer
             bool operator!=(const Directional &light);
 
             // Getters
-            Math::Point3D getOrigin(void) const;
+            Math::Vector3D getDirection(void) const;
             Color getColor(void) const;
 
             // Setters
             void setColor(const Color &color);
-            void setOrigin(const Math::Point3D &origin);
+            void setDirection(const Math::Vector3D &direction);
 
             // Methods
             void display(void);
+            RayTracer::Math::Vector3D calculateDirection(RayTracer::Math::Point3D hitPoint) const;
 
             // Attributes
             void initAttributes(void);
             bool setAttribute(const std::string &key, Parsing::Object value);
 
         private:
-            Math::Point3D _origin;
+            Math::Vector3D _direction;
             Color _color;
             AttributesManager _setter;
     };
