@@ -205,6 +205,8 @@ double RayTracer::Plane::getHitDistance(const RayTracer::Ray &ray) const
     return INFINITY;
 }
 
+void RayTracer::Plane::rotation(void) {}
+
 void RayTracer::Plane::display(void)
 {
     Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));

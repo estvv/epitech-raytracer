@@ -8,4 +8,4 @@
 #pragma once
 
 // Macros
-#define EPSILON             1e-3
+#define EPSILON 1e-4

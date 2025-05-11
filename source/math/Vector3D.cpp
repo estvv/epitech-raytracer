@@ -11,7 +11,7 @@
 // Functions
 std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Math::Vector3D &vector)
 {
-	return os << "(Vector3D: " << vector.getX() << ", " << vector.getY() << ", " << vector.getY() << ")";
+	return os << "(Vector3D: " << vector.getX() << ", " << vector.getY() << ", " << vector.getZ() << ")";
 }
 
 // Constructors
@@ -195,6 +195,23 @@ double RayTracer::Math::Vector3D::getZ(void) const
     return this->_z;
 }
 
+// Setters
+void RayTracer::Math::Vector3D::setX(const double &x)
+{
+    this->_x = x;
+}
+
+void RayTracer::Math::Vector3D::setY(const double &y)
+{
+    this->_y = y;
+}
+
+void RayTracer::Math::Vector3D::setZ(const double &z)
+{
+    this->_z = z;
+}
+
+
 // Methods
 double RayTracer::Math::Vector3D::length(void) const
 {
@@ -212,6 +229,49 @@ RayTracer::Math::Vector3D RayTracer::Math::Vector3D::normalized(void) const
 
     if (len != 0)
         return Vector3D(this->_x / len, this->_y / len, this->_z / len);
+    return *this;
+}
+
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::cross(const Vector3D &other) const
+{
+    return Vector3D(
+        this->_y * other._z - this->_z * other._y,
+        this->_z * other._x - this->_x * other._z,
+        this->_x * other._y - this->_y * other._x
+    );
+}
+
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::rotation(double angle, RayTracer::Math::Point3D &centroid, RayTracer::Math::Axis axis)
+{
+    if (axis == RayTracer::Math::Axis::NONE)
+        return *this;
+
+    float angleRad = angle * M_PI / 180.0;
+    float cosA = std::cos(angleRad);
+    float sinA = std::sin(angleRad);
+    double x = this->getX() - centroid.getX();
+    double y = this->getY() - centroid.getY();
+    double z = this->getZ() - centroid.getZ();
+
+    if (axis == RayTracer::Math::Axis::X) {
+        double yRot = y * cosA - z * sinA;
+        double zRot = y * sinA + z * cosA;
+
+        this->setY(yRot + centroid.getY());
+        this->setZ(zRot + centroid.getZ());
+    } else if (axis == RayTracer::Math::Axis::Y) {
+        double xRot = x * cosA - z * sinA;
+        double zRot = x * sinA + z * cosA;
+
+        this->setX(xRot + centroid.getX());
+        this->setZ(zRot + centroid.getZ());
+    } else if (axis == RayTracer::Math::Axis::Z) {
+        double xRot = x * cosA - y * sinA;
+        double yRot = x * sinA + y * cosA;
+
+        this->setX(xRot + centroid.getX());
+        this->setY(yRot + centroid.getY());
+    }
     return *this;
 }
 

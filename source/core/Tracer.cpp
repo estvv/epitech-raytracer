@@ -65,7 +65,7 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
         if (!light)
             continue;
 
-        Math::Vector3D lightDir = (light->getLight()->getOrigin() - hitPoint).normalized();
+        Math::Vector3D lightDir = light->getLight()->calculateDirection(hitPoint).normalized();
         Ray lightRay(hitPoint + normal * EPSILON, lightDir);
         bool inShadow = false;
 

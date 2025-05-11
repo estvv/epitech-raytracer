@@ -120,6 +120,11 @@ std::string RayTracer::Cylinder::getType(void) const
     return "Cylinder";
 }
 
+RayTracer::Math::Axis RayTracer::Cylinder::getAxis(void) const
+{
+    return this->_axis;
+}
+
 std::string RayTracer::Cylinder::getMaterial(void) const
 {
     return this->_material;
@@ -146,6 +151,16 @@ void RayTracer::Cylinder::setCenter(const Math::Point3D &center)
     this->_center = center;
 }
 
+void RayTracer::Cylinder::setRotation(const double &rotation)
+{
+    this->_rotation = rotation;
+}
+
+void RayTracer::Cylinder::setAxis(const Math::Axis &axis)
+{
+    this->_axis = axis;
+}
+
 void RayTracer::Cylinder::setMaterial(const std::string &material)
 {
     this->_material = material;
@@ -161,12 +176,13 @@ double RayTracer::Cylinder::getHitDistance(const RayTracer::Ray &ray) const
 {
     RayTracer::Math::Vector3D oc = ray.getOrigin() - this->getCenter();
     RayTracer::Math::Vector3D d = ray.getDirection();
-    double a = d.getX() * d.getX() + d.getZ() * d.getZ();
-    double b = 2 * (oc.getX() * d.getX() + oc.getZ() * d.getZ());
-    double c = oc.getX() * oc.getX() + oc.getZ() * oc.getZ() - this->_radius * this->_radius;
+    double a = d.getX() * d.getX() + d.getY() * d.getY();
+    double b = 2 * (oc.getX() * d.getX() + oc.getY() * d.getY());
+    double c = oc.getX() * oc.getX() + oc.getY() * oc.getY() - this->_radius * this->_radius;
+
     double discriminant = b * b - 4 * a * c;
-    double y0 = this->_center.getY() - (this->_height / 2);
-    double y1 = this->_center.getY() + (this->_height / 2);
+    double z0 = this->_center.getZ() - (this->_height / 2);
+    double z1 = this->_center.getZ() + (this->_height / 2);
 
     // --- Check side hits
     if (discriminant >= 0) {
@@ -176,39 +192,46 @@ double RayTracer::Cylinder::getHitDistance(const RayTracer::Ray &ray) const
 
         for (double t : {t0, t1}) {
             if (t < 0) continue;
-            double y = ray.getOrigin().getY() + t * d.getY();
-            if (y >= y0 && y <= y1)
-                return true;
+            double z = ray.getOrigin().getZ() + t * d.getZ();
+            if (z >= z0 && z <= z1)
+                return t;
         }
     }
 
     // --- Check bottom cap
-    if (std::abs(d.getY()) > 1e-6) { // avoid division by 0
-        double t_cap = (y0 - ray.getOrigin().getY()) / d.getY();
+    if (std::abs(d.getZ()) > 1e-6) { // avoid division by 0
+        double t_cap = (z0 - ray.getOrigin().getZ()) / d.getZ();
         if (t_cap >= 0) {
             double x = ray.getOrigin().getX() + t_cap * d.getX();
-            double z = ray.getOrigin().getZ() + t_cap * d.getZ();
+            double y = ray.getOrigin().getY() + t_cap * d.getY();
             double dx = x - this->_center.getX();
-            double dz = z - this->_center.getZ();
-            if ((dx * dx + dz * dz) <= this->_radius * this->_radius)
-                return true;
+            double dy = y - this->_center.getY();
+            if ((dx * dx + dy * dy) <= this->_radius * this->_radius)
+                return t_cap;
         }
     }
 
     // --- Check top cap
     if (std::abs(d.getY()) > 1e-6) {
-        double t_cap = (y1 - ray.getOrigin().getY()) / d.getY();
+        double t_cap = (z1 - ray.getOrigin().getZ()) / d.getZ();
         if (t_cap >= 0) {
             double x = ray.getOrigin().getX() + t_cap * d.getX();
-            double z = ray.getOrigin().getZ() + t_cap * d.getZ();
+            double y = ray.getOrigin().getY() + t_cap * d.getY();
             double dx = x - this->_center.getX();
-            double dz = z - this-> _center.getZ();
-            if ((dx * dx + dz * dz) <= this->_radius * this->_radius)
-                return true;
+            double dy = y - this-> _center.getY();
+            if ((dx * dx + dy * dy) <= this->_radius * this->_radius)
+                return t_cap;
         }
     }
 
-    return false;
+    return INFINITY;
+}
+
+void RayTracer::Cylinder::rotation(void)
+{
+    std::cout << this->getCenter().getX() << " " << this->getCenter().getY() << " " << this->getCenter().getZ() << std::endl;
+    this->setCenter(this->getCenter().rotation(this->_rotation, this->getCenter(), this->getAxis()));
+    std::cout << this->getCenter().getX() << " " << this->getCenter().getY() << " " << this->getCenter().getZ() << std::endl;
 }
 
 void RayTracer::Cylinder::display(void)
@@ -223,6 +246,8 @@ void RayTracer::Cylinder::initAttributes(void)
     this->_setter.registerAttribute("position", [&](Parsing::Object value) {this->setCenter(static_cast<Math::Point3D>(value));});
     this->_setter.registerAttribute("radius", [&](Parsing::Object value) {this->setRadius(static_cast<double>(value));});
     this->_setter.registerAttribute("height", [&](Parsing::Object value) {this->setHeight(static_cast<double>(value));});
+    this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<double>(value));});
+    this->_setter.registerAttribute("axis", [&](Parsing::Object value) {this->setAxis(static_cast<Math::Axis>(value));});
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
 }
 

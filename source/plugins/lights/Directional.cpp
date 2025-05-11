@@ -19,21 +19,21 @@ extern "C"
 
 std::ostream &RayTracer::operator<<(std::ostream &os, const Directional &light)
 {
-    return os << "(Directional: (Color: " << light.getColor() << "), (Origin: " << light.getOrigin() << "))";
+    return os << "(Directional: (Color: " << light.getColor() << "), (Direction: " << light.getDirection() << "))";
 }
 
 // Constructors
 RayTracer::Directional::Directional()
 {
-    this->_origin = Math::Point3D();
+    this->_direction = Math::Vector3D(1, 1, 1);
     this->_color = Color(255, 255, 255);
     this->initAttributes();
     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Directional::Directional(Math::Point3D origin, Color color)
+RayTracer::Directional::Directional(Math::Vector3D direction, Color color)
 {
-    this->_origin = origin;
+    this->_direction = direction;
     this->_color = color;
     this->initAttributes();
     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
@@ -41,13 +41,13 @@ RayTracer::Directional::Directional(Math::Point3D origin, Color color)
 
 RayTracer::Directional::Directional(const Directional &light)
 {
-    this->setOrigin(light.getOrigin());
+    this->setDirection(light.getDirection());
     this->setColor(light.getColor());
 }
 
 RayTracer::Directional::Directional(Directional &&light)
 {
-    this->setOrigin(light.getOrigin());
+    this->setDirection(light.getDirection());
     this->setColor(light.getColor());
 }
 
@@ -59,32 +59,32 @@ RayTracer::Directional::~Directional()
 // Operators
 RayTracer::Directional &RayTracer::Directional::operator=(const Directional &light)
 {
-    this->setOrigin(light.getOrigin());
+    this->setDirection(light.getDirection());
     this->setColor(light.getColor());
     return *this;
 }
 
 RayTracer::Directional &RayTracer::Directional::operator=(Directional &&light)
 {
-    this->setOrigin(light.getOrigin());
+    this->setDirection(light.getDirection());
     this->setColor(light.getColor());
     return *this;
 }
 
 bool RayTracer::Directional::operator==(const Directional &light)
 {
-    return this->getOrigin() == light.getOrigin() && this->getColor() == light.getColor();
+    return this->getDirection() == light.getDirection() && this->getColor() == light.getColor();
 }
 
 bool RayTracer::Directional::operator!=(const Directional &light)
 {
-    return this->getOrigin() != light.getOrigin() || this->getColor() != light.getColor();
+    return this->getDirection() != light.getDirection() || this->getColor() != light.getColor();
 }
 
 // Getters
-RayTracer::Math::Point3D RayTracer::Directional::getOrigin(void) const
+RayTracer::Math::Vector3D RayTracer::Directional::getDirection(void) const
 {
-    return this->_origin;
+    return this->_direction;
 }
 
 RayTracer::Color RayTracer::Directional::getColor(void) const
@@ -98,9 +98,9 @@ void RayTracer::Directional::setColor(const Color &color)
     this->_color = color;
 }
 
-void RayTracer::Directional::setOrigin(const Math::Point3D &origin)
+void RayTracer::Directional::setDirection(const Math::Vector3D &direction)
 {
-    this->_origin = origin;
+    this->_direction = direction;
 }
 
 // Methods
@@ -109,11 +109,16 @@ void RayTracer::Directional::display(void)
     Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
 }
 
+RayTracer::Math::Vector3D RayTracer::Directional::calculateDirection(RayTracer::Math::Point3D hitPoint[[maybe_unused]]) const
+{
+    return this->getDirection();
+}
+
 // Attributes
 void RayTracer::Directional::initAttributes(void)
 {
     this->_setter.registerAttribute("color", [&](Parsing::Object value) {this->setColor(static_cast<Color>(value));});
-    this->_setter.registerAttribute("direction", [&](Parsing::Object value) {this->setOrigin(static_cast<Math::Point3D>(value));});
+    this->_setter.registerAttribute("direction", [&](Parsing::Object value) {this->setDirection(static_cast<Math::Vector3D>(value.asVector3D()));});
 }
 
 bool RayTracer::Directional::setAttribute(const std::string &key, Parsing::Object value)
