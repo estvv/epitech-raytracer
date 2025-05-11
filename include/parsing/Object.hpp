@@ -41,6 +41,7 @@ namespace RayTracer
                 operator std::string(void) const;
                 operator Color(void) const;
                 operator Math::Point3D(void) const;
+                operator Math::Vector3D(void) const;
                 operator Math::Axis(void) const;
 
                 // Getters

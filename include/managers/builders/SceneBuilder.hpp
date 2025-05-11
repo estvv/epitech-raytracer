@@ -14,8 +14,9 @@
 // Headers
 #include "Scene.hpp"
 #include "Camera.hpp"
-#include "IPrimitives.hpp"
-#include "ILights.hpp"
+#include "Primitive.hpp"
+#include "Light.hpp"
+#include "Material.hpp"
 
 namespace RayTracer
 {
@@ -24,8 +25,9 @@ namespace RayTracer
         public:
             // Methods
             SceneBuilder &addCamera(const std::shared_ptr<Camera> &camera);
-            SceneBuilder &addObjects(std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::IPrimitives>>> objects);
-            SceneBuilder &addLights(std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::ILights>>> lights);
+            SceneBuilder &addPrimitives(std::vector<std::shared_ptr<Primitive>> primitives);
+            SceneBuilder &addLights(std::vector<std::shared_ptr<Light>> lights);
+            SceneBuilder &addMaterials(std::map<std::string, std::shared_ptr<Material>> material);
             SceneBuilder &addAmbient(double ambient);
             SceneBuilder &addDiffuse(double diffuse);
 
@@ -36,7 +38,8 @@ namespace RayTracer
             std::shared_ptr<Camera> _camera;
             double _diffuse;
             double _ambient;
-            std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::IPrimitives>>> _objects;
-            std::vector<std::tuple<std::shared_ptr<RayTracer::PluginsLoader>, std::shared_ptr<RayTracer::ILights>>> _lights;
+            std::vector<std::shared_ptr<Primitive>> _primitives;
+            std::vector<std::shared_ptr<Light>> _lights;
+            std::map<std::string, std::shared_ptr<Material>> _materials;
     };
-}
+};

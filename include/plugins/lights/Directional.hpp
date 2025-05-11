@@ -46,6 +46,9 @@ namespace RayTracer
             void setColor(const Color &color);
             void setOrigin(const Math::Point3D &origin);
 
+            // Methods
+            void display(void);
+
             // Attributes
             void initAttributes(void);
             bool setAttribute(const std::string &key, Parsing::Object value);

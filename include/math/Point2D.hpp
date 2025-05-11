@@ -38,8 +38,8 @@ namespace RayTracer
                 double getY(void) const;
 
                 // Setters
-                void setX(const double &x);
-                void setY(const double &y);
+                void setX(double x);
+                void setY(double y);
 
             private:
                 double _x;
