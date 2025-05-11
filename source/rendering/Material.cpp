@@ -17,16 +17,16 @@ std::ostream &RayTracer::operator<<(std::ostream &os, const Material &material)
 RayTracer::Math::Vector3D randomInUnitSphere(void)
 {
     RayTracer::Math::Vector3D p (
-        ((double)rand() / RAND_MAX) * 2.0 - 1.0,
-        ((double)rand() / RAND_MAX) * 2.0 - 1.0,
-        ((double)rand() / RAND_MAX) * 2.0 - 1.0
+        ((double)rand() / RAND_MAX) * 2 - 1,
+        ((double)rand() / RAND_MAX) * 2 - 1,
+        ((double)rand() / RAND_MAX) * 2 - 1
     );
 
-    while (p.dot(p) >= 1.0) {
+    while (p.dot(p) >= 1) {
         p = RayTracer::Math::Vector3D(
-            ((double)rand() / RAND_MAX) * 2.0 - 1.0,
-            ((double)rand() / RAND_MAX) * 2.0 - 1.0,
-            ((double)rand() / RAND_MAX) * 2.0 - 1.0
+            ((double)rand() / RAND_MAX) * 2 - 1,
+            ((double)rand() / RAND_MAX) * 2 - 1,
+            ((double)rand() / RAND_MAX) * 2 - 1
         );
     }
     return p;
@@ -180,7 +180,7 @@ RayTracer::Color RayTracer::Material::applyRefractivity(const Shading &shading, 
     double eta = ior_in / ior_out;
     double k = eta * eta * (1 - cosi * cosi);
 
-    if (k > 1.0)
+    if (k > 1)
         return color;
 
     // Loi de Snell-Descartes
@@ -238,7 +238,7 @@ RayTracer::Color RayTracer::Material::applyTransparency(const Shading &shading, 
         tc = tracer.getSkyColor(transparentRay);
     }
 
-    return (tc * (color / 255)) * this->_transparency + color * (1.0 - this->_transparency);
+    return (tc * (color / 255)) * this->_transparency + color * (1 - this->_transparency);
 }
 
 void RayTracer::Material::display(void) const
