@@ -7,16 +7,6 @@
 
 #include "Core.hpp"
 
-// Constructors
-RayTracer::Core::Core(const std::string &filepath) : _filepath(filepath)
-{
-}
-
-// Destructors
-RayTracer::Core::~Core()
-{
-}
-
 // Functions
 std::string getOutputFile(const std::string &cfg)
 {
@@ -25,6 +15,16 @@ std::string getOutputFile(const std::string &cfg)
     std::filesystem::path filename = input.stem();
 
     return (outputDir / (filename.string() + ".ppm")).string();
+}
+
+// Constructors
+RayTracer::Core::Core(const std::string &filepath) : _filepath(filepath)
+{
+}
+
+// Destructors
+RayTracer::Core::~Core()
+{
 }
 
 // Methods

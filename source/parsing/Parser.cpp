@@ -121,7 +121,7 @@ std::map<std::string, std::shared_ptr<RayTracer::Material>> RayTracer::Parsing::
                                             .addModels(this->createModels(materialObj))
                                             .addReflection(reflection.get("reflectivity"), reflection.get("fuzz"))
                                             .addRefraction(refraction.get("refractivity"), refraction.get("ior"))
-                                            .addRoughness(materialObj.get("roughness"))
+                                            .addTransparency(materialObj.get("transparency"))
                                             .build();
 
         material->display();
@@ -139,7 +139,8 @@ std::shared_ptr<RayTracer::Scene> RayTracer::Parsing::Parser::createScene(void)
             .addLights(this->createLights())
             .addMaterials(this->createMaterials())
             .addAmbient(sceneConfig.get("ambient"))
-            .addDiffuse(sceneConfig.get("diffuse"))
+            .addDepth(sceneConfig.get("depth"))
             .addPrimitives(this->createPrimitives())
+            .addBackgroundColor(sceneConfig.get("color").asColor())
             .build();
 }

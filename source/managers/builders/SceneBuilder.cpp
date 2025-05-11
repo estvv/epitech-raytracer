@@ -38,14 +38,20 @@ RayTracer::SceneBuilder &RayTracer::SceneBuilder::addAmbient(double ambient)
     return *this;
 }
 
-RayTracer::SceneBuilder &RayTracer::SceneBuilder::addDiffuse(double diffuse)
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addDepth(double depth)
 {
-    this->_diffuse = diffuse;
+    this->_depth = depth;
+    return *this;
+}
+
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addBackgroundColor(const Color &backgroundColor)
+{
+    this->_backgroundColor = backgroundColor;
     return *this;
 }
 
 // Builder
 std::shared_ptr<RayTracer::Scene> RayTracer::SceneBuilder::build(void)
 {
-    return std::make_shared<RayTracer::Scene>(this->_camera, this->_primitives, this->_lights, this->_materials, this->_ambient, this->_diffuse);
+    return std::make_shared<RayTracer::Scene>(this->_camera, this->_primitives, this->_lights, this->_materials, this->_ambient, this->_depth, this->_backgroundColor);
 }

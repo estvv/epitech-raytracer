@@ -9,7 +9,7 @@
 
 // Headers
 #include "Object.hpp"
-#include "ModelInfos.hpp"
+#include "Shading.hpp"
 
 namespace RayTracer
 {
@@ -25,7 +25,7 @@ namespace RayTracer
                 virtual std::string getType(void) const = 0;
 
                 // Methods
-                virtual Color compute(const ModelInfos &infos) const = 0;
+                virtual Color compute(const Shading &shading) const = 0;
                 virtual void display(void) const = 0;
 
                 // Attributes

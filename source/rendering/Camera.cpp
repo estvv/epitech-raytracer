@@ -29,8 +29,8 @@ RayTracer::Camera::Camera() : _resolution(1920, 1080)
 RayTracer::Camera::Camera(double fov, Math::Point3D origin, Math::Vector3D rotation, Math::Point2D resolution)
 {
     double aspectRatio = resolution.getX() / resolution.getY();
-    double theta = fov * M_PI / 180.0;
-    double height = 2.0 * std::tan(theta / 2.0);
+    double theta = fov * M_PI / 180;
+    double height = 2 * std::tan(theta / 2);
     double width = aspectRatio * height;
 
     Math::Vector3D bottom(width, 0, 0); // X is horizontal on screen (left/right)

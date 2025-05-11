@@ -172,6 +172,16 @@ double RayTracer::Triangle::getRotation(void) const
     return this->_angle;
 }
 
+std::string RayTracer::Triangle::getType(void) const
+{
+    return "Triangle";
+}
+
+std::string RayTracer::Triangle::getMaterial(void) const
+{
+    return this->_material;
+}
+
 // Setters
 void RayTracer::Triangle::setColor(const RayTracer::Color &color)
 {
@@ -218,9 +228,9 @@ void RayTracer::Triangle::setRotation(const double &angle)
     this->_angle = angle;
 }
 
-std::string RayTracer::Triangle::getType(void) const
+void RayTracer::Triangle::setMaterial(const std::string &material)
 {
-    return "Triangle";
+    this->_material = material;
 }
 
 // Methods
@@ -272,6 +282,7 @@ void RayTracer::Triangle::display(void)
 {
     Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
 }
+
 // Attributes
 void RayTracer::Triangle::initAttributes(void)
 {
@@ -285,6 +296,7 @@ void RayTracer::Triangle::initAttributes(void)
     this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<double>(value));});
     this->_setter.registerAttribute("centroid", [&](Parsing::Object value) {this->setCentroid(static_cast<Math::Point3D>(value));});
     this->_setter.registerAttribute("angle", [&](Parsing::Object value) {this->setRotation(static_cast<double>(value));});
+    this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
 }
 
 bool RayTracer::Triangle::setAttribute(const std::string &key, Parsing::Object value)

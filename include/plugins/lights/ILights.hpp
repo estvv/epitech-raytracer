@@ -21,11 +21,11 @@ namespace RayTracer
             virtual ~ILights() = default;
 
             // Getters
-            virtual RayTracer::Color getColor(void) const = 0;
+            virtual Color getColor(void) const = 0;
 
             // Methods
             virtual void display(void) = 0;
-            virtual RayTracer::Math::Vector3D calculateDirection(RayTracer::Math::Point3D hitPoint) const = 0;
+            virtual Math::Vector3D calculateDirection(Math::Point3D hitPoint) const = 0;
 
             // Attributes
             virtual void initAttributes(void) = 0;

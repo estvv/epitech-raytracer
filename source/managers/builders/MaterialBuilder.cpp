@@ -28,14 +28,14 @@ RayTracer::MaterialBuilder &RayTracer::MaterialBuilder::addRefraction(double ref
     return *this;
 }
 
-RayTracer::MaterialBuilder &RayTracer::MaterialBuilder::addRoughness(double roughness)
+RayTracer::MaterialBuilder &RayTracer::MaterialBuilder::addTransparency(double transparency)
 {
-    this->_roughness = roughness;
+    this->_transparency = transparency;
     return *this;
 }
 
 // Builder
 std::shared_ptr<RayTracer::Material> RayTracer::MaterialBuilder::build(void)
 {
-    return std::make_shared<Material>(this->_models, this->_reflectivity, this->_fuzz, this->_refractivity, this->_ior, this->_roughness);
+    return std::make_shared<Material>(this->_models, this->_reflectivity, this->_fuzz, this->_refractivity, this->_ior, this->_transparency);
 }

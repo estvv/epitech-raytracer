@@ -1,0 +1,79 @@
+/*
+** EPITECH PROJECT, 2025
+** raytracer
+** File description:
+** Shading
+*/
+
+#include "Shading.hpp"
+
+// Constructors
+RayTracer::Shading::Shading()
+{
+    this->_hitPoint = Math::Point3D();
+    this->_normal = Math::Vector3D();
+    this->_viewDir = Math::Vector3D();
+    this->_lightDir = Math::Vector3D();
+    this->_baseColor = Color();
+    this->_ambient = 0;
+    this->_depth = 0;
+    this->_inShadow = false;
+}
+
+RayTracer::Shading::Shading(const Math::Point3D &hit, const Math::Vector3D &normal, const Math::Vector3D &view, const Math::Vector3D &light, const Color &base, double ambient, double depth, bool shadow)
+{
+    this->_hitPoint = hit;
+    this->_normal = normal;
+    this->_viewDir = view;
+    this->_lightDir = light;
+    this->_baseColor = base;
+    this->_ambient = ambient;
+    this->_depth = depth;
+    this->_inShadow = shadow;
+}
+
+// Destructors
+RayTracer::Shading::~Shading()
+{
+}
+
+// Getters
+const RayTracer::Math::Point3D &RayTracer::Shading::getHitPoint(void) const
+{
+    return this->_hitPoint;
+}
+
+const RayTracer::Math::Vector3D &RayTracer::Shading::getNormal(void) const
+{
+    return this->_normal;
+}
+
+const RayTracer::Math::Vector3D &RayTracer::Shading::getViewDir(void) const
+{
+    return this->_viewDir;
+}
+
+const RayTracer::Math::Vector3D &RayTracer::Shading::getLightDir(void) const
+{
+    return this->_lightDir;
+}
+
+const RayTracer::Color &RayTracer::Shading::getBaseColor(void) const
+{
+    return this->_baseColor;
+}
+
+double RayTracer::Shading::getAmbient(void) const
+{
+    return this->_ambient;
+}
+
+double RayTracer::Shading::getDepth(void) const
+{
+    return this->_depth;
+}
+
+bool RayTracer::Shading::isInShadow(void) const
+{
+    return this->_inShadow;
+}

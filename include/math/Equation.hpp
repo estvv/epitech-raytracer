@@ -11,8 +11,7 @@
 #include <ostream>
 #include <vector>
 #include <math.h>
-
-#define EPSILON 1e-4
+#include "Macros.hpp"
 
 namespace RayTracer
 {
@@ -27,5 +26,5 @@ namespace RayTracer
                 static bool isZero(double a);
                 static double cbrt_safe(double x);
         };
-    }
-}
+    };
+};

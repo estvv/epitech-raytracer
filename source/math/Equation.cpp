@@ -7,6 +7,7 @@
 
 #include "Equation.hpp"
 
+// Functions
 std::vector<double> RayTracer::Math::Equation::solveQuadratic(double a, double b, double c)
 {
     std::vector<double> roots;
@@ -29,8 +30,6 @@ std::vector<double> RayTracer::Math::Equation::solveQuadratic(double a, double b
         roots.push_back(t2);
     return roots;
 }
-
-
 
 std::vector<double> RayTracer::Math::Equation::solveCubic(double a, double b, double c, double d)
 {
@@ -76,7 +75,6 @@ std::vector<double> RayTracer::Math::Equation::solveCubic(double a, double b, do
 
     return roots;
 }
-
 
 std::vector<double> RayTracer::Math::Equation::solveQuartic(double a, double b, double c, double d, double e)
 {
