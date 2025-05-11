@@ -67,8 +67,8 @@
 - [ ] Ambient Occlusion
 
 ### Material:
-- [ ] Transparency
-- [ ] Refraction
+- [x] Transparency
+- [x] Refraction
 - [x] Reflection
 - [ ] Texturing from file
 - [ ] Texturing from procedural generation of chessboard
