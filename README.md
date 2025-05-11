@@ -6,7 +6,7 @@
 
 ### Transformations:
 
-- [] Translation
+- [ ] Translation
 
 ### Light:
 - [x] Directional light
@@ -34,7 +34,7 @@
 
 ### Transformations:
 
-- [] Rotation
+- [ ] Rotation
 
 ### Light:
 - [x] Drop shadows
@@ -43,50 +43,50 @@
 
 ### Primitives:
 
-- [] Limited cylinder
-- [] Limited cone
+- [ ] Limited cylinder
+- [ ] Limited cone
 - [x] Cone
 - [x] Torus
-- [] Trianglecube
+- [ ] Trianglecube
 - [x] Triangle
-- [] .obj
-- [] Fractals
-- [] Mobius strip
+- [ ] .obj
+- [ ] Fractals
+- [ ] Mobius strip
 
 ### Transformations:
-- [] Scale
-- [] Shear
-- [] Transformation Matrix
-- [] Scene graph
+- [ ] Scale
+- [ ] Shear
+- [ ] Transformation Matrix
+- [ ] Scene graph
 
 ### Light:
 - [x] Multiple directional lights
 - [x] Multiple points lights
-- [] Colored light
+- [ ] Colored light
 - [x] Phong
-- [] Ambient Occlusion
+- [ ] Ambient Occlusion
 
 ### Material:
-- [] Transparency
-- [] Refraction
+- [ ] Transparency
+- [ ] Refraction
 - [x] Reflection
-- [] Texturing from file
-- [] Texturing from procedural generation of chessboard
-- [] Texturing from procedural generation of Perlin noise
-- [] Normal mapping
+- [ ] Texturing from file
+- [ ] Texturing from procedural generation of chessboard
+- [ ] Texturing from procedural generation of Perlin noise
+- [ ] Normal mapping
 
 ### Scene configuration:
 - [x] Import a scene in a scene
-- [] Set up antialiasing through supersampling
-- [] Set up antialiasing through adaptative supersampling
+- [ ] Set up antialiasing through supersampling
+- [ ] Set up antialiasing through adaptative supersampling
 
 ### Optimizations:
-- [] Space partionning (BVH)
-- [] Multithreading
-- [] Clustering
+- [ ] Space partionning (BVH)
+- [ ] Multithreading
+- [ ] Clustering
 
 ### Interface
-- [] Display the image during and after the generation
-- [] Exit during or after generation
-- [] Scene preview using a basic and fast renderer
-- [] Automatic reload of a the scene at file change
+- [ ] Display the image during and after the generation
+- [ ] Exit during or after generation
+- [ ] Scene preview using a basic and fast renderer
+- [ ] Automatic reload of a the scene at file change
