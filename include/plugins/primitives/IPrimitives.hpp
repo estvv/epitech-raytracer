@@ -28,6 +28,7 @@ namespace RayTracer
             // Methods
             virtual Math::Vector3D normalAt(const Math::Point3D &point) const = 0;
             virtual double getHitDistance(const Ray &ray) const = 0;
+            virtual void rotation(void) = 0;
             virtual void display(void) = 0;
 
             // Attributes

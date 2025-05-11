@@ -62,7 +62,7 @@ namespace RayTracer
             // Attributes
             void initAttributes(void);
             bool setAttribute(const std::string &key, Parsing::Object value);
-
+            void rotation(void);
         private:
             Color _color;
             Math::Point3D _angle;
