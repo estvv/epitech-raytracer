@@ -25,7 +25,7 @@ namespace RayTracer
         public:
             // Constructors
             Triangle();
-            Triangle(Color color, Math::Axis axis, Math::Point3D a, Math::Point3D b, Math::Point3D c, Math::Vector3D normal, Math::Point3D centroid, double position, double angle);
+            Triangle(Color color, Math::Axis axis, Math::Point3D a, Math::Point3D b, Math::Point3D c, Math::Vector3D normal, Math::Point3D centroid, double position, double angle, std::string material);
             Triangle(const Triangle &plane);
             Triangle(Triangle &&plane);
 

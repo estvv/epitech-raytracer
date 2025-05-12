@@ -41,7 +41,7 @@ RayTracer::Triangle::Triangle()
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Triangle::Triangle(Color color, RayTracer::Math::Axis axis, Math::Point3D a, Math::Point3D b, Math::Point3D c, Math::Vector3D normal, Math::Point3D centroid, double position, double angle)
+RayTracer::Triangle::Triangle(Color color, RayTracer::Math::Axis axis, Math::Point3D a, Math::Point3D b, Math::Point3D c, Math::Vector3D normal, Math::Point3D centroid, double position, double angle, std::string material)
 {
     this->_color = color;
     this->_a = a;
@@ -52,6 +52,7 @@ RayTracer::Triangle::Triangle(Color color, RayTracer::Math::Axis axis, Math::Poi
     this->_position = position;
     this->_centroid = centroid;
     this->_angle = angle;
+    this->_material = material;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -285,6 +286,7 @@ void RayTracer::Triangle::initAttributes(void)
     this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<double>(value));});
     this->_setter.registerAttribute("centroid", [&](Parsing::Object value) {this->setCentroid(static_cast<Math::Point3D>(value));});
     this->_setter.registerAttribute("angle", [&](Parsing::Object value) {this->setRotation(static_cast<double>(value));});
+    this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
 }
 
 bool RayTracer::Triangle::setAttribute(const std::string &key, Parsing::Object value)
