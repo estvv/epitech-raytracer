@@ -79,7 +79,7 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
             }
         }
 
-        Shading shading(hitPoint, normal, viewDir, lightDir, closestPrim->getColor(), this->_scene->getAmbient(), this->_scene->getDepth(), inShadow);
+        Shading shading(hitPoint, normal, viewDir, lightDir, light->getLight()->getColor(), closestPrim->getColor(), this->_scene->getAmbient(), this->_scene->getDepth(), inShadow);
 
         finalColor += closestMaterial->applyModels(shading, std::make_shared<Hit>(hit), *this, depth);
     }
