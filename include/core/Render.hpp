@@ -2,14 +2,13 @@
 ** EPITECH PROJECT, 2025
 ** raytracer
 ** File description:
-** Rendering
+** Render
 */
 
 #pragma once
 
 // Libraries
 #include <iostream>
-#include <fstream>
 
 // Headers
 #include "Scene.hpp"
@@ -18,22 +17,25 @@
 #include "Logger.hpp"
 #include "Lambert.hpp"
 #include "Tracer.hpp"
+#include "Image.hpp"
 
 namespace RayTracer
 {
-    class Rendering
+    class Render
     {
         public:
             // Constructors
-            Rendering();
+            Render(const std::string &output);
 
             // Destructors
-            ~Rendering();
+            ~Render();
 
             // Methods
-            void write_color(std::ofstream &ofs, RayTracer::Color color);
-            void render(const std::shared_ptr<Scene> &scene, const std::string &filepath);
+            void progress(int x, int y, double width, double height);
+            void graphicRendering(const std::shared_ptr<Scene> &scene);
+            void imageRendering(const std::shared_ptr<Scene> &scene);
 
         private:
+            Image _image;
     };
 };

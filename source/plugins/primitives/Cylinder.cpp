@@ -229,9 +229,7 @@ double RayTracer::Cylinder::getHitDistance(const RayTracer::Ray &ray) const
 
 void RayTracer::Cylinder::rotation(void)
 {
-    std::cout << this->getCenter().getX() << " " << this->getCenter().getY() << " " << this->getCenter().getZ() << std::endl;
     this->setCenter(this->getCenter().rotation(this->_rotation, this->getCenter(), this->getAxis()));
-    std::cout << this->getCenter().getX() << " " << this->getCenter().getY() << " " << this->getCenter().getZ() << std::endl;
 }
 
 void RayTracer::Cylinder::display(void)

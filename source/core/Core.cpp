@@ -18,8 +18,16 @@ std::string getOutputFile(const std::string &cfg)
 }
 
 // Constructors
-RayTracer::Core::Core(const std::string &filepath) : _filepath(filepath)
+RayTracer::Core::Core(const std::string &input, const std::string &output, const std::string &graph, const std::string &preview)
 {
+    this->_input = input;
+    if (output == "") {
+        this->_output = getOutputFile(input);
+    } else {
+        this->_output = output;
+    }
+    this->_graph = graph;
+    this->_preview = preview;
 }
 
 // Destructors
@@ -33,7 +41,7 @@ int RayTracer::Core::process(void)
     std::shared_ptr<Scene> scene;
 
     try {
-        RayTracer::Parsing::Parser parser(this->_filepath);
+        RayTracer::Parsing::Parser parser(this->_input);
 
         scene = parser.createScene();
     } catch (const RayTracer::Errors::ParsingError &e) {
@@ -46,6 +54,12 @@ int RayTracer::Core::process(void)
         std::cerr << e.what() << std::endl;
         return 84;
     }
-    this->_render.render(scene, getOutputFile(this->_filepath));
+
+    Render render = Render(this->_output);
+
+    if (this->_graph == "true")
+        render.graphicRendering(scene);
+    else
+        render.imageRendering(scene);
     return 0;
 }

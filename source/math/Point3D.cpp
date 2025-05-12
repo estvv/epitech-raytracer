@@ -130,14 +130,10 @@ void RayTracer::Math::Point3D::setZ(double z)
 
 RayTracer::Math::Point3D RayTracer::Math::Point3D::rotation(double angle, Point3D centroid, RayTracer::Math::Axis axis) const
 {
-    std::cout << "entry " << this->getX() << " " << this->getY() << " " << this->getZ() << std::endl;
-
-    if (axis == RayTracer::Math::Axis::NONE) {
-        std::cout << "none\n";
+    if (axis == RayTracer::Math::Axis::NONE)
         return *this;
-    }
 
-    float angleRad = angle * M_PI / 180.0;
+    float angleRad = angle * M_PI / 180;
     float cosA = std::cos(angleRad);
     float sinA = std::sin(angleRad);
     double x = this->getX() - centroid.getX();
@@ -149,19 +145,14 @@ RayTracer::Math::Point3D RayTracer::Math::Point3D::rotation(double angle, Point3
     double newZ = this->getZ();
 
     if (axis == RayTracer::Math::Axis::X) {
-        std::cout << "x\n";
-        std::cout << newY << std::endl;
         newY = y * cosA - z * sinA + centroid.getY();
-        std::cout << newY << std::endl;
         newZ = y * sinA + z * cosA + centroid.getZ();
         newX = this->getX(); // X stays the same
     } else if (axis == RayTracer::Math::Axis::Y) {
-        std::cout << "y\n";
         newX = x * cosA - z * sinA + centroid.getX();
         newZ = x * sinA + z * cosA + centroid.getZ();
         newY = this->getY(); // Y stays the same
     } else if (axis == RayTracer::Math::Axis::Z) {
-        std::cout << "z\n";
         newX = x * cosA - y * sinA + centroid.getX();
         newY = x * sinA + y * cosA + centroid.getY();
         newZ = this->getZ(); // Z stays the same

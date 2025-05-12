@@ -21,7 +21,7 @@ namespace RayTracer
     {
         public:
             // Constructors
-            Core(const std::string &filepath);
+            Core(const std::string &input, const std::string &output, const std::string &graph, const std::string &preview);
 
             // Destructors
             ~Core();
@@ -30,7 +30,9 @@ namespace RayTracer
             int process(void);
 
         private:
-            std::string _filepath;
-            Rendering _render;
+            std::string _input;
+            std::string _output;
+            std::string _graph;
+            std::string _preview;
     };
 };

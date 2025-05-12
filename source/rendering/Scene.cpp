@@ -18,7 +18,6 @@ RayTracer::Scene::Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_
     this->_ambient = ambient;
     this->_depth = depth;
     this->_backgroundColor = backgroundColor;
-    std::cout << depth << std::endl;
 }
 
 RayTracer::Scene::Scene(const Scene &scene)

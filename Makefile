@@ -35,7 +35,7 @@ PLUGINS_NAMES	=	$(notdir $(basename $(PLUGINS_SRCS)))
 PLUGINS			=	$(addprefix $(PLUGINS_OUT_DIR)/, $(addsuffix .so, $(PLUGINS_NAMES)))
 
 # FLAGS
-CXXFLAGS	=	$(INCLUDES) -lconfig++ -Wall -Werror -Wextra -fPIC -g3
+CXXFLAGS	=	$(INCLUDES) -lconfig++ -Wall -Werror -Wextra -fPIC -g3 -lsfml-graphics -lsfml-window -lsfml-system -lsfml-audio
 
 all:	$(NAME) $(LIB_NAME) $(PLUGINS)
 

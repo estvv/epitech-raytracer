@@ -33,3 +33,12 @@ RayTracer::Errors::BadTypeError::BadTypeError(const std::string &attribute, cons
 RayTracer::Errors::PluginError::PluginError(const std::string &msg) : std::runtime_error("Plugin error: " + msg)
 {
 }
+
+// Arguments errors
+RayTracer::Errors::ArgumentError::ArgumentError(const std::string &msg): std::runtime_error("ArgumentError: " + msg)
+{
+}
+
+RayTracer::Errors::MissingArgument::MissingArgument(const std::string &msg): ArgumentError(msg + ": attribute missing.")
+{
+}
