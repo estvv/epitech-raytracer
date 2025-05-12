@@ -84,7 +84,7 @@ RayTracer::Color RayTracer::Models::Phong::compute(const Shading &infos) const
     double spec = std::pow(std::max(0.0, reflectDir.dot(infos.getViewDir())), this->_shineFocus);
     Color specularColor = Color(255, 255, 255) * (spec * this->_specularStrength);
 
-    return specularColor;
+    return specularColor * (infos.getLightColor() / 255);
 }
 
 // Attributes

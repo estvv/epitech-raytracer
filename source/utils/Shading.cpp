@@ -14,19 +14,21 @@ RayTracer::Shading::Shading()
     this->_normal = Math::Vector3D();
     this->_viewDir = Math::Vector3D();
     this->_lightDir = Math::Vector3D();
+    this->_lightColor = Color();
     this->_baseColor = Color();
     this->_ambient = 0;
     this->_depth = 0;
     this->_inShadow = false;
 }
 
-RayTracer::Shading::Shading(const Math::Point3D &hit, const Math::Vector3D &normal, const Math::Vector3D &view, const Math::Vector3D &light, const Color &base, double ambient, double depth, bool shadow)
+RayTracer::Shading::Shading(const Math::Point3D &hit, const Math::Vector3D &normal, const Math::Vector3D &view, const Math::Vector3D &light, const Color &lightColor, const Color &baseColor, double ambient, double depth, bool shadow)
 {
     this->_hitPoint = hit;
     this->_normal = normal;
     this->_viewDir = view;
     this->_lightDir = light;
-    this->_baseColor = base;
+    this->_lightColor = lightColor;
+    this->_baseColor = baseColor;
     this->_ambient = ambient;
     this->_depth = depth;
     this->_inShadow = shadow;
@@ -56,6 +58,11 @@ const RayTracer::Math::Vector3D &RayTracer::Shading::getViewDir(void) const
 const RayTracer::Math::Vector3D &RayTracer::Shading::getLightDir(void) const
 {
     return this->_lightDir;
+}
+
+const RayTracer::Color &RayTracer::Shading::getLightColor(void) const
+{
+    return this->_lightColor;
 }
 
 const RayTracer::Color &RayTracer::Shading::getBaseColor(void) const

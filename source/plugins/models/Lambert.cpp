@@ -58,7 +58,7 @@ RayTracer::Color RayTracer::Models::Lambert::compute(const Shading &infos) const
     double diffuse = std::pow(dotNL, 1 / std::max(0.01, exposure));
 
     if (!infos.isInShadow())
-        return (infos.getBaseColor() * diffuse);
+        return (infos.getBaseColor() * diffuse) * (infos.getLightColor() / 255);
     else
         return Color(0, 0, 0);
 }
