@@ -22,7 +22,7 @@ extern "C"
 
 std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Plane &plane)
 {
-    return os << "(Plane: (Color: " << plane.getColor() << "), (Angle: " << plane.getAngle() << "), (Axis: " << plane.getAxis() << "), (Position: " << plane.getPosition() << "), (Material: " << plane.getMaterial() << "))";
+    return os << "(Plane: (Color: " << plane.getColor() << "), (Angle: " << plane.getAngle() << "), (Axis: " << plane.getAxis() << "), (Position: " << plane.getPosition() << "), (Material: " << plane.getMaterial() << "), (Texture: " << plane.getTexture() << "))";
 }
 
 // Constructors
@@ -32,17 +32,20 @@ RayTracer::Plane::Plane()
     this->_angle = RayTracer::Math::Point3D();
     this->_axis = RayTracer::Math::NONE;
     this->_position = 0;
+    this->_material = "";
+    this->_texture = "";
     this->initAttributes();
     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Plane::Plane(Color color, RayTracer::Math::Axis axis, Math::Point3D angle, double position, std::string material)
+RayTracer::Plane::Plane(Color color, RayTracer::Math::Axis axis, Math::Point3D angle, double position, std::string material, std::string texture)
 {
     this->_color = color;
     this->_angle = angle;
     this->_axis = axis;
     this->_position = position;
     this->_material = material;
+    this->_texture = texture;
     this->initAttributes();
     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -53,6 +56,8 @@ RayTracer::Plane::Plane(const Plane &plane)
     this->setAngle(plane.getAngle());
     this->setAxis(plane.getAxis());
     this->setPosition(plane.getPosition());
+    this->setTexture(plane.getTexture());
+    this->setMaterial(plane.getMaterial());
 }
 
 RayTracer::Plane::Plane(Plane &&plane)
@@ -61,6 +66,8 @@ RayTracer::Plane::Plane(Plane &&plane)
     this->setAngle(plane.getAngle());
     this->setAxis(plane.getAxis());
     this->setPosition(plane.getPosition());
+    this->setTexture(plane.getTexture());
+    this->setMaterial(plane.getMaterial());
 }
 
 // Destructors
@@ -75,6 +82,8 @@ RayTracer::Plane &RayTracer::Plane::operator=(const Plane &plane)
     this->setAngle(plane.getAngle());
     this->setAxis(plane.getAxis());
     this->setPosition(plane.getPosition());
+    this->setTexture(plane.getTexture());
+    this->setMaterial(plane.getMaterial());
     return *this;
 }
 
@@ -84,17 +93,19 @@ RayTracer::Plane &RayTracer::Plane::operator=(Plane &&plane)
     this->setAngle(plane.getAngle());
     this->setAxis(plane.getAxis());
     this->setPosition(plane.getPosition());
+    this->setTexture(plane.getTexture());
+    this->setMaterial(plane.getMaterial());
     return *this;
 }
 
 bool RayTracer::Plane::operator==(const Plane &plane) const
 {
-    return this->getAngle() == plane.getAngle() && this->getColor() == plane.getColor() && this->getAxis() == plane.getAxis() && this->getPosition() == plane.getPosition();
+    return this->getAngle() == plane.getAngle() && this->getAxis() == plane.getAxis() && this->getColor() == plane.getColor() && this->getMaterial() == plane.getMaterial() && this->getPosition() == plane.getPosition() && this->getTexture() == plane.getTexture();
 }
 
 bool RayTracer::Plane::operator!=(const Plane &plane) const
 {
-    return this->getAngle() != plane.getAngle() || this->getColor() != plane.getColor() || this->getAxis() != plane.getAxis() || this->getPosition() != plane.getPosition();
+    return this->getAngle() != plane.getAngle() || this->getAxis() != plane.getAxis() || this->getColor() != plane.getColor() || this->getMaterial() != plane.getMaterial() || this->getPosition() != plane.getPosition() || this->getTexture() != plane.getTexture();
 }
 
 // Getters
@@ -128,6 +139,11 @@ std::string RayTracer::Plane::getMaterial(void) const
     return this->_material;
 }
 
+std::string RayTracer::Plane::getTexture(void) const
+{
+    return this->_texture;
+}
+
 // Setters
 void RayTracer::Plane::setColor(const RayTracer::Color &color)
 {
@@ -152,6 +168,11 @@ void RayTracer::Plane::setPosition(double position)
 void RayTracer::Plane::setMaterial(const std::string &material)
 {
     this->_material = material;
+}
+
+void RayTracer::Plane::setTexture(const std::string &texture)
+{
+    this->_texture = texture;
 }
 
 // Methods
@@ -212,6 +233,12 @@ void RayTracer::Plane::display(void)
     Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
 }
 
+std::pair<double, double> RayTracer::Plane::getUV(Math::Point3D &point) const
+{
+    std::cout << point;
+    return {0.0, 0.0};
+}
+
 // Attributes
 void RayTracer::Plane::initAttributes(void)
 {
@@ -219,6 +246,7 @@ void RayTracer::Plane::initAttributes(void)
     this->_setter.registerAttribute("axis", [&](Parsing::Object value) {this->setAxis(static_cast<Math::Axis>(value));});
     this->_setter.registerAttribute("position", [&](Parsing::Object value) {this->setPosition(static_cast<double>(value));});
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
+    this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
 }
 
 bool RayTracer::Plane::setAttribute(const std::string &key, Parsing::Object value)

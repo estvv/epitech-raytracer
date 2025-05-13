@@ -31,7 +31,7 @@ namespace RayTracer
         public:
             // Constructors
             Pyramid();
-            Pyramid(Color color, Math::Point3D centroid, Math::Axis axis, double rotation, std::string material);
+            Pyramid(Color color, Math::Point3D centroid, Math::Axis axis, double rotation, std::string material, std::string texture);
             Pyramid(const Pyramid &pyramid);
             Pyramid(Pyramid &&pyramid);
 
@@ -51,18 +51,21 @@ namespace RayTracer
             std::string getType(void) const;
             Math::Axis getAxis(void) const;
             std::string getMaterial(void) const;
+            std::string getTexture(void) const;
             double getRotation(void) const;
-
+            
             // Setters
             void setCentroid(Math::Point3D centroid);
             void setColor(Color color);
             void setRotation(const double &angle);
             void setAxis(const Math::Axis &axis);
-            void setMaterial(std::string material);
-
+            void setMaterial(const std::string &material);
+            void setTexture(const std::string &texture);
+            
             // Methods
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
+            std::pair<double, double> getUV(Math::Point3D &point) const;
             void display(void);
             void rotation(void);
 
@@ -82,6 +85,7 @@ namespace RayTracer
                 double _rotation;
                 Math::Axis _axis;
                 std::string _material;
+                std::string _texture;
                 AttributesManager _setter;
     };
 

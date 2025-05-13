@@ -30,7 +30,9 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
     std::vector<std::shared_ptr<Light>> lights = this->_scene->getLights();
     std::vector<std::shared_ptr<Primitive>> primitives = this->_scene->getPrimitives();
     std::map<std::string, std::shared_ptr<Material>> materials = this->_scene->getMaterials();
+    std::map<std::string, std::shared_ptr<Texture>> textures = this->_scene->getTextures();
     std::shared_ptr<Material> closestMaterial = nullptr;
+    std::shared_ptr<Texture> closestTexture = nullptr;
 
     for (auto &primitive : primitives) {
         if (!primitive)
@@ -79,7 +81,16 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
             }
         }
 
-        Shading shading(hitPoint, normal, viewDir, lightDir, light->getLight()->getColor(), closestPrim->getColor(), this->_scene->getAmbient(), this->_scene->getDepth(), inShadow);
+        Color primColor;
+        if (closestPrim->getTexture() == "NONE") {
+            primColor = closestPrim->getColor();
+        } else {
+            auto [u, v] = closestPrim->getUV(hitPoint);
+            primColor = textures[closestPrim->getTexture()]->getColorAtUV(u, v);
+        }
+        
+
+        Shading shading(hitPoint, normal, viewDir, lightDir, light->getLight()->getColor(), primColor, this->_scene->getAmbient(), this->_scene->getDepth(), inShadow);
 
         finalColor += closestMaterial->applyModels(shading, std::make_shared<Hit>(hit), *this, depth);
     }

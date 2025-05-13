@@ -29,11 +29,13 @@
 #include "CameraBuilder.hpp"
 #include "PluginsManager.hpp"
 #include "MaterialBuilder.hpp"
+#include "TextureBuilder.hpp"
 
 // Plugins
 #include "Primitive.hpp"
 #include "Light.hpp"
 #include "Material.hpp"
+#include "CheckerTexture.hpp"
 #include "Model.hpp"
 
 namespace RayTracer
@@ -55,6 +57,7 @@ namespace RayTracer
                 std::vector<std::shared_ptr<Primitive>> createPrimitives(void);
                 std::vector<std::shared_ptr<Light>> createLights(void);
                 std::map<std::string, std::shared_ptr<Material>> createMaterials(void);
+                std::map<std::string, std::shared_ptr<Texture>> createTextures(void);
                 std::vector<std::shared_ptr<Models::Model>> createModels(Object modelsConfig);
 
             private:

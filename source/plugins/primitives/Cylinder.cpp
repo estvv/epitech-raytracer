@@ -19,7 +19,7 @@ extern "C"
 
 std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Cylinder &cylinder)
 {
-    return os << "(Cylinder: (Color: " << cylinder.getColor() << "), (Radius: " << cylinder.getRadius() << "), (Height: " << cylinder.getHeight() << "), (Center: " << cylinder.getCenter() << "(Material: " << cylinder.getMaterial() << "))";
+    return os << "(Cylinder: (Color: " << cylinder.getColor() << "), (Radius: " << cylinder.getRadius() << "), (Height: " << cylinder.getHeight() << "), (Center: " << cylinder.getCenter() << "(Material: " << cylinder.getMaterial() << "(Texture: " << cylinder.getTexture() << "))";
 }
 
 // Constructors
@@ -31,17 +31,20 @@ RayTracer::Cylinder::Cylinder()
     this->_center = RayTracer::Math::Point3D();
     this->_rotation = 0.0;
     this->_axis = Math::Axis::NONE;
+    this->_material = "";
+    this->_texture = "";
     this->initAttributes();
     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Cylinder::Cylinder(Color color, double radius, double height, RayTracer::Math::Point3D center, std::string material)
+RayTracer::Cylinder::Cylinder(Color color, double radius, double height, RayTracer::Math::Point3D center, std::string material, std::string texture)
 {
     this->_color = color;
     this->_radius = radius;
     this->_height = height;
     this->_center = center;
     this->_material = material;
+    this->_texture = texture;
     this->initAttributes();
     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -54,6 +57,8 @@ RayTracer::Cylinder::Cylinder(const Cylinder &cylinder)
     this->setRadius(cylinder.getRadius());
     this->setRotation(cylinder.getRotation());
     this->setAxis(cylinder.getAxis());
+    this->setMaterial(cylinder.getMaterial());
+    this->setTexture(cylinder.getTexture());
 }
 
 RayTracer::Cylinder::Cylinder(Cylinder &&cylinder)
@@ -64,6 +69,8 @@ RayTracer::Cylinder::Cylinder(Cylinder &&cylinder)
     this->setRadius(cylinder.getRadius());
     this->setRotation(cylinder.getRotation());
     this->setAxis(cylinder.getAxis());
+    this->setMaterial(cylinder.getMaterial());
+    this->setTexture(cylinder.getTexture());
 }
 
 // Destructors
@@ -80,6 +87,8 @@ RayTracer::Cylinder &RayTracer::Cylinder::operator=(const Cylinder &cylinder)
     this->setRadius(cylinder.getRadius());
     this->setRotation(cylinder.getRotation());
     this->setAxis(cylinder.getAxis());
+    this->setMaterial(cylinder.getMaterial());
+    this->setTexture(cylinder.getTexture());
     return *this;
 }
 
@@ -91,17 +100,19 @@ RayTracer::Cylinder &RayTracer::Cylinder::operator=(Cylinder &&cylinder)
     this->setRadius(cylinder.getRadius());
     this->setRotation(cylinder.getRotation());
     this->setAxis(cylinder.getAxis());
+    this->setMaterial(cylinder.getMaterial());
+    this->setTexture(cylinder.getTexture());
     return *this;
 }
 
-bool RayTracer::Cylinder::operator==(const Cylinder &cylinder) const
+bool RayTracer::Cylinder::operator==(const Cylinder &obj) const
 {
-    return this->getCenter() == cylinder.getCenter() && this->getColor() == cylinder.getColor() && this->getHeight() == cylinder.getHeight() && this->getRadius() == cylinder.getRadius();
+    return this->getRotation() == obj.getRotation() && this->getAxis() == obj.getAxis() && this->getColor() == obj.getColor() && this->getMaterial() == obj.getMaterial() && this->getCenter() == obj.getCenter() && this->getTexture() == obj.getTexture();
 }
 
-bool RayTracer::Cylinder::operator!=(const Cylinder &cylinder) const
+bool RayTracer::Cylinder::operator!=(const Cylinder &obj) const
 {
-    return !(*this == cylinder);
+    return this->getRotation() != obj.getRotation() || this->getAxis() != obj.getAxis() || this->getColor() != obj.getColor() || this->getMaterial() != obj.getMaterial() || this->getCenter() != obj.getCenter() || this->getTexture() != obj.getTexture();
 }
 
 // Getters
@@ -145,6 +156,11 @@ std::string RayTracer::Cylinder::getMaterial(void) const
     return this->_material;
 }
 
+std::string RayTracer::Cylinder::getTexture(void) const
+{
+    return this->_texture;
+}
+
 // Setters
 void RayTracer::Cylinder::setColor(const Color &color)
 {
@@ -179,6 +195,11 @@ void RayTracer::Cylinder::setAxis(const Math::Axis &axis)
 void RayTracer::Cylinder::setMaterial(const std::string &material)
 {
     this->_material = material;
+}
+
+void RayTracer::Cylinder::setTexture(const std::string &texture)
+{
+    this->_texture = texture;
 }
 
 // Methods
@@ -254,6 +275,12 @@ void RayTracer::Cylinder::display(void)
     Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
 }
 
+std::pair<double, double> RayTracer::Cylinder::getUV(Math::Point3D &point) const
+{
+    std::cout << point;
+    return {0.0, 0.0};
+}
+
 // Attributes
 void RayTracer::Cylinder::initAttributes(void)
 {
@@ -264,6 +291,7 @@ void RayTracer::Cylinder::initAttributes(void)
     this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<double>(value));});
     this->_setter.registerAttribute("axis", [&](Parsing::Object value) {this->setAxis(static_cast<Math::Axis>(value));});
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
+    this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
 }
 
 bool RayTracer::Cylinder::setAttribute(const std::string &key, Parsing::Object value)

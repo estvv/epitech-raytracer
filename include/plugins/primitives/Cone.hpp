@@ -32,7 +32,7 @@ namespace RayTracer
         public:
             // Constructors
             Cone();
-            Cone(Color color, double radius, double height, double rotation, Math::Point3D center, Math::Axis axis, std::string material);
+            Cone(Color color, double radius, double height, double rotation, Math::Point3D center, Math::Axis axis, std::string material, std::string texture);
             Cone(const Cone &cone);
             Cone(Cone &&cone);
 
@@ -54,20 +54,23 @@ namespace RayTracer
             double getRotation(void) const;
             std::string getType(void) const;
             std::string getMaterial(void) const;
+            std::string getTexture(void) const;
             Math::Axis getAxis(void) const;
-
+            
             // Setters
             void setCenter(Math::Point3D center);
             void setRadius(double radius);
             void setHeight(double radius);
             void setColor(Color color);
             void setRotation(const double &rotation);
-            void setMaterial(std::string material);
+            void setMaterial(const std::string &material);
+            void setTexture(const std::string &texture);
             void setAxis(const Math::Axis &axis);
-
+            
             // Methods
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
+            std::pair<double, double> getUV(Math::Point3D &point) const;
             void display(void);
 
             // Attributes
@@ -83,6 +86,7 @@ namespace RayTracer
                 Math::Axis _axis;
                 Math::Point3D _center;
                 std::string _material;
+                std::string _texture;
                 AttributesManager _setter;
     };
 

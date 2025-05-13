@@ -22,7 +22,7 @@ extern "C"
 
 std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Pyramid &Pyramid)
 {
-    return os << "(Pyramid: (Color: " << Pyramid.getColor() << "), (Centroid: " << Pyramid.getCentroid() << "), (Axis: " << Pyramid.getAxis() << ")), (Material: " << Pyramid.getMaterial() << "), , (Rotation: " << Pyramid.getRotation() << "))";
+    return os << "(Pyramid: (Color: " << Pyramid.getColor() << "), (Centroid: " << Pyramid.getCentroid() << "), (Axis: " << Pyramid.getAxis() << ")), (Material: " << Pyramid.getMaterial() << "), (Rotation: " << Pyramid.getRotation() << "), (Texture: " << Pyramid.getTexture() << "))";
 }
 
 // Constructors
@@ -36,12 +36,14 @@ RayTracer::Pyramid::Pyramid()
     this->_e = RayTracer::Math::Point3D();
     this->_axis = RayTracer::Math::NONE;
     this->_centroid = RayTracer::Math::Point3D();
+    this->_material = "";
+    this->_texture = "";
     this->initAttributes();
     this->rotation();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Pyramid::Pyramid(Color color, Math::Point3D centroid, Math::Axis axis, double rotation, std::string material)
+RayTracer::Pyramid::Pyramid(Color color, Math::Point3D centroid, Math::Axis axis, double rotation, std::string material, std::string texture)
 {
     this->_color = color;
     this->_axis = axis;
@@ -53,6 +55,7 @@ RayTracer::Pyramid::Pyramid(Color color, Math::Point3D centroid, Math::Axis axis
     this->_e = RayTracer::Math::Point3D(centroid.getX(), centroid.getY(), centroid.getZ() + 1);
     this->_rotation = rotation;
     this->_material = material;
+    this->_texture = texture;
     this->rotation();
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
@@ -65,6 +68,7 @@ RayTracer::Pyramid::Pyramid(const Pyramid &Pyramid)
     this->setAxis(Pyramid.getAxis());
     this->setRotation(Pyramid.getRotation());
     this->setMaterial(Pyramid.getMaterial());
+    this->setTexture(Pyramid.getTexture());
 }
 
 RayTracer::Pyramid::Pyramid(Pyramid &&Pyramid)
@@ -74,6 +78,7 @@ RayTracer::Pyramid::Pyramid(Pyramid &&Pyramid)
     this->setAxis(Pyramid.getAxis());
     this->setRotation(Pyramid.getRotation());
     this->setMaterial(Pyramid.getMaterial());
+    this->setTexture(Pyramid.getTexture());
 }
 
 // Destructors
@@ -89,6 +94,7 @@ RayTracer::Pyramid &RayTracer::Pyramid::operator=(const Pyramid &Pyramid)
     this->setAxis(Pyramid.getAxis());
     this->setRotation(Pyramid.getRotation());
     this->setMaterial(Pyramid.getMaterial());
+    this->setTexture(Pyramid.getTexture());
     return *this;
 }
 
@@ -99,17 +105,18 @@ RayTracer::Pyramid &RayTracer::Pyramid::operator=(Pyramid &&Pyramid)
     this->setAxis(Pyramid.getAxis());
     this->setRotation(Pyramid.getRotation());
     this->setMaterial(Pyramid.getMaterial());
+    this->setTexture(Pyramid.getTexture());
     return *this;
 }
 
-bool RayTracer::Pyramid::operator==(const Pyramid &Pyramid) const
+bool RayTracer::Pyramid::operator==(const Pyramid &obj) const
 {
-    return this->getRotation() == Pyramid.getRotation() && this->getCentroid() == Pyramid.getCentroid() && this->getColor() == Pyramid.getColor() && this->getAxis() == Pyramid.getAxis() && this->getMaterial() == Pyramid.getMaterial();
+    return this->getRotation() == obj.getRotation() && this->getAxis() == obj.getAxis() && this->getColor() == obj.getColor() && this->getMaterial() == obj.getMaterial() && this->getCentroid() == obj.getCentroid() && this->getTexture() == obj.getTexture();
 }
 
-bool RayTracer::Pyramid::operator!=(const Pyramid &Pyramid) const
+bool RayTracer::Pyramid::operator!=(const Pyramid &obj) const
 {
-    return this->getRotation() != Pyramid.getRotation() || this->getCentroid() != Pyramid.getCentroid() || this->getColor() != Pyramid.getColor() || this->getAxis() != Pyramid.getAxis() || this->getMaterial() != Pyramid.getMaterial();
+    return this->getRotation() != obj.getRotation() || this->getAxis() != obj.getAxis() || this->getColor() != obj.getColor() || this->getMaterial() != obj.getMaterial() || this->getCentroid() != obj.getCentroid() || this->getTexture() != obj.getTexture();
 }
 
 // Getters
@@ -143,6 +150,11 @@ std::string RayTracer::Pyramid::getType(void) const
     return "Pyramid";
 }
 
+std::string RayTracer::Pyramid::getTexture(void) const
+{
+    return this->_texture;
+}
+
 // Setters
 void RayTracer::Pyramid::setColor(const RayTracer::Color color)
 {
@@ -170,9 +182,14 @@ void RayTracer::Pyramid::setRotation(const double &rotation)
     this->_rotation = rotation;
 }
 
-void RayTracer::Pyramid::setMaterial(std::string material)
+void RayTracer::Pyramid::setMaterial(const std::string &material)
 {
     this->_material = material;
+}
+
+void RayTracer::Pyramid::setTexture(const std::string &texture)
+{
+    this->_texture = texture;
 }
 
 // Methods
@@ -275,6 +292,12 @@ void RayTracer::Pyramid::display(void)
     Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
 }
 
+std::pair<double, double> RayTracer::Pyramid::getUV(Math::Point3D &point) const
+{
+    std::cout << point;
+    return {0.0, 0.0};
+}
+
 // Attributes
 void RayTracer::Pyramid::initAttributes(void)
 {
@@ -283,6 +306,7 @@ void RayTracer::Pyramid::initAttributes(void)
     this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<double>(value));});
     this->_setter.registerAttribute("position", [&](Parsing::Object value) {this->setCentroid(static_cast<Math::Point3D>(value));});
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
+    this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
     this->_setter.registerAttribute("angle", [&](Parsing::Object value) {this->setRotation(static_cast<double>(value));});
 }
 

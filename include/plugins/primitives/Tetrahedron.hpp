@@ -31,7 +31,7 @@ namespace RayTracer
         public:
             // Constructors
             Tetrahedron();
-            Tetrahedron(Color color, Math::Point3D centroid, Math::Axis axis, double rotation, std::string material);
+            Tetrahedron(Color color, Math::Point3D centroid, Math::Axis axis, double rotation, std::string material, std::string texture);
             Tetrahedron(const Tetrahedron &tetrahedron);
             Tetrahedron(Tetrahedron &&tetrahedron);
 
@@ -50,19 +50,22 @@ namespace RayTracer
             Color getColor(void) const;
             std::string getType(void) const;
             std::string getMaterial(void) const;
+            std::string getTexture(void) const;
             Math::Axis getAxis(void) const;
             double getRotation(void) const;
-
+            
             // Setters
             void setCentroid(Math::Point3D centroid);
             void setColor(Color color);
             void setRotation(const double &angle);
             void setAxis(const Math::Axis &axis);
-            void setMaterial(std::string material);
-
+            void setMaterial(const std::string &material);
+            void setTexture(const std::string &texture);
+            
             // Methods
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
+            std::pair<double, double> getUV(Math::Point3D &point) const;
             void rotation(void);
             void display(void);
 
@@ -81,6 +84,7 @@ namespace RayTracer
                 double _rotation;
                 Math::Axis _axis;
                 std::string _material;
+                std::string _texture;
                 AttributesManager _setter;
     };
 
