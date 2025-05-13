@@ -62,7 +62,7 @@
 ### Light:
 - [x] Multiple directional lights
 - [x] Multiple points lights
-- [ ] Colored light
+- [x] Colored light
 - [x] Phong
 - [ ] Ambient Occlusion
 
@@ -90,3 +90,8 @@
 - [ ] Exit during or after generation
 - [ ] Scene preview using a basic and fast renderer
 - [ ] Automatic reload of a the scene at file change
+
+## Bonus:
+
+### Transformations:
+- [x] Camera rotation

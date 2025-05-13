@@ -10,6 +10,7 @@
 // Libraries
 #include <iostream>
 #include <filesystem>
+#include <regex>
 
 // Headers
 #include "Parser.hpp"

@@ -8,13 +8,13 @@
 #include "Core.hpp"
 
 // Functions
-std::string getOutputFile(const std::string &cfg)
+std::string getOutputFile(const std::string &cfg, const std::string &extension)
 {
     std::filesystem::path input(cfg);
     std::filesystem::path outputDir = "./screenshots";
     std::filesystem::path filename = input.stem();
 
-    return (outputDir / (filename.string() + ".ppm")).string();
+    return (outputDir / (filename.string() + extension)).string();
 }
 
 // Constructors
@@ -22,7 +22,7 @@ RayTracer::Core::Core(const std::string &input, const std::string &output, const
 {
     this->_input = input;
     if (output == "") {
-        this->_output = getOutputFile(input);
+        this->_output = getOutputFile(input, ".ppm");
     } else {
         this->_output = output;
     }
@@ -61,5 +61,10 @@ int RayTracer::Core::process(void)
         render.graphicRendering(scene);
     else
         render.imageRendering(scene);
+
+    std::regex pattern(".ppm$");
+
+    std::system(std::string("magick " + this->_output + " " + std::regex_replace(this->_output, pattern, ".png")).c_str());
+    std::system(std::string("rm " + this->_output).c_str());
     return 0;
 }
