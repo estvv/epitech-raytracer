@@ -49,10 +49,12 @@ namespace RayTracer
             // Methods
             void display(void);
             RayTracer::Math::Vector3D calculateDirection(RayTracer::Math::Point3D hitPoint) const;
+            double getDistance(RayTracer::Math::Point3D hitPoint) const;
 
             // Attributes
             void initAttributes(void);
             bool setAttribute(const std::string &key, Parsing::Object value);
+            bool hasPosition() const;
 
         private:
             Math::Vector3D _direction;

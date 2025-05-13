@@ -114,6 +114,16 @@ RayTracer::Math::Vector3D RayTracer::Directional::calculateDirection(RayTracer::
     return this->getDirection();
 }
 
+double RayTracer::Directional::getDistance(RayTracer::Math::Point3D hitPoint[[maybe_unused]]) const
+{
+    return INFINITY;
+}
+
+bool RayTracer::Directional::hasPosition() const
+{
+    return false;
+}
+
 // Attributes
 void RayTracer::Directional::initAttributes(void)
 {
