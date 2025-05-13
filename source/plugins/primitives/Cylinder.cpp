@@ -19,7 +19,7 @@ extern "C"
 
 std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Cylinder &cylinder)
 {
-    return os << "(Cylinder: (Color: " << cylinder.getColor() << "), (Radius: " << cylinder.getRadius() << "), (Height: " << cylinder.getHeight() << "), (Center: " << cylinder.getCenter() << "(Material: " << cylinder.getMaterial() << "(Texture: " << cylinder.getTexture() << "))";
+    return os << "(Cylinder: (Color: " << cylinder.getColor() << "), (Radius: " << cylinder.getRadius() << "), (Center: " << cylinder.getCenter() << "), (Material: " << cylinder.getMaterial() << "), (Texture: " << cylinder.getTexture() << "))";
 }
 
 // Constructors
@@ -27,7 +27,6 @@ RayTracer::Cylinder::Cylinder()
 {
     this->_color = RayTracer::Color();
     this->_radius = 0;
-    this->_height = 0;
     this->_center = RayTracer::Math::Point3D();
     this->_rotation = 0.0;
     this->_axis = Math::Axis::NONE;
@@ -37,11 +36,10 @@ RayTracer::Cylinder::Cylinder()
     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Cylinder::Cylinder(Color color, double radius, double height, RayTracer::Math::Point3D center, std::string material, std::string texture)
+RayTracer::Cylinder::Cylinder(Color color, double radius, RayTracer::Math::Point3D center, std::string material, std::string texture)
 {
     this->_color = color;
     this->_radius = radius;
-    this->_height = height;
     this->_center = center;
     this->_material = material;
     this->_texture = texture;
@@ -53,7 +51,6 @@ RayTracer::Cylinder::Cylinder(const Cylinder &cylinder)
 {
     this->setCenter(cylinder.getCenter());
     this->setColor(cylinder.getColor());
-    this->setHeight(cylinder.getHeight());
     this->setRadius(cylinder.getRadius());
     this->setRotation(cylinder.getRotation());
     this->setAxis(cylinder.getAxis());
@@ -65,7 +62,6 @@ RayTracer::Cylinder::Cylinder(Cylinder &&cylinder)
 {
     this->setCenter(cylinder.getCenter());
     this->setColor(cylinder.getColor());
-    this->setHeight(cylinder.getHeight());
     this->setRadius(cylinder.getRadius());
     this->setRotation(cylinder.getRotation());
     this->setAxis(cylinder.getAxis());
@@ -83,7 +79,6 @@ RayTracer::Cylinder &RayTracer::Cylinder::operator=(const Cylinder &cylinder)
 {
     this->setCenter(cylinder.getCenter());
     this->setColor(cylinder.getColor());
-    this->setHeight(cylinder.getHeight());
     this->setRadius(cylinder.getRadius());
     this->setRotation(cylinder.getRotation());
     this->setAxis(cylinder.getAxis());
@@ -96,7 +91,6 @@ RayTracer::Cylinder &RayTracer::Cylinder::operator=(Cylinder &&cylinder)
 {
     this->setCenter(cylinder.getCenter());
     this->setColor(cylinder.getColor());
-    this->setHeight(cylinder.getHeight());
     this->setRadius(cylinder.getRadius());
     this->setRotation(cylinder.getRotation());
     this->setAxis(cylinder.getAxis());
@@ -124,11 +118,6 @@ RayTracer::Math::Point3D RayTracer::Cylinder::getCenter(void) const
 double RayTracer::Cylinder::getRadius(void) const
 {
     return this->_radius;
-}
-
-double RayTracer::Cylinder::getHeight(void) const
-{
-    return this->_height;
 }
 
 RayTracer::Color RayTracer::Cylinder::getColor(void) const
@@ -172,11 +161,6 @@ void RayTracer::Cylinder::setRadius(double radius)
     this->_radius = radius;
 }
 
-void RayTracer::Cylinder::setHeight(double height)
-{
-    this->_height = height;
-}
-
 void RayTracer::Cylinder::setCenter(const Math::Point3D &center)
 {
     this->_center = center;
@@ -217,8 +201,6 @@ double RayTracer::Cylinder::getHitDistance(const RayTracer::Ray &ray) const
     double c = oc.getX() * oc.getX() + oc.getY() * oc.getY() - this->_radius * this->_radius;
 
     double discriminant = b * b - 4 * a * c;
-    double z0 = this->_center.getZ() - (this->_height / 2);
-    double z1 = this->_center.getZ() + (this->_height / 2);
 
     // --- Check side hits
     if (discriminant >= 0) {
@@ -227,36 +209,8 @@ double RayTracer::Cylinder::getHitDistance(const RayTracer::Ray &ray) const
         double t1 = (-b + sqrt_disc) / (2 * a);
 
         for (double t : {t0, t1}) {
-            if (t < 0) continue;
-            double z = ray.getOrigin().getZ() + t * d.getZ();
-            if (z >= z0 && z <= z1)
+            if (t > 0)
                 return t;
-        }
-    }
-
-    // --- Check bottom cap
-    if (std::abs(d.getZ()) > 1e-6) { // avoid division by 0
-        double t_cap = (z0 - ray.getOrigin().getZ()) / d.getZ();
-        if (t_cap >= 0) {
-            double x = ray.getOrigin().getX() + t_cap * d.getX();
-            double y = ray.getOrigin().getY() + t_cap * d.getY();
-            double dx = x - this->_center.getX();
-            double dy = y - this->_center.getY();
-            if ((dx * dx + dy * dy) <= this->_radius * this->_radius)
-                return t_cap;
-        }
-    }
-
-    // --- Check top cap
-    if (std::abs(d.getY()) > 1e-6) {
-        double t_cap = (z1 - ray.getOrigin().getZ()) / d.getZ();
-        if (t_cap >= 0) {
-            double x = ray.getOrigin().getX() + t_cap * d.getX();
-            double y = ray.getOrigin().getY() + t_cap * d.getY();
-            double dx = x - this->_center.getX();
-            double dy = y - this-> _center.getY();
-            if ((dx * dx + dy * dy) <= this->_radius * this->_radius)
-                return t_cap;
         }
     }
 
@@ -277,8 +231,12 @@ void RayTracer::Cylinder::display(void)
 
 std::pair<double, double> RayTracer::Cylinder::getUV(Math::Point3D &point) const
 {
-    std::cout << point;
-    return {0.0, 0.0};
+    Math::Vector3D dp = point - this->_center;
+
+    double u = 0.5 + atan2(dp.getY(), dp.getX()) / (2 * M_PI);
+    double v = 0.5 + dp.getZ() * 0.1;
+
+    return {u, v};
 }
 
 // Attributes
@@ -287,7 +245,6 @@ void RayTracer::Cylinder::initAttributes(void)
     this->_setter.registerAttribute("color", [&](Parsing::Object value) {this->setColor(static_cast<Color>(value));});
     this->_setter.registerAttribute("position", [&](Parsing::Object value) {this->setCenter(static_cast<Math::Point3D>(value));});
     this->_setter.registerAttribute("radius", [&](Parsing::Object value) {this->setRadius(static_cast<double>(value));});
-    this->_setter.registerAttribute("height", [&](Parsing::Object value) {this->setHeight(static_cast<double>(value));});
     this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<double>(value));});
     this->_setter.registerAttribute("axis", [&](Parsing::Object value) {this->setAxis(static_cast<Math::Axis>(value));});
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
