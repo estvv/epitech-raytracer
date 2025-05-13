@@ -44,8 +44,13 @@ def read_obj_file(file_path):
 
     return obj_data
 
-def write_cfg_file(obj_data, output_file_path, triangle_path, color_path, material_path):
+def write_cfg_file(obj_data, output_file_path, triangle_path, color_path, material_path, position_offset):
     try:
+        centroid = [0, 0, 0]
+        if obj_data["vertices"]:
+            centroid[0] = sum(vertex[0] for vertex in obj_data["vertices"]) / len(obj_data["vertices"])
+            centroid[1] = sum(vertex[1] for vertex in obj_data["vertices"]) / len(obj_data["vertices"])
+            centroid[2] = sum(vertex[2] for vertex in obj_data["vertices"]) / len(obj_data["vertices"])
         with open(output_file_path, 'w') as file:
             for face in obj_data["faces"]:
                 if len(face[0]) == 3:  # Ensure the face is a triangle
@@ -59,6 +64,8 @@ def write_cfg_file(obj_data, output_file_path, triangle_path, color_path, materi
                     file.write(f"\tpositionB: {{x = {triangle[1][0]}, y = {triangle[1][1]}, z = {triangle[1][2]}}}\n")
                     file.write(f"\tpositionC: {{x = {triangle[2][0]}, y = {triangle[2][1]}, z = {triangle[2][2]}}}\n")
                     file.write(f"\tnormal: {{x = {normal[0]}, y = {normal[1]}, z = {normal[2]}}}\n")
+                    file.write(f"\tcentroid: {{x = {centroid[0]}, y = {centroid[1]}, z = {centroid[2]}}}\n")
+                    file.write(f"\tposition: {{x = {position_offset[0]}, y = {position_offset[1]}, z = {position_offset[2]}}}\n")
                     file.write("},\n")
                 else:
                     print(f"Skipping non-triangular face: {face}")
@@ -71,9 +78,13 @@ def main():
     triangle_path = input("Enter the path to the triangle configuration file (default: 'triangle.cfg'): ") or "utils/primitives/triangle.cfg"
     color_path = input("Enter the path to the color configuration file (default: 'red.cfg'): ") or "utils/color/red.cfg"
     material_path = input("Enter the material name (default: 'flat'): ") or "flat"
+    position_x = float(input("Enter the offset in x (default 0): ") or 0)
+    position_y = float(input("Enter the offset in y (default 0): ") or 0)
+    position_z = float(input("Enter the offset in z (default 0): ") or 0)
+    position_offset = [position_x, position_y, position_z]
 
     obj_data = read_obj_file(obj_file_path)
-    write_cfg_file(obj_data, output_cfg_path, triangle_path, color_path, material_path)
+    write_cfg_file(obj_data, output_cfg_path, triangle_path, color_path, material_path, position_offset)
 
 if __name__ == "__main__":
     main()
