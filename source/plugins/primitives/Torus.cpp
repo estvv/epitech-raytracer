@@ -202,7 +202,7 @@ RayTracer::Math::Vector3D RayTracer::Torus::normalAt(const RayTracer::Math::Poin
 double RayTracer::Torus::getHitDistance(const RayTracer::Ray &ray) const
 {
 // Ray components
-    if (this->getAxis() == Math::Axis::NONE)
+    if (this->getAxis() != Math::Axis::Y)
         return INFINITY;
     Math::Vector3D O = ray.getOrigin() - this->_center;
     Math::Vector3D D = ray.getDirection();
@@ -219,18 +219,10 @@ double RayTracer::Torus::getHitDistance(const RayTracer::Ray &ray) const
     double k = sum_o_sq + std::pow(R, 2) - std::pow(r, 2);
     double G, H, e;
 
-    if (this->_axis == Math::Axis::X) {
-        G = 4.0 * std::pow(R, 2) * (D.getY() * O.getY() + D.getZ() * O.getZ());
-        H = 4.0 * std::pow(R, 2) * (std::pow(D.getY(), 2) + std::pow(D.getZ(), 2));
-        e = k * k - 4.0 * R*R * (std::pow(O.getY(), 2) + std::pow(O.getZ(), 2));
-    } else if (this->_axis == Math::Axis::Y) {
+    if (this->_axis == Math::Axis::Y) {
         G = 4.0 * std::pow(R, 2) * (D.getX() * O.getX() + D.getZ() * O.getZ());
         H = 4.0 * std::pow(R, 2) * (std::pow(D.getX(), 2) + std::pow(D.getZ(), 2));
-        e = k * k - 4.0 * R*R * (std::pow(O.getX(), 2) + std::pow(O.getZ(), 2));
-    } else {
-        G = 4.0 * std::pow(R, 2) * (D.getX() * O.getX() + D.getY() * O.getY());
-        H = 4.0 * std::pow(R, 2) * (std::pow(D.getX(), 2) + std::pow(D.getY(), 2));
-        e = k * k - 4.0 * R*R * (std::pow(O.getX(), 2) + std::pow(O.getY(), 2));
+        e = k * k - 4.0 * R * R * (std::pow(O.getX(), 2) + std::pow(O.getZ(), 2));
     }
 
     // Final coefficients
