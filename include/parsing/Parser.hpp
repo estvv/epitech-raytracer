@@ -35,7 +35,7 @@
 #include "Primitive.hpp"
 #include "Light.hpp"
 #include "Material.hpp"
-#include "CheckerTexture.hpp"
+#include "ChessBoardTexture.hpp"
 #include "Model.hpp"
 
 namespace RayTracer

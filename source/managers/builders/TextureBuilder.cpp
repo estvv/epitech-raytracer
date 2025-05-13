@@ -23,5 +23,5 @@ RayTracer::TextureBuilder &RayTracer::TextureBuilder::addColorB(Color b)
 // Builder
 std::shared_ptr<RayTracer::Texture> RayTracer::TextureBuilder::build(void)
 {
-    return std::make_shared<CheckerTexture>(this->_a, this->_b);
+    return std::make_shared<ChessBoardTexture>(this->_a, this->_b);
 }

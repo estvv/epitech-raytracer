@@ -11,7 +11,7 @@
 #include <memory>
 
 // Headers
-#include "CheckerTexture.hpp"
+#include "ChessBoardTexture.hpp"
 #include "Texture.hpp"
 
 namespace RayTracer

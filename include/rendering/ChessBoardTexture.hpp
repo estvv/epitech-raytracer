@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2025
 ** raytracer
 ** File description:
-** CheckerTexture
+** ChessBoardTexture
 */
 
 #pragma once
@@ -19,15 +19,15 @@
 
 namespace RayTracer
 {
-    class CheckerTexture : public RayTracer::Texture
+    class ChessBoardTexture : public RayTracer::Texture
     {
         public:
             // Constructors
-            CheckerTexture();
-            CheckerTexture(Color a, Color b);
+            ChessBoardTexture();
+            ChessBoardTexture(Color a, Color b);
 
             // Destructors
-            ~CheckerTexture() = default;
+            ~ChessBoardTexture() = default;
 
             // Getters
             Color getColorPatternAt(const Math::Point3D &point) const;
@@ -53,5 +53,5 @@ namespace RayTracer
     };
 
     // Functions
-    std::ostream &operator<<(std::ostream &os, const CheckerTexture &texture);
+    std::ostream &operator<<(std::ostream &os, const ChessBoardTexture &texture);
 };
