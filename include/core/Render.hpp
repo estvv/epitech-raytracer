@@ -38,17 +38,18 @@ namespace RayTracer
             ~Render();
 
             // Methods
-            void progress(int x, int y, double width, double height);
-            void graphicRendering(const std::shared_ptr<Scene> &scene);
+            void progress(double width, double height);
+            void graphicRendering(const std::shared_ptr<Scene> &scene, const std::shared_ptr<sf::RenderWindow> &window);
             void imageRendering(const std::shared_ptr<Scene> &scene);
+            void createThreadPool(const std::shared_ptr<Scene> &scene);
             void worker(const std::shared_ptr<Scene> &scene, unsigned int startY, unsigned int stopY);
-            void createWorkers(const std::shared_ptr<Scene> &scene);
 
         private:
             Image _image;
             std::atomic<bool> _stop;
+            std::atomic<int> _progress;
             sf::Image _imageDisplayed;
             std::mutex _displayMutex;
-            std::vector<std::thread> _workers;
+            std::vector<std::thread> _thread_pool;
     };
 };

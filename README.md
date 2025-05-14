@@ -1,11 +1,10 @@
 ## Must:
-### Primitives:
 
+### Primitives:
 - [x] Sphere
 - [x] Plane
 
 ### Transformations:
-
 - [ ] Translation
 
 ### Light:
@@ -13,27 +12,23 @@
 - [x] Ambient light
 
 ### Material:
-
 - [x] Flat color
 
 ### Scene configuration:
-
 - [x] Add primitives to scene
 - [x] Set up lighting
 - [x] Set up camera
 
 ### Interface:
-
 - [x] No GUI, output to a PPM file
 
 ## Should:
-### Primitives:
 
+### Primitives:
 - [x] Cylinder
 - [x] Cone
 
 ### Transformations:
-
 - [ ] Rotation
 
 ### Light:
@@ -42,14 +37,12 @@
 ## Could:
 
 ### Primitives:
-
-- [ ] Limited cylinder
-- [ ] Limited cone
-- [x] Cone
+- [x] Limited cylinder
+- [x] Limited cone
 - [x] Torus
-- [ ] Trianglecube
+- [ ] Tanglecube
 - [x] Triangle
-- [ ] .obj
+- [x] .obj
 - [ ] Fractals
 - [ ] Mobius strip
 
@@ -86,8 +79,8 @@
 - [ ] Clustering
 
 ### Interface
-- [ ] Display the image during and after the generation
-- [ ] Exit during or after generation
+- [x] Display the image during and after the generation
+- [x] Exit during or after generation
 - [ ] Scene preview using a basic and fast renderer
 - [ ] Automatic reload of a the scene at file change
 

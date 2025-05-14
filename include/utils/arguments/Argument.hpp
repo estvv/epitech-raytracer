@@ -25,6 +25,7 @@ class Argument
         // Getters
         const std::string &getShortFlag(void) const;
         const std::string &getLongFlag(void) const;
+        const std::string &getHelp(void) const;
         std::any &getValue(void);
 
         // Setters

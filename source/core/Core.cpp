@@ -7,32 +7,24 @@
 
 #include "Core.hpp"
 
-// Functions
-std::string getOutputFile(const std::string &cfg, const std::string &extension)
-{
-    std::filesystem::path input(cfg);
-    std::filesystem::path outputDir = "./screenshots";
-    std::filesystem::path filename = input.stem();
-
-    return (outputDir / (filename.string() + extension)).string();
-}
-
 // Constructors
 RayTracer::Core::Core(const std::string &input, const std::string &output, const std::string &graph, const std::string &preview)
 {
     this->_input = input;
     if (output == "") {
-        this->_output = getOutputFile(input, ".ppm");
+        this->_output = formatOutputFile(input, ".ppm");
     } else {
         this->_output = output;
     }
     this->_graph = graph;
     this->_preview = preview;
+    Logger::debug("Core [" + Logger::coloring("Initialized", MY_GREEN) + "]");
 }
 
 // Destructors
 RayTracer::Core::~Core()
 {
+    Logger::debug("Core [" + Logger::coloring("Destroyed", MY_RED) + "]");
 }
 
 // Methods
@@ -45,26 +37,36 @@ int RayTracer::Core::process(void)
 
         scene = parser.createScene();
     } catch (const RayTracer::Errors::ParsingError &e) {
-        std::cerr << e.what() << std::endl;
-        return 84;
+        if (this->_graph == "false") {
+            std::cerr << e.what() << std::endl;
+            return 84;
+        }
+        scene = nullptr;
     } catch (const RayTracer::Errors::ConfigError &e) {
-        std::cerr << e.what() << std::endl;
-        return 84;
+        if (this->_graph == "false") {
+            std::cerr << e.what() << std::endl;
+            return 84;
+        }
+        scene = nullptr;
     } catch (const RayTracer::Errors::PluginError &e) {
-        std::cerr << e.what() << std::endl;
-        return 84;
+        if (this->_graph == "false") {
+            std::cerr << e.what() << std::endl;
+            return 84;
+        }
+        scene = nullptr;
     }
 
-    Render render = Render(this->_output);
+    if (this->_graph == "true") {
+        GUI::App app(scene, this->_input, this->_output);
 
-    if (this->_graph == "true")
-        render.graphicRendering(scene);
-    else
+        app.run();
+        this->_output = app.getOutput();
+    } else {
+        Render render = Render(this->_output);
+
         render.imageRendering(scene);
-
-    std::regex pattern(".ppm$");
-
-    std::system(std::string("magick " + this->_output + " " + std::regex_replace(this->_output, pattern, ".png")).c_str());
-    std::system(std::string("rm " + this->_output).c_str());
+    }
+    if (this->_output != "")
+        std::system(std::string("magick " + this->_output + " " + std::regex_replace(this->_output, std::regex(".ppm"), ".png")).c_str());
     return 0;
 }

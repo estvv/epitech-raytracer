@@ -67,6 +67,11 @@ const std::string &Argument::getLongFlag(void) const
     return this->_longFlag;
 }
 
+const std::string &Argument::getHelp(void) const
+{
+    return this->_help;
+}
+
 std::any &Argument::getValue(void)
 {
     return this->_value;

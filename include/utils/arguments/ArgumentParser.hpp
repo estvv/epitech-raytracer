@@ -27,6 +27,7 @@ class ArgumentParser
         // Getters
         Argument &getArgument(const std::string &shortFlag);
         std::any getArgumentValue(const std::string &shortFlag);
+        bool getHelp(void) const;
 
         // Setters
         void setArgumentValue(const std::string &shortFlag, const std::any &value);
@@ -41,4 +42,5 @@ class ArgumentParser
         std::string _progName;
         std::string _description;
         std::vector<Argument> _arguments;
+        bool _help;
 };

@@ -12,24 +12,25 @@
 RayTracer::Render::Render(const std::string &output) : _image(output)
 {
     this->_stop = false;
+    this->_progress = 0;
     Logger::debug("Render [" + Logger::coloring("Initialized", MY_GREEN) + "]");
 }
 
 // Destructors
 RayTracer::Render::~Render()
 {
+    Logger::debug("Render [" + Logger::coloring("Destroyed", MY_RED) + "]");
 }
 
 // Methods
-void RayTracer::Render::progress(int x, int y, double width, double height)
+void RayTracer::Render::progress(double width, double height)
 {
-    double progress = ((y * width + x) / (width * height)) * 100.0;
+    int percentage = (this->_progress * 100) / (width * height);
     static int lastPrinted = -1;
-    int current = static_cast<int>(progress);
 
-    if (current != lastPrinted) {
-        lastPrinted = current;
-        Logger::debug("Render [" + Logger::coloring(std::to_string(current) + "%", MY_ORANGE) + "]");
+    if (percentage <= 100 && percentage != lastPrinted) {
+        lastPrinted = percentage;
+        Logger::debug("Render [" + Logger::coloring(std::to_string(percentage) + "%", MY_ORANGE) + "]");
     }
 }
 
@@ -41,23 +42,71 @@ void RayTracer::Render::imageRendering(const std::shared_ptr<Scene> &scene)
     double height = resolution.getY();
     Tracer tracer(scene);
 
+    this->_imageDisplayed.resize({static_cast<unsigned int>(width), static_cast<unsigned int>(height)});
     this->_image.init(width, height);
-    this->progress(0, 0, width, height);
+    std::thread renderThread(&Render::createThreadPool, this, scene);
+    renderThread.join();
+    this->_image.save();
+}
 
-    for (int y = 0; y < height; y++) {
-        for (int x = 0; x < width; x++) {
-            Ray ray = cam->ray(static_cast<double>(x) / width, static_cast<double>(y) / height);
-            Result res = tracer.trace(nullptr, ray, 0);
+void RayTracer::Render::graphicRendering(const std::shared_ptr<Scene> &scene, const std::shared_ptr<sf::RenderWindow> &window)
+{
+    double width = scene->getCamera()->getResolution().getX();
+    double height = scene->getCamera()->getResolution().getY();
+    sf::Texture texture;
 
-            if (!res.isHit())
-                this->_image.write(tracer.getSkyColor(ray));
-            else
-                this->_image.write(res.getColor() * scene->getAmbient());
+    this->_imageDisplayed.resize({static_cast<unsigned int>(width), static_cast<unsigned int>(height)});
+    this->_image.init(width, height);
 
-            this->progress(x, y, width, height);
+    if (!texture.loadFromImage(this->_imageDisplayed))
+        throw Errors::ArgumentError("Can't load image.");
+
+    sf::Sprite sprite(texture);
+    std::thread renderThread(&Render::createThreadPool, this, scene);
+
+    while (window->isOpen()) {
+        while (const std::optional event = window->pollEvent()) {
+            if (event->is<sf::Event::Closed>()) {
+                this->_stop = true;
+                window->close();
+            } else if (const auto *keyPressed = event->getIf<sf::Event::KeyPressed>()) {
+                if (keyPressed->scancode == sf::Keyboard::Scancode::Escape) {
+                    this->_stop = true;
+                    window->close();
+                }
+            }
         }
+        {
+            std::lock_guard<std::mutex> lock(this->_displayMutex);
+            texture.update(this->_imageDisplayed);
+        }
+        window->draw(sprite);
+        window->display();
     }
-    this->progress(width, height, width, height);
+    renderThread.join();
+    this->_image.save();
+}
+
+void RayTracer::Render::createThreadPool(const std::shared_ptr<Scene> &scene)
+{
+    unsigned int threadCounter = std::thread::hardware_concurrency();
+    std::shared_ptr<Camera> cam = scene->getCamera();
+    unsigned int height = static_cast<unsigned int>(cam->getResolution().getY());
+
+    for (unsigned int i = 0; i < threadCounter; ++i) {
+        unsigned int startY = i * (height / threadCounter);
+        unsigned int stopY = 0;
+
+        if (i == threadCounter - 1)
+            stopY = height;
+        else
+            stopY = startY + (height / threadCounter);
+
+        this->_thread_pool.emplace_back(&Render::worker, this, scene, startY, stopY);
+    }
+
+    for (auto &thread : this->_thread_pool)
+        thread.join();
 }
 
 void RayTracer::Render::worker(const std::shared_ptr<Scene> &scene, unsigned int startY, unsigned int stopY)
@@ -68,8 +117,7 @@ void RayTracer::Render::worker(const std::shared_ptr<Scene> &scene, unsigned int
     double height = resolution.getY();
     Tracer tracer(scene);
 
-    // this->progress(0, 0, width, height);
-
+    this->progress(width, height);
     for (unsigned int y = startY; y < stopY; y++) {
         for (unsigned int x = 0; x < width; x++) {
             if (this->_stop)
@@ -82,11 +130,13 @@ void RayTracer::Render::worker(const std::shared_ptr<Scene> &scene, unsigned int
             else
                 this->_image.append(res.getColor() * scene->getAmbient(), x, y);
 
+            this->_progress += 1;
+            this->progress(width, height);
             {
                 std::lock_guard<std::mutex> lock(_displayMutex);
                 this->_imageDisplayed.setPixel(
                     {x, y},
-                    sf::Color(
+                    sf::Color (
                         static_cast<std::uint8_t>(this->_image.getBuffer()[y * width + x].getRed()),
                         static_cast<std::uint8_t>(this->_image.getBuffer()[y * width + x].getGreen()),
                         static_cast<std::uint8_t>(this->_image.getBuffer()[y * width + x].getBlue()),
@@ -94,71 +144,7 @@ void RayTracer::Render::worker(const std::shared_ptr<Scene> &scene, unsigned int
                     )
                 );
             }
-            // this->progress(x, y, width, height);
         }
     }
-    // this->progress(width, height, width, height);
-}
-
-void RayTracer::Render::createWorkers(const std::shared_ptr<Scene> &scene)
-{
-    unsigned int threadCounter = std::thread::hardware_concurrency();
-    std::shared_ptr<Camera> cam = scene->getCamera();
-    int height = static_cast<int>(cam->getResolution().getY());
-
-    for (unsigned int i = 0; i < threadCounter; ++i) {
-        unsigned int startY = i * (height / threadCounter);
-        unsigned int stopY = 0;
-
-        if (i == threadCounter - 1)
-            stopY = height;
-        else
-            stopY = startY + (height / threadCounter);
-
-        this->_workers.emplace_back(&Render::worker, this, scene, startY, stopY);
-    }
-
-    for (auto &thread : this->_workers)
-        thread.join();
-}
-
-void RayTracer::Render::graphicRendering(const std::shared_ptr<Scene> &scene)
-{
-    unsigned width = scene->getCamera()->getResolution().getX();
-    unsigned height = scene->getCamera()->getResolution().getY();
-    sf::RenderWindow window(sf::VideoMode::getDesktopMode(), "RayTracer", sf::Style::Default);
-    sf::Texture texture;
-
-    this->_imageDisplayed.resize({width, height});
-    this->_image.init(width, height);
-
-    std::thread renderThread(&Render::createWorkers, this, scene);
-
-    if (!texture.loadFromImage(this->_imageDisplayed))
-        throw Errors::ArgumentError("ihadiad");
-
-    sf::Sprite sprite(texture);
-
-    while (window.isOpen()) {
-        while (const std::optional event = window.pollEvent()) {
-            if (event->is<sf::Event::Closed>()) {
-                this->_stop = true;
-                window.close();
-            } else if (const auto *keyPressed = event->getIf<sf::Event::KeyPressed>()) {
-                if (keyPressed->scancode == sf::Keyboard::Scancode::Escape) {
-                    this->_stop = true;
-                    window.close();
-                }
-            }
-        }
-        {
-            std::lock_guard<std::mutex> lock(this->_displayMutex);
-            texture.update(this->_imageDisplayed);
-        }
-        window.clear();
-        window.draw(sprite);
-        window.display();
-    }
-    renderThread.join();
-    this->_image.save();
+    this->progress(width, height);
 }
