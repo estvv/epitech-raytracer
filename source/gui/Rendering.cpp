@@ -34,7 +34,7 @@ int RayTracer::GUI::Rendering::run(const std::shared_ptr<sf::RenderWindow> &wind
             return 84;
         }
     }
-    renderer.graphicRendering(scene, window);
+    renderer.graphicRendering(scene, window, this->_input);
     if (renderer.getRestart())
         return 0;
     return -1;

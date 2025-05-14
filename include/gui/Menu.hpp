@@ -11,6 +11,8 @@
 #include <string>
 #include <filesystem>
 #include <SFML/Graphics.hpp>
+#include "Parser.hpp"
+#include "Render.hpp"
 
 // Functions
 std::string formatOutputFile(const std::string &cfg, const std::string &extension);
@@ -33,7 +35,10 @@ namespace RayTracer
 
             private:
                 int _selected;
+                sf::Texture _previewTexture;
+                bool _previewGenerated;
                 std::filesystem::path _currentPath;
+                std::string _lastPreviewFile;
                 std::vector<std::filesystem::directory_entry> _entries;
         };
     };

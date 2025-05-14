@@ -29,6 +29,11 @@ bool RayTracer::Render::getRestart(void) const
     return this->_restart;
 }
 
+sf::Image RayTracer::Render::getDisplayedImage(void) const
+{
+    return this->_imageDisplayed;
+}
+
 // Methods
 void RayTracer::Render::progress(double width, double height)
 {
@@ -56,7 +61,7 @@ void RayTracer::Render::imageRendering(const std::shared_ptr<Scene> &scene)
     this->_image.save();
 }
 
-void RayTracer::Render::graphicRendering(const std::shared_ptr<Scene> &scene, const std::shared_ptr<sf::RenderWindow> &window)
+void RayTracer::Render::graphicRendering(const std::shared_ptr<Scene> &scene, const std::shared_ptr<sf::RenderWindow> &window, const std::string &input)
 {
     double width = scene->getCamera()->getResolution().getX();
     double height = scene->getCamera()->getResolution().getY();
@@ -70,6 +75,9 @@ void RayTracer::Render::graphicRendering(const std::shared_ptr<Scene> &scene, co
 
     sf::Sprite sprite(texture);
     std::thread renderThread(&Render::createThreadPool, this, scene);
+
+    this->_input = input;
+    this->_inputLastChanged = std::filesystem::last_write_time(input);
 
     while (window->isOpen()) {
         while (const std::optional event = window->pollEvent()) {
@@ -88,6 +96,21 @@ void RayTracer::Render::graphicRendering(const std::shared_ptr<Scene> &scene, co
                 }
             }
         }
+        if (this->hasSceneChanged()) {
+            Logger::debug("Scene reloading...");
+            this->_stop = true;
+            renderThread.join();
+            RayTracer::Parsing::Parser parser(this->_input);
+            std::shared_ptr<Scene> newScene = parser.createScene();
+            newScene->getCamera()->setResolution(scene->getCamera()->getResolution());
+            this->_restart = false;
+            this->_stop = false;
+            if (renderThread.joinable())
+                renderThread.join();
+            this->_thread_pool.clear();
+            renderThread = std::thread(&Render::createThreadPool, this, newScene);
+            Logger::debug("Scene finished");
+        }
         if (!this->_stop) {
             {
                 std::lock_guard<std::mutex> lock(this->_displayMutex);
@@ -102,6 +125,39 @@ void RayTracer::Render::graphicRendering(const std::shared_ptr<Scene> &scene, co
             break;
     }
     renderThread.join();
+}
+
+bool RayTracer::Render::hasSceneChanged(void)
+{
+    auto currentWriteTime = std::filesystem::last_write_time(this->_input);
+
+    if (currentWriteTime != this->_inputLastChanged) {
+        this->_inputLastChanged = currentWriteTime;
+        return true;
+    }
+    return false;
+}
+
+void RayTracer::Render::preview(const std::shared_ptr<Scene> &scene, const std::shared_ptr<sf::RenderWindow> &window)
+{
+    double width = scene->getCamera()->getResolution().getX();
+    double height = scene->getCamera()->getResolution().getY();
+    sf::Texture texture;
+
+    this->_imageDisplayed.resize({static_cast<unsigned int>(width), static_cast<unsigned int>(height)});
+    this->_image.init(width, height);
+
+    std::thread renderThread(&Render::createThreadPool, this, scene);
+    renderThread.join();
+
+    if (!texture.loadFromImage(this->_imageDisplayed))
+        throw Errors::ArgumentError("Can't load image.");
+
+    sf::Sprite sprite(texture);
+
+    window->clear();
+    window->draw(sprite);
+    window->display();
 }
 
 void RayTracer::Render::createThreadPool(const std::shared_ptr<Scene> &scene)

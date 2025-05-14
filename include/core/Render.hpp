@@ -26,6 +26,7 @@
 #include "Tracer.hpp"
 #include "Image.hpp"
 #include "Button.hpp"
+#include "Parser.hpp"
 
 namespace RayTracer
 {
@@ -40,21 +41,26 @@ namespace RayTracer
 
             // Getters
             bool getRestart(void) const;
+            sf::Image getDisplayedImage(void) const;
 
             // Methods
             void progress(double width, double height);
-            void graphicRendering(const std::shared_ptr<Scene> &scene, const std::shared_ptr<sf::RenderWindow> &window);
+            void graphicRendering(const std::shared_ptr<Scene> &scene, const std::shared_ptr<sf::RenderWindow> &window, const std::string &input);
             void imageRendering(const std::shared_ptr<Scene> &scene);
             void createThreadPool(const std::shared_ptr<Scene> &scene);
             void worker(const std::shared_ptr<Scene> &scene, unsigned int startY, unsigned int stopY);
+            void preview(const std::shared_ptr<Scene> &scene, const std::shared_ptr<sf::RenderWindow> &window);
+            bool hasSceneChanged(void);
 
         private:
             Image _image;
-            std::atomic<bool> _stop;
-            std::atomic<int> _progress;
-            sf::Image _imageDisplayed;
-            std::mutex _displayMutex;
             bool _restart;
+            std::string _input;
+            std::atomic<bool> _stop;
+            std::mutex _displayMutex;
+            sf::Image _imageDisplayed;
+            std::atomic<int> _progress;
             std::vector<std::thread> _thread_pool;
+            std::filesystem::file_time_type _inputLastChanged;
     };
 };

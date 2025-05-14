@@ -21,8 +21,7 @@ int main(int ac, char *av[])
 
     parser.addArgument("-i", "--input", "Filepath to the input cfg file.", std::string(""))
           .addArgument("-o", "--output", "Filepath output to the input cfg file.", std::string(""))
-          .addArgument("-g", "--graph", "Boolean to graphical mode.", std::string("true"))
-          .addArgument("-p", "--preview", "Boolean to preview state.", std::string("false"));
+          .addArgument("-g", "--graph", "Boolean to graphical mode.", std::string("true"));
 
     try {
         parser.parseArguments(ac, av);
@@ -38,8 +37,7 @@ int main(int ac, char *av[])
 
     RayTracer::Core core(std::any_cast<std::string>(parser.getArgument("-i").getValue()),
                          std::any_cast<std::string>(parser.getArgument("-o").getValue()),
-                         std::any_cast<std::string>(parser.getArgument("-g").getValue()),
-                         std::any_cast<std::string>(parser.getArgument("-p").getValue()));
+                         std::any_cast<std::string>(parser.getArgument("-g").getValue()));
 
     return core.process();
 }

@@ -75,14 +75,14 @@
 
 ### Optimizations:
 - [ ] Space partionning (BVH)
-- [ ] Multithreading
+- [x] Multithreading
 - [ ] Clustering
 
 ### Interface
 - [x] Display the image during and after the generation
 - [x] Exit during or after generation
-- [ ] Scene preview using a basic and fast renderer
-- [ ] Automatic reload of a the scene at file change
+- [x] Scene preview using a basic and fast renderer
+- [x] Automatic reload of a the scene at file change
 
 ## Bonus:
 

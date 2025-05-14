@@ -23,7 +23,7 @@ namespace RayTracer
     {
         public:
             // Constructors
-            Core(const std::string &input, const std::string &output, const std::string &graph, const std::string &preview);
+            Core(const std::string &input, const std::string &output, const std::string &graph);
 
             // Destructors
             ~Core();
@@ -35,6 +35,5 @@ namespace RayTracer
             std::string _input;
             std::string _output;
             std::string _graph;
-            std::string _preview;
     };
 };

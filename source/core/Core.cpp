@@ -8,7 +8,7 @@
 #include "Core.hpp"
 
 // Constructors
-RayTracer::Core::Core(const std::string &input, const std::string &output, const std::string &graph, const std::string &preview)
+RayTracer::Core::Core(const std::string &input, const std::string &output, const std::string &graph)
 {
     this->_input = input;
     if (output == "") {
@@ -17,7 +17,6 @@ RayTracer::Core::Core(const std::string &input, const std::string &output, const
         this->_output = output;
     }
     this->_graph = graph;
-    this->_preview = preview;
     Logger::debug("Core [" + Logger::coloring("Initialized", MY_GREEN) + "]");
 }
 
@@ -66,7 +65,7 @@ int RayTracer::Core::process(void)
 
         render.imageRendering(scene);
     }
-    if (this->_output != "")
+    if (this->_output != "" && this->_graph != "true")
         std::system(std::string("magick " + this->_output + " " + std::regex_replace(this->_output, std::regex(".ppm"), ".png")).c_str());
     return 0;
 }
