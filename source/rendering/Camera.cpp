@@ -158,8 +158,20 @@ void RayTracer::Camera::setScreen(const Math::Rectangle3D &screen)
 // Method
 RayTracer::Ray RayTracer::Camera::ray(double u, double v)
 {
-    Math::Point3D p = this->_screen.pointAt(u, v);
+    //rotate on the X axis to look up and down
+    //rotate on the Z axis to look left and right
+    Math::Point3D p = this->_screen.pointAt(u + this->_rotation.getZ(), v + this->_rotation.getX());
     Math::Vector3D d = p - this->_origin;
 
-    return Ray(this->_origin, d);
+    double angleY = -this->_rotation.getY(); //negative Y for the rotation ot be clockwise
+    double cosY = std::cos(angleY);
+    double sinY = std::sin(angleY);
+
+    //apply the Y axis rotation to direction vector (barrel roll)
+    double newX = d.getX() * cosY + d.getZ() * sinY;
+    double newZ = -d.getX() * sinY + d.getZ() * cosY;
+
+    Math::Vector3D rotatedD(newX, d.getY(), newZ);
+
+    return Ray(this->_origin, rotatedD);
 }

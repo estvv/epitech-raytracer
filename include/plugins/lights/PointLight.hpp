@@ -49,6 +49,8 @@ namespace RayTracer
             // Methods
             void display(void);
             RayTracer::Math::Vector3D calculateDirection(RayTracer::Math::Point3D hitPoint) const;
+            double getDistance(RayTracer::Math::Point3D hitPoint) const;
+            bool hasPosition() const;
 
             // Attributes
             void initAttributes(void);

@@ -114,6 +114,16 @@ RayTracer::Math::Vector3D RayTracer::PointLight::calculateDirection(RayTracer::M
     return this->getOrigin() - hitPoint;
 }
 
+double RayTracer::PointLight::getDistance(RayTracer::Math::Point3D hitPoint) const
+{
+    return (this->getOrigin() - hitPoint).length();
+}
+
+bool RayTracer::PointLight::hasPosition() const
+{
+    return true;
+}
+
 // Attributes
 void RayTracer::PointLight::initAttributes(void)
 {

@@ -29,6 +29,8 @@ RayTracer::Cylinder::Cylinder()
     this->_radius = 0;
     this->_height = 0;
     this->_center = RayTracer::Math::Point3D();
+    this->_rotation = 0.0;
+    this->_axis = Math::Axis::NONE;
     this->initAttributes();
     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -50,6 +52,8 @@ RayTracer::Cylinder::Cylinder(const Cylinder &cylinder)
     this->setColor(cylinder.getColor());
     this->setHeight(cylinder.getHeight());
     this->setRadius(cylinder.getRadius());
+    this->setRotation(cylinder.getRotation());
+    this->setAxis(cylinder.getAxis());
 }
 
 RayTracer::Cylinder::Cylinder(Cylinder &&cylinder)
@@ -58,6 +62,8 @@ RayTracer::Cylinder::Cylinder(Cylinder &&cylinder)
     this->setColor(cylinder.getColor());
     this->setHeight(cylinder.getHeight());
     this->setRadius(cylinder.getRadius());
+    this->setRotation(cylinder.getRotation());
+    this->setAxis(cylinder.getAxis());
 }
 
 // Destructors
@@ -72,6 +78,8 @@ RayTracer::Cylinder &RayTracer::Cylinder::operator=(const Cylinder &cylinder)
     this->setColor(cylinder.getColor());
     this->setHeight(cylinder.getHeight());
     this->setRadius(cylinder.getRadius());
+    this->setRotation(cylinder.getRotation());
+    this->setAxis(cylinder.getAxis());
     return *this;
 }
 
@@ -81,6 +89,8 @@ RayTracer::Cylinder &RayTracer::Cylinder::operator=(Cylinder &&cylinder)
     this->setColor(cylinder.getColor());
     this->setHeight(cylinder.getHeight());
     this->setRadius(cylinder.getRadius());
+    this->setRotation(cylinder.getRotation());
+    this->setAxis(cylinder.getAxis());
     return *this;
 }
 
@@ -118,6 +128,11 @@ RayTracer::Color RayTracer::Cylinder::getColor(void) const
 std::string RayTracer::Cylinder::getType(void) const
 {
     return "Cylinder";
+}
+
+double RayTracer::Cylinder::getRotation(void) const
+{
+    return this->_rotation;
 }
 
 RayTracer::Math::Axis RayTracer::Cylinder::getAxis(void) const

@@ -41,7 +41,7 @@ RayTracer::Triangle::Triangle()
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Triangle::Triangle(Color color, RayTracer::Math::Axis axis, Math::Point3D a, Math::Point3D b, Math::Point3D c, Math::Vector3D normal, Math::Point3D centroid, double position, double angle)
+RayTracer::Triangle::Triangle(Color color, RayTracer::Math::Axis axis, Math::Point3D a, Math::Point3D b, Math::Point3D c, Math::Vector3D normal, Math::Point3D centroid, double position, double angle, std::string material)
 {
     this->_color = color;
     this->_a = a;
@@ -52,6 +52,7 @@ RayTracer::Triangle::Triangle(Color color, RayTracer::Math::Axis axis, Math::Poi
     this->_position = position;
     this->_centroid = centroid;
     this->_angle = angle;
+    this->_material = material;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }

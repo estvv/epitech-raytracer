@@ -26,9 +26,11 @@ namespace RayTracer
             // Methods
             virtual void display(void) = 0;
             virtual Math::Vector3D calculateDirection(Math::Point3D hitPoint) const = 0;
+            virtual double getDistance(RayTracer::Math::Point3D hitPoint) const = 0;
 
             // Attributes
             virtual void initAttributes(void) = 0;
             virtual bool setAttribute(const std::string &key, Parsing::Object value) = 0;
+            virtual bool hasPosition() const = 0;
     };
 };

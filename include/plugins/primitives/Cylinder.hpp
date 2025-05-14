@@ -49,6 +49,7 @@ namespace RayTracer
             std::string getMaterial(void) const;
             std::string getType(void) const;
             Math::Axis getAxis(void) const;
+            double getRotation(void) const;
 
             // Setters
             void setColor(const Color &color);

@@ -65,21 +65,40 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
         if (!light)
             continue;
 
-        Math::Vector3D lightDir = light->getLight()->calculateDirection(hitPoint).normalized();
+        auto lightObj = light->getLight();
+        Math::Vector3D lightDir = lightObj->calculateDirection(hitPoint).normalized();
         Ray lightRay(hitPoint + normal * EPSILON, lightDir);
         bool inShadow = false;
+        double lightDistance = INFINITY;
 
+        if (lightObj->hasPosition())
+            lightDistance = lightObj->getDistance(hitPoint);
         for (auto &primitive : primitives) {
             if (!primitive)
                 continue;
-            if (primitive->getPrimitive() != closestPrim &&
-                primitive->getPrimitive()->getHitDistance(lightRay) < INFINITY) {
-                inShadow = true;
-                break;
+
+            auto prim = primitive->getPrimitive();
+            if (prim == closestPrim)
+                continue;
+
+            double hitDist = prim->getHitDistance(lightRay);
+
+            if (lightObj->hasPosition()) {
+                //for pointLights
+                if (hitDist > EPSILON && hitDist < lightDistance) {
+                    inShadow = true;
+                    break;
+                }
+            } else {
+                //for directional
+                if (hitDist < INFINITY) {
+                    inShadow = true;
+                    break;
+                }
             }
         }
 
-        Shading shading(hitPoint, normal, viewDir, lightDir, light->getLight()->getColor(), closestPrim->getColor(), this->_scene->getAmbient(), this->_scene->getDepth(), inShadow);
+        Shading shading(hitPoint, normal, viewDir, lightDir, lightObj->getColor(), closestPrim->getColor(), this->_scene->getAmbient(), this->_scene->getDepth(), inShadow);
 
         finalColor += closestMaterial->applyModels(shading, std::make_shared<Hit>(hit), *this, depth);
     }
