@@ -34,7 +34,7 @@ namespace RayTracer
             private:
                 std::shared_ptr<sf::RenderWindow> _window;
                 std::vector<std::shared_ptr<IScreen>> _screens;
-                int _currentScreen;
+                int _current;
                 std::string _input;
                 std::string _output;
                 std::shared_ptr<Scene> _scene;

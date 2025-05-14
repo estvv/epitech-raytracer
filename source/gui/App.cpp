@@ -14,7 +14,7 @@ RayTracer::GUI::App::App(const std::shared_ptr<Scene> &scene, const std::string 
     this->_scene = scene;
     this->_input = input;
     this->_output = output;
-    this->_currentScreen = 0;
+    this->_current = 0;
     this->_window = std::make_shared<sf::RenderWindow>(sf::VideoMode::getDesktopMode(), "RayTracer", sf::Style::Default);
     if (this->_input == "")
         this->_screens.push_back(std::make_shared<Menu>());
@@ -36,22 +36,27 @@ std::string RayTracer::GUI::App::getOutput(void) const
 // Methods
 void RayTracer::GUI::App::run(void)
 {
-    while (this->_currentScreen >= 0) {
-        if (this->_currentScreen >= static_cast<int>(this->_screens.size()))
+    while (this->_window->isOpen() && this->_current >= 0) {
+        if (this->_current >= static_cast<int>(this->_screens.size()))
             break;
 
-        int next = this->_screens[this->_currentScreen]->run(this->_window, this->_scene);
+        int next = this->_screens[this->_current]->run(this->_window, this->_scene);
 
-        if (this->_currentScreen == 0 && next == 1) {
-            std::shared_ptr<Menu> menu = std::static_pointer_cast<Menu>(this->_screens[this->_currentScreen]);
+        if (this->_current == 0 && next == 1) {
+            auto menu = std::static_pointer_cast<Menu>(this->_screens[0]);
             this->_output = menu->getOutputFile();
-            this->_screens.push_back(std::make_shared<Rendering>(menu->getSelectedFile(), menu->getOutputFile()));
-        } else if (this->_currentScreen == 1 && next == 0) {
+            this->_input = menu->getSelectedFile();
+            this->_screens.push_back(std::make_shared<Rendering>(this->_input, this->_output));
+        } else if (this->_current == 1 && next == 0) {
             this->_screens.pop_back();
+            this->_screens[0] = std::make_shared<Menu>();
         }
 
-        this->_currentScreen = next;
-        if (!this->_window->isOpen())
+        if (!this->_window->isOpen() || next == -1)
             break;
+
+        this->_current = next;
     }
+    if (this->_window->isOpen())
+        this->_window->close();
 }

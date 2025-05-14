@@ -25,6 +25,7 @@
 #include "Lambert.hpp"
 #include "Tracer.hpp"
 #include "Image.hpp"
+#include "Button.hpp"
 
 namespace RayTracer
 {
@@ -36,6 +37,9 @@ namespace RayTracer
 
             // Destructors
             ~Render();
+
+            // Getters
+            bool getRestart(void) const;
 
             // Methods
             void progress(double width, double height);
@@ -50,6 +54,7 @@ namespace RayTracer
             std::atomic<int> _progress;
             sf::Image _imageDisplayed;
             std::mutex _displayMutex;
+            bool _restart;
             std::vector<std::thread> _thread_pool;
     };
 };

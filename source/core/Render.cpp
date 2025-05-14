@@ -12,6 +12,7 @@
 RayTracer::Render::Render(const std::string &output) : _image(output)
 {
     this->_stop = false;
+    this->_restart = false;
     this->_progress = 0;
     Logger::debug("Render [" + Logger::coloring("Initialized", MY_GREEN) + "]");
 }
@@ -20,6 +21,12 @@ RayTracer::Render::Render(const std::string &output) : _image(output)
 RayTracer::Render::~Render()
 {
     Logger::debug("Render [" + Logger::coloring("Destroyed", MY_RED) + "]");
+}
+
+// Getters
+bool RayTracer::Render::getRestart(void) const
+{
+    return this->_restart;
 }
 
 // Methods
@@ -69,22 +76,32 @@ void RayTracer::Render::graphicRendering(const std::shared_ptr<Scene> &scene, co
             if (event->is<sf::Event::Closed>()) {
                 this->_stop = true;
                 window->close();
-            } else if (const auto *keyPressed = event->getIf<sf::Event::KeyPressed>()) {
+            }
+            if (const auto *keyPressed = event->getIf<sf::Event::KeyPressed>()) {
                 if (keyPressed->scancode == sf::Keyboard::Scancode::Escape) {
                     this->_stop = true;
                     window->close();
                 }
+                if (keyPressed->scancode == sf::Keyboard::Scancode::R) {
+                    this->_restart = true;
+                    this->_stop = true;
+                }
             }
         }
-        {
-            std::lock_guard<std::mutex> lock(this->_displayMutex);
-            texture.update(this->_imageDisplayed);
+        if (!this->_stop) {
+            {
+                std::lock_guard<std::mutex> lock(this->_displayMutex);
+                texture.update(this->_imageDisplayed);
+            }
+        } else {
+            window->setFramerateLimit(60);
         }
         window->draw(sprite);
         window->display();
+        if (this->_restart)
+            break;
     }
     renderThread.join();
-    this->_image.save();
 }
 
 void RayTracer::Render::createThreadPool(const std::shared_ptr<Scene> &scene)
@@ -107,6 +124,7 @@ void RayTracer::Render::createThreadPool(const std::shared_ptr<Scene> &scene)
 
     for (auto &thread : this->_thread_pool)
         thread.join();
+    this->_stop = false;
 }
 
 void RayTracer::Render::worker(const std::shared_ptr<Scene> &scene, unsigned int startY, unsigned int stopY)
