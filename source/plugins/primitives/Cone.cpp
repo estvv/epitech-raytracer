@@ -24,7 +24,7 @@ extern "C"
 
 std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Cone &cone)
 {
-    return os << "(Cone: (Color: " << cone.getColor() << "), (Center: " << cone.getCenter() << "), (Radius: " << cone.getRadius() << "), (Height: " << cone.getHeight() << "), , (Rotation: " << cone.getRotation() << "), , (Height: " << cone.getHeight() << "), , (Axis: " << cone.getAxis() << "))";
+    return os << "(Cone: (Color: " << cone.getColor() << "), (Center: " << cone.getCenter() << "), (Radius: " << cone.getRadius() << "), (Rotation: " << cone.getRotation() << "), (Axis: " << cone.getAxis() << "), (Texture: " << cone.getTexture() << "))";
 }
 
 // Constructors
@@ -32,23 +32,24 @@ RayTracer::Cone::Cone()
 {
     this->_center = RayTracer::Math::Point3D();
     this->_radius = 0;
-    this->_height = 0;
     this->_rotation = 0;
     this->_axis = Math::Axis::NONE;
+    this->_material = "";
+    this->_texture = "";
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Cone::Cone(Color color, double radius, double height, double rotation, Math::Point3D center, Math::Axis axis, std::string material)
+RayTracer::Cone::Cone(Color color, double radius, double rotation, Math::Point3D center, Math::Axis axis, std::string material, std::string texture)
 {
     this->_color = color;
     this->_center = center;
     this->_radius = radius;
-    this->_height = height;
     this->_rotation = rotation;
     this->_center = center;
     this->_axis = axis;
     this->_material = material;
+    this->_texture = texture;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -58,10 +59,10 @@ RayTracer::Cone::Cone(const Cone &cone)
     this->setColor(cone.getColor());
     this->setCenter(cone.getCenter());
     this->setRadius(cone.getRadius());
-    this->setHeight(cone.getHeight());
     this->setRotation(cone.getRotation());
     this->setAxis(cone.getAxis());
     this->setMaterial(cone.getMaterial());
+    this->setTexture(cone.getTexture());
 }
 
 RayTracer::Cone::Cone(Cone &&cone)
@@ -69,10 +70,10 @@ RayTracer::Cone::Cone(Cone &&cone)
     this->setColor(cone.getColor());
     this->setCenter(cone.getCenter());
     this->setRadius(cone.getRadius());
-    this->setHeight(cone.getHeight());
     this->setRotation(cone.getRotation());
     this->setAxis(cone.getAxis());
     this->setMaterial(cone.getMaterial());
+    this->setTexture(cone.getTexture());
 }
 
 // Destructors
@@ -86,10 +87,10 @@ RayTracer::Cone &RayTracer::Cone::operator=(const Cone &cone)
     this->setColor(cone.getColor());
     this->setCenter(cone.getCenter());
     this->setRadius(cone.getRadius());
-    this->setHeight(cone.getHeight());
     this->setRotation(cone.getRotation());
     this->setAxis(cone.getAxis());
     this->setMaterial(cone.getMaterial());
+    this->setTexture(cone.getTexture());
     return *this;
 }
 
@@ -98,21 +99,21 @@ RayTracer::Cone &RayTracer::Cone::operator=(Cone &&cone)
     this->setColor(cone.getColor());
     this->setCenter(cone.getCenter());
     this->setRadius(cone.getRadius());
-    this->setHeight(cone.getHeight());
     this->setRotation(cone.getRotation());
     this->setAxis(cone.getAxis());
     this->setMaterial(cone.getMaterial());
+    this->setTexture(cone.getTexture());
     return *this;
 }
 
-bool RayTracer::Cone::operator==(const Cone &cone) const
+bool RayTracer::Cone::operator==(const Cone &obj) const
 {
-    return this->getCenter() == cone.getCenter() && this->getColor() == cone.getColor() && this->getRadius() == cone.getRadius() && this->getHeight() == cone.getHeight() && this->getRotation() == cone.getRotation() && this->getAxis() == cone.getAxis() && this->getMaterial() == cone.getMaterial();
+    return this->getRotation() == obj.getRotation() && this->getAxis() == obj.getAxis() && this->getColor() == obj.getColor() && this->getMaterial() == obj.getMaterial() && this->getCenter() == obj.getCenter() && this->getTexture() == obj.getTexture();
 }
 
-bool RayTracer::Cone::operator!=(const Cone &cone) const
+bool RayTracer::Cone::operator!=(const Cone &obj) const
 {
-    return this->getCenter() != cone.getCenter() || this->getColor() != cone.getColor() || this->getRadius() != cone.getRadius() || this->getHeight() != cone.getHeight() || this->getRotation() == cone.getRotation() || this->getAxis() == cone.getAxis() || this->getMaterial() == cone.getMaterial();
+    return this->getRotation() != obj.getRotation() || this->getAxis() != obj.getAxis() || this->getColor() != obj.getColor() || this->getMaterial() != obj.getMaterial() || this->getCenter() != obj.getCenter() || this->getTexture() != obj.getTexture();
 }
 
 // Getters
@@ -126,10 +127,6 @@ double RayTracer::Cone::getRadius(void) const
     return this->_radius;
 }
 
-double RayTracer::Cone::getHeight(void) const
-{
-    return this->_height;
-}
 
 RayTracer::Color RayTracer::Cone::getColor(void) const
 {
@@ -156,6 +153,11 @@ std::string RayTracer::Cone::getMaterial(void) const
     return this->_material;
 }
 
+std::string RayTracer::Cone::getTexture(void) const
+{
+    return this->_texture;
+}
+
 // Setters
 void RayTracer::Cone::setCenter(Math::Point3D center)
 {
@@ -165,11 +167,6 @@ void RayTracer::Cone::setCenter(Math::Point3D center)
 void RayTracer::Cone::setRadius(double radius)
 {
     this->_radius = radius;
-}
-
-void RayTracer::Cone::setHeight(double height)
-{
-    this->_height = height;
 }
 
 void RayTracer::Cone::setColor(Color color)
@@ -187,9 +184,14 @@ void RayTracer::Cone::setAxis(const Math::Axis &axis)
     this->_axis = axis;
 }
 
-void RayTracer::Cone::setMaterial(std::string material)
+void RayTracer::Cone::setMaterial(const std::string &material)
 {
     this->_material = material;
+}
+
+void RayTracer::Cone::setTexture(const std::string &texture)
+{
+    this->_texture = texture;
 }
 
 // Methods
@@ -201,7 +203,7 @@ RayTracer::Math::Vector3D RayTracer::Cone::normalAt(const RayTracer::Math::Point
     double y = localPoint.getY();
     double z = localPoint.getZ();
 
-    double k = this->_radius / this->_height;
+    double k = this->_radius / 1.0;
     double k2 = k * k;
 
     Math::Vector3D normal(x, y, k2 * z);
@@ -221,7 +223,7 @@ double RayTracer::Cone::getHitDistance(const RayTracer::Ray &ray) const
     double oy = origin.getY();
     double oz = origin.getZ();
 
-    double k = this->_radius / this->_height;
+    double k = this->_radius / 1.0;
     double k2 = k * k;
 
     double a = dx*dx + dy*dy - k2 * dz*dz;
@@ -234,35 +236,11 @@ double RayTracer::Cone::getHitDistance(const RayTracer::Ray &ray) const
 
     std::vector<double> roots = RayTracer::Math::Equation::solveQuadratic(a, b, c);
 
-    // Find smallest valid intersection
     for (double t : roots) {
-        if (t > EPSILON) {
-            RayTracer::Math::Point3D hit = ray.getOrigin() + dir * t;
-            double localZ = (hit - this->_center).getZ();
-
-            if (localZ <= 0.0 && localZ >= -this->_height)
+        if (t > EPSILON)
                 return t;
-        }
     }
     return INFINITY;
-
-
-    /*return std::isfinite(t) ? t : INFINITY;
-    
-    double sqrtDiscriminant = std::sqrt(discriminant);
-    double t1 = (-b - sqrtDiscriminant) / (2.0 * a);
-    double t2 = (-b + sqrtDiscriminant) / (2.0 * a);
-
-    for (double t : {t1, t2}) {
-        if (t > EPSILON) {
-            RayTracer::Math::Point3D hit = ray.getOrigin() + dir * t;
-            double localZ = (hit - this->_center).getZ();
-
-            if (localZ <= 0.0 && localZ >= -this->_height)
-                return t;
-        }
-    }
-    return INFINITY;*/
 }
 
 void RayTracer::Cone::rotation(void)
@@ -277,15 +255,26 @@ void RayTracer::Cone::display(void)
     Logger::debug("Attributes:\t" + Logger::coloring(toString(*this), MY_BLUE));
 }
 
+std::pair<double, double> RayTracer::Cone::getUV(Math::Point3D &point) const
+{
+    Math::Vector3D dp = point - this->_center;
+    double angle = std::atan2(dp.getY(), dp.getX());
+    double u = (angle + M_PI) / (2.0 * M_PI);
+
+    double v = std::fabs(dp.getZ()) / 1.0;
+
+    return {u, fmod(v, 1.0)};
+}
+
 // Attributes
 void RayTracer::Cone::initAttributes(void)
 {
     this->_setter.registerAttribute("color", [&](Parsing::Object value) {this->setColor(static_cast<Color>(value));});
     this->_setter.registerAttribute("position", [&](Parsing::Object value) {this->setCenter(static_cast<Math::Point3D>(value));});
     this->_setter.registerAttribute("radius", [&](Parsing::Object value) {this->setRadius(static_cast<double>(value));});
-    this->_setter.registerAttribute("height", [&](Parsing::Object value) {this->setHeight(static_cast<double>(value));});
     this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<double>(value));});
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
+    this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
     this->_setter.registerAttribute("axis", [&](Parsing::Object value) {this->setAxis(static_cast<Math::Axis>(value));});
 }
 

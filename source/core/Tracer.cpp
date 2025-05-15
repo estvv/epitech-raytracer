@@ -30,7 +30,9 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
     std::vector<std::shared_ptr<Light>> lights = this->_scene->getLights();
     std::vector<std::shared_ptr<Primitive>> primitives = this->_scene->getPrimitives();
     std::map<std::string, std::shared_ptr<Material>> materials = this->_scene->getMaterials();
+    std::map<std::string, std::shared_ptr<Texture>> textures = this->_scene->getTextures();
     std::shared_ptr<Material> closestMaterial = nullptr;
+    std::shared_ptr<Texture> closestTexture = nullptr;
 
     for (auto &primitive : primitives) {
         if (!primitive)
@@ -98,7 +100,15 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
             }
         }
 
-        Shading shading(hitPoint, normal, viewDir, lightDir, lightObj->getColor(), closestPrim->getColor(), this->_scene->getAmbient(), this->_scene->getDepth(), inShadow);
+        Color primColor;
+        if (closestPrim->getTexture() == "NONE") {
+            primColor = closestPrim->getColor();
+        } else {
+            auto [u, v] = closestPrim->getUV(hitPoint);
+            primColor = textures[closestPrim->getTexture()]->getColorAtUV(u, v);
+        }
+        
+        Shading shading(hitPoint, normal, viewDir, lightDir, light->getLight()->getColor(), primColor, this->_scene->getAmbient(), this->_scene->getDepth(), inShadow);
 
         if (closestMaterial->getTransparency() > 0) {
             Ray transparentRay(hitPoint + normal * EPSILON, ray.getDirection());
@@ -111,8 +121,27 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
                 finalColor += this->getSkyColor(transparentRay);
         }
         finalColor += closestMaterial->applyModels(shading, std::make_shared<Hit>(hit), *this, depth);
+        
+        if (closestPrim->getTexture() != "NONE") {
+            finalColor = Color(
+                std::min(1.0, finalColor.getRed()),
+                std::min(1.0, finalColor.getGreen()),
+                std::min(1.0, finalColor.getBlue())
+            );
+        }
+
     }
-    return Result(finalColor, std::make_shared<Hit>(hit), true);
+
+    if (closestPrim->getTexture() != "NONE") {    
+        Color scaledColor = Color(
+            std::clamp(finalColor.getRed() * 255.0, 0.0, 255.0),
+            std::clamp(finalColor.getGreen() * 255.0, 0.0, 255.0),
+            std::clamp(finalColor.getBlue() * 255.0, 0.0, 255.0)
+        );
+        return Result(scaledColor, std::make_shared<Hit>(hit), true);
+    } else
+        return Result(finalColor, std::make_shared<Hit>(hit), true);
+
 }
 
 RayTracer::Color RayTracer::Tracer::getSkyColor(const Ray &ray) const

@@ -29,7 +29,7 @@ namespace RayTracer
         public:
             // Constructors
             Sphere();
-            Sphere(Color color, double radius, Math::Point3D center, std::string material);
+            Sphere(Color color, double radius, Math::Point3D center, std::string material, std::string texture);
             Sphere(const Sphere &sphere);
             Sphere(Sphere &&sphere);
 
@@ -48,17 +48,20 @@ namespace RayTracer
             double getRadius(void) const;
             Color getColor(void) const;
             std::string getMaterial(void) const;
+            std::string getTexture(void) const;
             std::string getType(void) const;
-
+            
             // Setters
             void setCenter(const Math::Point3D &center);
             void setRadius(double radius);
             void setColor(const Color &color);
             void setMaterial(const std::string &material);
-
+            void setTexture(const std::string &texture);
+            
             // Methods
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
+            std::pair<double, double> getUV(Math::Point3D &point) const;
             void display(void);
 
             // Attributes
@@ -71,6 +74,7 @@ namespace RayTracer
                 double _radius;
                 Math::Point3D _center;
                 std::string _material;
+                std::string _texture;
                 AttributesManager _setter;
     };
 

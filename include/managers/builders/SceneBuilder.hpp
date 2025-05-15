@@ -14,9 +14,6 @@
 // Headers
 #include "Scene.hpp"
 #include "Camera.hpp"
-#include "Primitive.hpp"
-#include "Light.hpp"
-#include "Material.hpp"
 
 namespace RayTracer
 {
@@ -28,6 +25,7 @@ namespace RayTracer
             SceneBuilder &addPrimitives(std::vector<std::shared_ptr<Primitive>> primitives);
             SceneBuilder &addLights(std::vector<std::shared_ptr<Light>> lights);
             SceneBuilder &addMaterials(std::map<std::string, std::shared_ptr<Material>> material);
+            SceneBuilder &addTextures(std::map<std::string, std::shared_ptr<Texture>> textures);
             SceneBuilder &addAmbient(double ambient);
             SceneBuilder &addDepth(double depth);
             SceneBuilder &addBackgroundColor(const Color &backgroundColor);
@@ -42,6 +40,7 @@ namespace RayTracer
             std::vector<std::shared_ptr<Primitive>> _primitives;
             std::vector<std::shared_ptr<Light>> _lights;
             std::map<std::string, std::shared_ptr<Material>> _materials;
+            std::map<std::string, std::shared_ptr<Texture>> _textures;
             Color _backgroundColor;
     };
 };

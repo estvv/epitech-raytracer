@@ -9,12 +9,13 @@
 #include "Scene.hpp"
 
 // Constructors
-RayTracer::Scene::Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_ptr<Primitive>> primitives, std::vector<std::shared_ptr<Light>> lights, std::map<std::string, std::shared_ptr<Material>> materials, double ambient, double depth, const Color &backgroundColor)
+RayTracer::Scene::Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_ptr<Primitive>> primitives, std::vector<std::shared_ptr<Light>> lights, std::map<std::string, std::shared_ptr<Material>> materials, std::map<std::string, std::shared_ptr<Texture>> textures, double ambient, double depth, const Color &backgroundColor)
 {
     this->_camera = camera;
     this->_primitives = primitives;
     this->_lights = lights;
     this->_materials = materials;
+    this->_textures = textures;
     this->_ambient = ambient;
     this->_depth = depth;
     this->_backgroundColor = backgroundColor;
@@ -26,6 +27,7 @@ RayTracer::Scene::Scene(const Scene &scene)
     this->_primitives = scene._primitives;
     this->_lights = scene._lights;
     this->_materials = scene._materials;
+    this->_textures = scene._textures;
     this->_ambient = scene._ambient;
     this->_depth = scene._depth;
     this->_backgroundColor = scene._backgroundColor;
@@ -37,6 +39,7 @@ RayTracer::Scene::Scene(Scene &&scene)
     this->_primitives = scene._primitives;
     this->_lights = scene._lights;
     this->_materials = scene._materials;
+    this->_textures = scene._textures;
     this->_ambient = scene._ambient;
     this->_depth = scene._depth;
     this->_backgroundColor = scene._backgroundColor;}
@@ -53,6 +56,7 @@ RayTracer::Scene &RayTracer::Scene::operator=(const RayTracer::Scene &scene)
     this->_primitives = scene._primitives;
     this->_lights = scene._lights;
     this->_materials = scene._materials;
+    this->_textures = scene._textures;
     this->_ambient = scene._ambient;
     this->_depth = scene._depth;
     this->_backgroundColor = scene._backgroundColor;
@@ -65,6 +69,7 @@ RayTracer::Scene &RayTracer::Scene::operator=(RayTracer::Scene &&scene)
     this->_primitives = scene._primitives;
     this->_lights = scene._lights;
     this->_materials = scene._materials;
+    this->_textures = scene._textures;
     this->_ambient = scene._ambient;
     this->_depth = scene._depth;
     this->_backgroundColor = scene._backgroundColor;
@@ -91,6 +96,12 @@ const std::map<std::string, std::shared_ptr<RayTracer::Material>> &RayTracer::Sc
 {
     return this->_materials;
 }
+
+const std::map<std::string, std::shared_ptr<RayTracer::Texture>> &RayTracer::Scene::getTextures(void) const
+{
+    return this->_textures;
+}
+
 
 double RayTracer::Scene::getAmbient(void) const
 {

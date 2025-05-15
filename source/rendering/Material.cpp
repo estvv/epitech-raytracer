@@ -95,8 +95,9 @@ RayTracer::Color RayTracer::Material::applyModels(const Shading &shading, const 
 {
     Color result = shading.getBaseColor();
 
-    if (depth >= shading.getDepth())
+    if (depth >= shading.getDepth()) {
         return result;
+    }
 
     for (auto &model : this->_models)
         result += model->getModel()->compute(shading);
