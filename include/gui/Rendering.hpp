@@ -7,10 +7,12 @@
 
 #pragma once
 
+// Headers
 #include "IScreen.hpp"
 #include "Scene.hpp"
 #include "Render.hpp"
 #include "Parser.hpp"
+#include "ProgressObserver.hpp"
 
 namespace RayTracer
 {

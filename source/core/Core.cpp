@@ -63,6 +63,7 @@ int RayTracer::Core::process(void)
     } else {
         Render render = Render(this->_output);
 
+        render.attach(std::make_shared<ProgressObserver>());
         render.imageRendering(scene);
     }
     if (this->_output != "" && this->_graph != "true")
