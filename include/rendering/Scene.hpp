@@ -18,6 +18,7 @@
 #include "Primitive.hpp"
 #include "Light.hpp"
 #include "Material.hpp"
+#include "Texture.hpp"
 
 namespace RayTracer
 {
@@ -27,7 +28,7 @@ namespace RayTracer
     {
         public:
             // Constructors
-            Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_ptr<Primitive>> primitives, std::vector<std::shared_ptr<Light>> lights, std::map<std::string, std::shared_ptr<Material>> material, double ambient, double diffuse, const Color &backgroundColor);
+            Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_ptr<Primitive>> primitives, std::vector<std::shared_ptr<Light>> lights, std::map<std::string, std::shared_ptr<Material>> material, std::map<std::string, std::shared_ptr<Texture>> texture, double ambient, double diffuse, const Color &backgroundColor);
             Scene(const Scene &scene);
             Scene(Scene &&scene);
 
@@ -43,6 +44,7 @@ namespace RayTracer
             const std::vector<std::shared_ptr<Primitive>> &getPrimitives(void) const;
             const std::vector<std::shared_ptr<Light>> &getLights(void) const;
             const std::map<std::string, std::shared_ptr<Material>> &getMaterials(void) const;
+            const std::map<std::string, std::shared_ptr<Texture>> &getTextures(void) const;
             double getAmbient(void) const;
             double getDepth(void) const;
             const Color &getBackgroundColor(void) const;
@@ -54,6 +56,7 @@ namespace RayTracer
             std::vector<std::shared_ptr<Light>> _lights;
             std::vector<std::shared_ptr<Primitive>> _primitives;
             std::map<std::string, std::shared_ptr<Material>> _materials;
+            std::map<std::string, std::shared_ptr<Texture>> _textures;
             Color _backgroundColor;
     };
 };

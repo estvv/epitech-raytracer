@@ -53,7 +53,7 @@ std::vector<std::shared_ptr<RayTracer::Primitive>> RayTracer::Parsing::Parser::c
             if (key == "type")
                 continue;
             if (!primitiveObj->setAttribute(key, val))
-                throw RayTracer::Errors::PluginError("Can't set: " + key);
+                throw RayTracer::Errors::PluginError("Can't set primitives: " + key);
         }
         primitiveObj->display();
         primitives.push_back(std::make_shared<Primitive>(std::make_shared<RayTracer::PluginsManager>(loader), primitiveObj));
@@ -76,7 +76,7 @@ std::vector<std::shared_ptr<RayTracer::Light>> RayTracer::Parsing::Parser::creat
             if (key == "type" || key == "intensity")
                 continue;
             if (!lightObj->setAttribute(key, val))
-                throw RayTracer::Errors::PluginError("Can't set: " + key);
+                throw RayTracer::Errors::PluginError("Can't set light: " + key);
         }
         lightObj->display();
         lights.push_back(std::make_shared<Light>(std::make_shared<RayTracer::PluginsManager>(loader), lightObj));
@@ -99,7 +99,7 @@ std::vector<std::shared_ptr<RayTracer::Models::Model>> RayTracer::Parsing::Parse
             if (key == "name")
                 continue;
             if (!modelObj->setAttribute(key, val))
-                throw RayTracer::Errors::PluginError("Can't set: " + key);
+                throw RayTracer::Errors::PluginError("Can't set model: " + key);
         }
         modelObj->display();
         models.push_back(std::make_shared<Models::Model>(std::make_shared<RayTracer::PluginsManager>(loader), modelObj));
@@ -130,6 +130,32 @@ std::map<std::string, std::shared_ptr<RayTracer::Material>> RayTracer::Parsing::
     return materials;
 }
 
+std::map<std::string, std::shared_ptr<RayTracer::Texture>> RayTracer::Parsing::Parser::createTextures(void)
+{
+    Object textureConfig = this->_root.get("textures");
+    std::map<std::string, std::shared_ptr<Texture>> textures;
+
+    for (int i = 0; i < textureConfig.length(); i++) {
+        Object textureObj = textureConfig.get()[i];
+
+        std::shared_ptr<Texture> texture = TextureBuilder()
+                                            .addType(textureObj.get("type"))
+                                            .build();
+
+        for (auto &[key, val] : textureObj.asGroup()) {
+            if (key == "name" || key == "type")
+                continue;
+            if (!texture->setAttribute(key, val))
+                throw RayTracer::Errors::PluginError("Can't set texture: " + key);
+        }
+
+        texture->display();
+        textures.emplace(textureObj.get("name"), texture);
+    }
+    return textures;
+}
+
+
 std::shared_ptr<RayTracer::Scene> RayTracer::Parsing::Parser::createScene(void)
 {
     Object sceneConfig = this->_root.get("scene");
@@ -138,6 +164,7 @@ std::shared_ptr<RayTracer::Scene> RayTracer::Parsing::Parser::createScene(void)
             .addCamera(this->createCamera())
             .addLights(this->createLights())
             .addMaterials(this->createMaterials())
+            .addTextures(this->createTextures())
             .addAmbient(sceneConfig.get("ambient"))
             .addDepth(sceneConfig.get("depth"))
             .addPrimitives(this->createPrimitives())

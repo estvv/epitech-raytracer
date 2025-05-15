@@ -24,7 +24,7 @@ extern "C"
 
 std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Torus &torus)
 {
-    return os << "(Torus: (Color: " << torus.getColor() << "), (Center: " << torus.getCenter() << "), (Center Radius: " << torus.getCenterRadius() << "), (Extern Radius: " << torus.getExternRadius() << "))";
+    return os << "(Torus: (Color: " << torus.getColor() << "), (Center: " << torus.getCenter() << "), (Center Radius: " << torus.getCenterRadius() << "), (Extern Radius: " << torus.getExternRadius() << "), (Texture: " << torus.getTexture() << "))";
 }
 
 // Constructors
@@ -33,16 +33,20 @@ RayTracer::Torus::Torus()
     this->_center = RayTracer::Math::Point3D();
     this->_centerRadius = 0;
     this->_externRadius = 0;
+    this->_material = "";
+    this->_texture = "";
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Torus::Torus(Color color, double centerRadius, double externRadius, Math::Point3D center)
+RayTracer::Torus::Torus(Color color, double centerRadius, double externRadius, Math::Point3D center, std::string material, std::string texture)
 {
     this->_color = color;
     this->_center = center;
     this->_centerRadius = centerRadius;
     this->_externRadius = externRadius;
+    this->_material = material;
+    this->_texture = texture;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -53,6 +57,8 @@ RayTracer::Torus::Torus(const Torus &torus)
     this->setCenterRadius(torus.getCenterRadius());
     this->setExternRadius(torus.getExternRadius());
     this->setColor(torus.getColor());
+    this->setMaterial(torus.getMaterial());
+    this->setTexture(torus.getTexture());
 }
 
 RayTracer::Torus::Torus(Torus &&torus)
@@ -61,6 +67,8 @@ RayTracer::Torus::Torus(Torus &&torus)
     this->setCenterRadius(torus.getCenterRadius());
     this->setExternRadius(torus.getExternRadius());
     this->setColor(torus.getColor());
+    this->setMaterial(torus.getMaterial());
+    this->setTexture(torus.getTexture());
 }
 
 // Destructors
@@ -75,6 +83,8 @@ RayTracer::Torus &RayTracer::Torus::operator=(const Torus &torus)
     this->setCenterRadius(torus.getCenterRadius());
     this->setExternRadius(torus.getExternRadius());
     this->setColor(torus.getColor());
+    this->setMaterial(torus.getMaterial());
+    this->setTexture(torus.getTexture());
     return *this;
 }
 
@@ -84,17 +94,19 @@ RayTracer::Torus &RayTracer::Torus::operator=(Torus &&torus)
     this->setCenterRadius(torus.getCenterRadius());
     this->setExternRadius(torus.getExternRadius());
     this->setColor(torus.getColor());
+    this->setMaterial(torus.getMaterial());
+    this->setTexture(torus.getTexture());
     return *this;
 }
 
-bool RayTracer::Torus::operator==(const Torus &torus) const
+bool RayTracer::Torus::operator==(const Torus &obj) const
 {
-    return this->getCenter() == torus.getCenter() && this->getColor() == torus.getColor() && this->getCenterRadius() == torus.getCenterRadius() && this->getExternRadius() == torus.getExternRadius();
+    return this->getAxis() == obj.getAxis() && this->getColor() == obj.getColor() && this->getMaterial() == obj.getMaterial() && this->getCenter() == obj.getCenter() && this->getTexture() == obj.getTexture();
 }
 
-bool RayTracer::Torus::operator!=(const Torus &torus) const
+bool RayTracer::Torus::operator!=(const Torus &obj) const
 {
-    return this->getCenter() != torus.getCenter() || this->getColor() != torus.getColor() || this->getCenterRadius() != torus.getCenterRadius() || this->getExternRadius() != torus.getExternRadius();
+    return this->getAxis() != obj.getAxis() || this->getColor() != obj.getColor() || this->getMaterial() != obj.getMaterial() || this->getCenter() != obj.getCenter() || this->getTexture() != obj.getTexture();
 }
 
 // Getters
@@ -133,6 +145,11 @@ std::string RayTracer::Torus::getType(void) const
     return "Torus";
 }
 
+std::string RayTracer::Torus::getTexture(void) const
+{
+    return this->_texture;
+}
+
 // Setters
 void RayTracer::Torus::setCenter(Math::Point3D center)
 {
@@ -162,6 +179,11 @@ void RayTracer::Torus::setAxis(Math::Axis axis)
 void RayTracer::Torus::setMaterial(const std::string &material)
 {
     this->_material = material;
+}
+
+void RayTracer::Torus::setTexture(const std::string &texture)
+{
+    this->_texture = texture;
 }
 
 RayTracer::Math::Vector3D RayTracer::Torus::normalAt(const RayTracer::Math::Point3D &point) const
@@ -254,6 +276,49 @@ double RayTracer::Torus::getHitDistance(const RayTracer::Ray &ray) const
     return std::isfinite(t) ? t : INFINITY;
 }
 
+std::pair<double, double> RayTracer::Torus::getUV(Math::Point3D &point) const
+{
+    if (this->_center.getX() == 0 && this->_center.getY() == 0 && this->_center.getZ() == 0)
+        return {0.0, 0.0};
+
+    Math::Vector3D p = point - this->_center;
+    double u = 0.0;
+    double v = 0.0;
+
+    try {
+        if (this->_axis == Math::Axis::X) {
+            double phi = std::atan2(p.getZ(), p.getY());
+            double r = std::sqrt(p.getY() * p.getY() + p.getZ() * p.getZ());
+            double theta = std::atan2(p.getX(), r - this->_centerRadius);
+
+            u = (phi + M_PI) / (2.0 * M_PI);
+            v = (theta + M_PI) / (2.0 * M_PI);
+
+        } else if (this->_axis == Math::Axis::Y) {
+            double phi = std::atan2(p.getZ(), p.getX());
+            double r = std::sqrt(p.getX() * p.getX() + p.getZ() * p.getZ());
+            double theta = std::atan2(p.getY(), r - this->_centerRadius);
+
+            u = (phi + M_PI) / (2.0 * M_PI);
+            v = (theta + M_PI) / (2.0 * M_PI);
+
+        } else if (this->_axis == Math::Axis::Z) {
+            double phi = std::atan2(p.getY(), p.getX());
+            double r = std::sqrt(p.getX() * p.getX() + p.getY() * p.getY());
+            double theta = std::atan2(p.getZ(), r - this->_centerRadius);
+
+            u = (phi + M_PI) / (2.0 * M_PI);
+            v = (theta + M_PI) / (2.0 * M_PI);
+        } else {
+            Logger::error("Torus::getUV: Invalid axis!");
+        }
+    } catch (...) {
+        Logger::error("Torus::getUV: Exception thrown!");
+        return {0.0, 0.0};
+    }
+
+    return {u, v};
+}
 
 // Attributes
 void RayTracer::Torus::initAttributes(void)
@@ -264,6 +329,7 @@ void RayTracer::Torus::initAttributes(void)
     this->_setter.registerAttribute("extern_radius", [&](Parsing::Object value) {this->setExternRadius(static_cast<double>(value));});
     this->_setter.registerAttribute("axis", [&](Parsing::Object value) {this->setAxis(static_cast<Math::Axis>(value));});
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
+    this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
 }
 
 void RayTracer::Torus::rotation(void) {}

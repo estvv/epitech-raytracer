@@ -25,7 +25,7 @@ namespace RayTracer
         public:
             // Constructors
             Triangle();
-            Triangle(Color color, Math::Axis axis, Math::Point3D a, Math::Point3D b, Math::Point3D c, Math::Vector3D normal, Math::Point3D centroid, double position, double angle, std::string material);
+            Triangle(Color color, Math::Axis axis, Math::Point3D a, Math::Point3D b, Math::Point3D c, Math::Vector3D normal, Math::Point3D centroid, double position, double angle, std::string material, std::string texture);
             Triangle(const Triangle &plane);
             Triangle(Triangle &&plane);
 
@@ -50,8 +50,9 @@ namespace RayTracer
             double getPosition(void) const;
             double getRotation(void) const;
             std::string getMaterial(void) const;
+            std::string getTexture(void) const;
             std::string getType(void) const;
-
+            
             // Setters
             void setColor(const Color &color);
             void setA(const Math::Point3D &point);
@@ -63,10 +64,12 @@ namespace RayTracer
             void setPosition(const double &position);
             void setRotation(const double &rotation);
             void setMaterial(const std::string &material);
-
+            void setTexture(const std::string &texture);
+            
             // Methods
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
+            std::pair<double, double> getUV(Math::Point3D &point) const;
             void display(void);
             void rotation(void);
 
@@ -85,6 +88,7 @@ namespace RayTracer
             Math::Point3D _centroid;
             double _angle;
             std::string _material;
+            std::string _texture;
             AttributesManager _setter;
     };
 

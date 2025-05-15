@@ -32,7 +32,7 @@ namespace RayTracer
         public:
             // Constructors
             Torus();
-            Torus(Color color, double centerRadius, double externRadius, Math::Point3D center);
+            Torus(Color color, double centerRadius, double externRadius, Math::Point3D center, std::string material, std::string texture);
             Torus(const Torus &torus);
             Torus(Torus &&torus);
 
@@ -53,8 +53,9 @@ namespace RayTracer
             Color getColor(void) const;
             Math::Axis getAxis(void) const;
             std::string getMaterial(void) const;
+            std::string getTexture(void) const;
             std::string getType(void) const;
-
+            
             // Setters
             void setCenter(Math::Point3D center);
             void setCenterRadius(double radius);
@@ -62,12 +63,14 @@ namespace RayTracer
             void setColor(Color color);
             void setAxis(Math::Axis axis);
             void setMaterial(const std::string &material);
-
-
+            void setTexture(const std::string &texture);
+            
+            
             // Methods
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
-
+            std::pair<double, double> getUV(Math::Point3D &point) const;
+            
             // Attributes
             void initAttributes(void);
             bool setAttribute(const std::string &key, Parsing::Object value);
@@ -81,6 +84,7 @@ namespace RayTracer
             Math::Point3D _center;
             Math::Axis _axis;
             std::string _material;
+            std::string _texture;
             AttributesManager _setter;
     };
 

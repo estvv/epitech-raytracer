@@ -32,6 +32,12 @@ RayTracer::SceneBuilder &RayTracer::SceneBuilder::addMaterials(std::map<std::str
     return *this;
 }
 
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addTextures(std::map<std::string, std::shared_ptr<Texture>> texture)
+{
+    this->_textures = texture;
+    return *this;
+}
+
 RayTracer::SceneBuilder &RayTracer::SceneBuilder::addAmbient(double ambient)
 {
     this->_ambient = ambient;
@@ -53,5 +59,5 @@ RayTracer::SceneBuilder &RayTracer::SceneBuilder::addBackgroundColor(const Color
 // Builder
 std::shared_ptr<RayTracer::Scene> RayTracer::SceneBuilder::build(void)
 {
-    return std::make_shared<RayTracer::Scene>(this->_camera, this->_primitives, this->_lights, this->_materials, this->_ambient, this->_depth, this->_backgroundColor);
+    return std::make_shared<RayTracer::Scene>(this->_camera, this->_primitives, this->_lights, this->_materials, this->_textures, this->_ambient, this->_depth, this->_backgroundColor);
 }
