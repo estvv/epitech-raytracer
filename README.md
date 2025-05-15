@@ -98,10 +98,12 @@
 
 ### Scene configuration:
 - [x] Import a scene in a scene
-- [ ] Set up antialiasing through supersampling
+- [x] Set up antialiasing through supersampling
 - [ ] Set up antialiasing through adaptative supersampling
 
 > See "./scenes/templates/basic.cfg.template"
+
+![](./documentation/img/nrv_antialiasing_supersampling.png "NRV Antialiasing supersampling")
 
 ### Optimizations:
 - [ ] Space partionning (BVH)

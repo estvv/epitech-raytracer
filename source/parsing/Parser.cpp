@@ -169,5 +169,6 @@ std::shared_ptr<RayTracer::Scene> RayTracer::Parsing::Parser::createScene(void)
             .addDepth(sceneConfig.get("depth"))
             .addPrimitives(this->createPrimitives())
             .addBackgroundColor(sceneConfig.get("color").asColor())
+            .addAntialiasingN(sceneConfig.get("antialiasingN"))
             .build();
 }

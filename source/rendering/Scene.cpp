@@ -9,7 +9,7 @@
 #include "Scene.hpp"
 
 // Constructors
-RayTracer::Scene::Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_ptr<Primitive>> primitives, std::vector<std::shared_ptr<Light>> lights, std::map<std::string, std::shared_ptr<Material>> materials, std::map<std::string, std::shared_ptr<Texture>> textures, double ambient, double depth, const Color &backgroundColor)
+RayTracer::Scene::Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_ptr<Primitive>> primitives, std::vector<std::shared_ptr<Light>> lights, std::map<std::string, std::shared_ptr<Material>> materials, std::map<std::string, std::shared_ptr<Texture>> textures, double ambient, double depth, const Color &backgroundColor, double antialiasingN)
 {
     this->_camera = camera;
     this->_primitives = primitives;
@@ -19,6 +19,7 @@ RayTracer::Scene::Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_
     this->_ambient = ambient;
     this->_depth = depth;
     this->_backgroundColor = backgroundColor;
+    this->_antialiasingN = antialiasingN;
 }
 
 RayTracer::Scene::Scene(const Scene &scene)
@@ -31,6 +32,7 @@ RayTracer::Scene::Scene(const Scene &scene)
     this->_ambient = scene._ambient;
     this->_depth = scene._depth;
     this->_backgroundColor = scene._backgroundColor;
+    this->_antialiasingN = scene._antialiasingN;
 }
 
 RayTracer::Scene::Scene(Scene &&scene)
@@ -42,7 +44,9 @@ RayTracer::Scene::Scene(Scene &&scene)
     this->_textures = scene._textures;
     this->_ambient = scene._ambient;
     this->_depth = scene._depth;
-    this->_backgroundColor = scene._backgroundColor;}
+    this->_backgroundColor = scene._backgroundColor;
+    this->_antialiasingN = scene._antialiasingN;
+}
 
 // Destructors
 RayTracer::Scene::~Scene()
@@ -60,6 +64,7 @@ RayTracer::Scene &RayTracer::Scene::operator=(const RayTracer::Scene &scene)
     this->_ambient = scene._ambient;
     this->_depth = scene._depth;
     this->_backgroundColor = scene._backgroundColor;
+    this->_antialiasingN = scene._antialiasingN;
     return *this;
 }
 
@@ -73,6 +78,7 @@ RayTracer::Scene &RayTracer::Scene::operator=(RayTracer::Scene &&scene)
     this->_ambient = scene._ambient;
     this->_depth = scene._depth;
     this->_backgroundColor = scene._backgroundColor;
+    this->_antialiasingN = scene._antialiasingN;
     return *this;
 }
 
@@ -102,7 +108,6 @@ const std::map<std::string, std::shared_ptr<RayTracer::Texture>> &RayTracer::Sce
     return this->_textures;
 }
 
-
 double RayTracer::Scene::getAmbient(void) const
 {
     return this->_ambient;
@@ -116,4 +121,9 @@ double RayTracer::Scene::getDepth(void) const
 const RayTracer::Color &RayTracer::Scene::getBackgroundColor(void) const
 {
     return this->_backgroundColor;
+}
+
+double RayTracer::Scene::getAntialiasingN(void) const
+{
+    return this->_antialiasingN;
 }

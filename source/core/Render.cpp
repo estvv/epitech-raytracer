@@ -204,6 +204,11 @@ void RayTracer::Render::createThreadPool(const std::shared_ptr<Scene> &scene)
     this->_stop = false;
 }
 
+double jitter(int i, int n)
+{
+    return (i + (rand() / (RAND_MAX + 1.0))) / n;
+}
+
 void RayTracer::Render::worker(const std::shared_ptr<Scene> &scene, unsigned int startY, unsigned int stopY)
 {
     std::shared_ptr<Camera> cam = scene->getCamera();
@@ -211,22 +216,33 @@ void RayTracer::Render::worker(const std::shared_ptr<Scene> &scene, unsigned int
     double width = resolution.getX();
     double height = resolution.getY();
     Tracer tracer(scene);
+    int nSum = scene->getAntialiasingN() * scene->getAntialiasingN();
+    double nCoeff = 1.0 / nSum;
 
     this->progress(width, height);
     for (unsigned int y = startY; y < stopY; y++) {
         for (unsigned int x = 0; x < width; x++) {
             if (this->_stop)
                 return;
-            Ray ray = cam->ray(static_cast<double>(x) / width, static_cast<double>(y) / height);
-            Result res = tracer.trace(nullptr, ray, 0);
 
-            if (!res.isHit())
-                this->_image.append(tracer.getSkyColor(ray), x, y);
-            else
-                this->_image.append(res.getColor() * scene->getAmbient(), x, y);
+            RayTracer::Color finalColor(0, 0, 0);
+            for (int i = 0; i < scene->getAntialiasingN(); i++) {
+                for (int j = 0; j < scene->getAntialiasingN(); j++) {
+                    Ray ray = cam->ray((x + jitter(j, scene->getAntialiasingN())) / width, (y + jitter(i, scene->getAntialiasingN())) / height);
+                    Result res = tracer.trace(nullptr, ray, 0);
 
+                    if (!res.isHit())
+                        finalColor += tracer.getSkyColor(ray);
+                    else
+                        finalColor += res.getColor();
+                }
+            }
+
+            finalColor = finalColor * nCoeff * scene->getAmbient();
+            this->_image.append(finalColor, x, y);
             this->_progress += 1;
             this->progress(width, height);
+
             {
                 std::lock_guard<std::mutex> lock(_displayMutex);
                 this->_imageDisplayed.setPixel(

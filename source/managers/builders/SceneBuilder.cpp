@@ -56,8 +56,14 @@ RayTracer::SceneBuilder &RayTracer::SceneBuilder::addBackgroundColor(const Color
     return *this;
 }
 
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addAntialiasingN(double antialiasingN)
+{
+    this->_antialiasingN = antialiasingN;
+    return *this;
+}
+
 // Builder
 std::shared_ptr<RayTracer::Scene> RayTracer::SceneBuilder::build(void)
 {
-    return std::make_shared<RayTracer::Scene>(this->_camera, this->_primitives, this->_lights, this->_materials, this->_textures, this->_ambient, this->_depth, this->_backgroundColor);
+    return std::make_shared<RayTracer::Scene>(this->_camera, this->_primitives, this->_lights, this->_materials, this->_textures, this->_ambient, this->_depth, this->_backgroundColor, this->_antialiasingN);
 }

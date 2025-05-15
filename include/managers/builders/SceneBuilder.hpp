@@ -29,6 +29,7 @@ namespace RayTracer
             SceneBuilder &addAmbient(double ambient);
             SceneBuilder &addDepth(double depth);
             SceneBuilder &addBackgroundColor(const Color &backgroundColor);
+            SceneBuilder &addAntialiasingN(double antialiasingN);
 
             // Builder
             std::shared_ptr<Scene> build(void);
@@ -37,6 +38,7 @@ namespace RayTracer
             std::shared_ptr<Camera> _camera;
             double _depth;
             double _ambient;
+            double _antialiasingN;
             std::vector<std::shared_ptr<Primitive>> _primitives;
             std::vector<std::shared_ptr<Light>> _lights;
             std::map<std::string, std::shared_ptr<Material>> _materials;
