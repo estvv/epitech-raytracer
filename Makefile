@@ -35,21 +35,22 @@ PLUGINS_NAMES	=	$(notdir $(basename $(PLUGINS_SRCS)))
 PLUGINS			=	$(addprefix $(PLUGINS_OUT_DIR)/, $(addsuffix .so, $(PLUGINS_NAMES)))
 
 # FLAGS
-CXXFLAGS	=	$(INCLUDES) -lconfig++ -Wall -Werror -Wextra -fPIC -g3
+CXXFLAGS	=	$(INCLUDES) -Wall -Werror -Wextra -fPIC -g3
+LDFLAGS		=	-lsfml-graphics -lsfml-window -lsfml-system -lconfig++
 
 all:	$(NAME) $(LIB_NAME) $(PLUGINS)
 
 $(NAME):	$(OBJS)
-	$(CXX) $(CXXFLAGS) -o $@ $^
+	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS)
 
 $(LIB_NAME):	$(LIB_OBJS)
 	$(AR) rcs $@ $^
 
 $(PLUGINS_OUT_DIR)/%.so:	$(PLUGINS_IN_DIR)/*/%.cpp
-	$(CXX) $(CXXFLAGS) -shared -o $@ $< $(LIB_NAME)
+	$(CXX) $(CXXFLAGS) -shared -o $@ $< $(LIB_NAME) $(LDFLAGS)
 
 clean:
-	$(RM) $(OBJS)
+	$(RM) $(OBJS) $(LIB_OBJS)
 	$(RM) $(PLUGINS)
 	$(RM) $(LIB_NAME)
 

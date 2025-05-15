@@ -24,7 +24,6 @@ namespace RayTracer
             virtual ~Texture() = default;
 
             // Getters
-            virtual Color getColorPatternAt(const Math::Point3D &point) const = 0;
             virtual Color getColorAtUV(double u, double v) const = 0;
 
             // Methods

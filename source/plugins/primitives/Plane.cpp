@@ -22,7 +22,7 @@ extern "C"
 
 std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Plane &plane)
 {
-    return os << "(Plane: (Color: " << plane.getColor() << "), (Angle: " << plane.getAngle() << "), (Axis: " << plane.getAxis() << "), (Position: " << plane.getPosition() << "), (Material: " << plane.getMaterial() << "), (Texture: " << plane.getTexture() << "))";
+    return os << "(Plane: (Color: " << plane.getColor() << "), (Angle: " << plane.getAngle() << "), (Axis: " << plane.getAxis() << "), (Position: " << plane.getPosition() << "), (Material: " << plane.getMaterial() << "), (Texture: " << plane.getTexture() << "), (Scale: " << plane.getScale() << "))";
 }
 
 // Constructors
@@ -34,11 +34,12 @@ RayTracer::Plane::Plane()
     this->_position = 0;
     this->_material = "";
     this->_texture = "";
+    this->_scale = 2.0;
     this->initAttributes();
     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Plane::Plane(Color color, RayTracer::Math::Axis axis, Math::Point3D angle, double position, std::string material, std::string texture)
+RayTracer::Plane::Plane(Color color, RayTracer::Math::Axis axis, Math::Point3D angle, double position, double scale, std::string material, std::string texture)
 {
     this->_color = color;
     this->_angle = angle;
@@ -46,6 +47,7 @@ RayTracer::Plane::Plane(Color color, RayTracer::Math::Axis axis, Math::Point3D a
     this->_position = position;
     this->_material = material;
     this->_texture = texture;
+    this->_scale = scale;
     this->initAttributes();
     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -57,6 +59,7 @@ RayTracer::Plane::Plane(const Plane &plane)
     this->setAxis(plane.getAxis());
     this->setPosition(plane.getPosition());
     this->setTexture(plane.getTexture());
+    this->setScale(plane.getScale());
     this->setMaterial(plane.getMaterial());
 }
 
@@ -67,6 +70,7 @@ RayTracer::Plane::Plane(Plane &&plane)
     this->setAxis(plane.getAxis());
     this->setPosition(plane.getPosition());
     this->setTexture(plane.getTexture());
+    this->setScale(plane.getScale());
     this->setMaterial(plane.getMaterial());
 }
 
@@ -84,6 +88,7 @@ RayTracer::Plane &RayTracer::Plane::operator=(const Plane &plane)
     this->setPosition(plane.getPosition());
     this->setTexture(plane.getTexture());
     this->setMaterial(plane.getMaterial());
+    this->setScale(plane.getScale());
     return *this;
 }
 
@@ -95,17 +100,18 @@ RayTracer::Plane &RayTracer::Plane::operator=(Plane &&plane)
     this->setPosition(plane.getPosition());
     this->setTexture(plane.getTexture());
     this->setMaterial(plane.getMaterial());
+    this->setScale(plane.getScale());
     return *this;
 }
 
 bool RayTracer::Plane::operator==(const Plane &plane) const
 {
-    return this->getAngle() == plane.getAngle() && this->getAxis() == plane.getAxis() && this->getColor() == plane.getColor() && this->getMaterial() == plane.getMaterial() && this->getPosition() == plane.getPosition() && this->getTexture() == plane.getTexture();
+    return this->getAngle() == plane.getAngle() && this->getAxis() == plane.getAxis() && this->getColor() == plane.getColor() && this->getMaterial() == plane.getMaterial() && this->getPosition() == plane.getPosition() && this->getTexture() == plane.getTexture() && this->getScale() == plane.getScale();
 }
 
 bool RayTracer::Plane::operator!=(const Plane &plane) const
 {
-    return this->getAngle() != plane.getAngle() || this->getAxis() != plane.getAxis() || this->getColor() != plane.getColor() || this->getMaterial() != plane.getMaterial() || this->getPosition() != plane.getPosition() || this->getTexture() != plane.getTexture();
+    return this->getAngle() != plane.getAngle() || this->getAxis() != plane.getAxis() || this->getColor() != plane.getColor() || this->getMaterial() != plane.getMaterial() || this->getPosition() != plane.getPosition() || this->getTexture() != plane.getTexture() || this->getScale() != plane.getScale();
 }
 
 // Getters
@@ -144,6 +150,11 @@ std::string RayTracer::Plane::getTexture(void) const
     return this->_texture;
 }
 
+double RayTracer::Plane::getScale(void) const
+{
+    return this->_scale;
+}
+
 // Setters
 void RayTracer::Plane::setColor(const RayTracer::Color &color)
 {
@@ -173,6 +184,10 @@ void RayTracer::Plane::setMaterial(const std::string &material)
 void RayTracer::Plane::setTexture(const std::string &texture)
 {
     this->_texture = texture;
+}
+void RayTracer::Plane::setScale(double scale)
+{
+    this->_scale = scale;
 }
 
 // Methods
@@ -235,8 +250,33 @@ void RayTracer::Plane::display(void)
 
 std::pair<double, double> RayTracer::Plane::getUV(Math::Point3D &point) const
 {
-    std::cout << point;
-    return {0.0, 0.0};
+    double u = 0.0;
+    double v = 0.0;
+
+    switch (this->_axis) {
+        case Math::Axis::Z:
+            u = (point.getX() + this->_scale / 2.0) / this->_scale;
+            v = (point.getY() + this->_scale / 2.0) / this->_scale;
+            break;
+        case Math::Axis::Y:
+            u = (point.getX() + this->_scale / 2.0) / this->_scale;
+            v = (point.getZ() + this->_scale / 2.0) / this->_scale;
+            break;
+        case Math::Axis::X:
+            u = (point.getY() + this->_scale / 2.0) / this->_scale;
+            v = (point.getZ() + this->_scale / 2.0) / this->_scale;
+            break;
+        default:
+            return {0.0, 0.0};
+    }
+
+    u = std::fmod(u, 1.0);
+    v = std::fmod(v, 1.0);
+
+    if (u < 0.0) u += 1.0;
+    if (v < 0.0) v += 1.0;
+
+    return {u, v};
 }
 
 // Attributes
@@ -247,6 +287,7 @@ void RayTracer::Plane::initAttributes(void)
     this->_setter.registerAttribute("position", [&](Parsing::Object value) {this->setPosition(static_cast<double>(value));});
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
     this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
+    this->_setter.registerAttribute("scale", [&](Parsing::Object value) {this->setScale(static_cast<double>(value));});
 }
 
 bool RayTracer::Plane::setAttribute(const std::string &key, Parsing::Object value)

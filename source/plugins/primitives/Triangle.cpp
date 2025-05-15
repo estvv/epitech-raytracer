@@ -307,8 +307,25 @@ void RayTracer::Triangle::display(void)
 
 std::pair<double, double> RayTracer::Triangle::getUV(Math::Point3D &point) const
 {
-    std::cout << point;
-    return {0.0, 0.0};
+    Math::Vector3D v0 = this->getB() - this->getA();
+    Math::Vector3D v1 = this->getC() - this->getA();
+    Math::Vector3D v2 = point - this->getA();
+
+    double d00 = v0.dot(v0);
+    double d01 = v0.dot(v1);
+    double d11 = v1.dot(v1);
+    double d20 = v2.dot(v0);
+    double d21 = v2.dot(v1);
+
+    double denom = d00 * d11 - d01 * d01;
+    if (denom == 0.0)
+        return {0.0, 0.0};
+
+    double v = (d11 * d20 - d01 * d21) / denom;
+    double w = (d00 * d21 - d01 * d20) / denom;
+    double u = 1.0 - v - w;
+
+    return {u, v};
 }
 
 

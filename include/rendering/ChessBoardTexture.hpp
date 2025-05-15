@@ -24,20 +24,24 @@ namespace RayTracer
         public:
             // Constructors
             ChessBoardTexture();
-            ChessBoardTexture(Color a, Color b);
+            ChessBoardTexture(Color a, Color b, double width, double height);
 
             // Destructors
             ~ChessBoardTexture() = default;
 
             // Getters
-            Color getColorPatternAt(const Math::Point3D &point) const;
             Color getColorAtUV(double u, double v) const;
             Color getA(void) const;
             Color getB(void) const;
+            double getWidth(void) const;
+            double getHeight(void) const;
 
             // Setters
             void setA(Color a);
             void setB(Color b);
+            void setWidth(double width);
+            void setHeight(double height);
+            void setType(std::string type);
 
             // Methods
             void display(void) const;
@@ -49,6 +53,9 @@ namespace RayTracer
         private:
             Color _a;
             Color _b;
+            double _width;
+            double _height;
+            std::string _type;
             AttributesManager _setter;
     };
 

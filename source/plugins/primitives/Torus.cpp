@@ -278,8 +278,46 @@ double RayTracer::Torus::getHitDistance(const RayTracer::Ray &ray) const
 
 std::pair<double, double> RayTracer::Torus::getUV(Math::Point3D &point) const
 {
-    std::cout << point;
-    return {0.0, 0.0};
+    if (this->_center.getX() == 0 && this->_center.getY() == 0 && this->_center.getZ() == 0)
+        return {0.0, 0.0};
+
+    Math::Vector3D p = point - this->_center;
+    double u = 0.0;
+    double v = 0.0;
+
+    try {
+        if (this->_axis == Math::Axis::X) {
+            double phi = std::atan2(p.getZ(), p.getY());
+            double r = std::sqrt(p.getY() * p.getY() + p.getZ() * p.getZ());
+            double theta = std::atan2(p.getX(), r - this->_centerRadius);
+
+            u = (phi + M_PI) / (2.0 * M_PI);
+            v = (theta + M_PI) / (2.0 * M_PI);
+
+        } else if (this->_axis == Math::Axis::Y) {
+            double phi = std::atan2(p.getZ(), p.getX());
+            double r = std::sqrt(p.getX() * p.getX() + p.getZ() * p.getZ());
+            double theta = std::atan2(p.getY(), r - this->_centerRadius);
+
+            u = (phi + M_PI) / (2.0 * M_PI);
+            v = (theta + M_PI) / (2.0 * M_PI);
+
+        } else if (this->_axis == Math::Axis::Z) {
+            double phi = std::atan2(p.getY(), p.getX());
+            double r = std::sqrt(p.getX() * p.getX() + p.getY() * p.getY());
+            double theta = std::atan2(p.getZ(), r - this->_centerRadius);
+
+            u = (phi + M_PI) / (2.0 * M_PI);
+            v = (theta + M_PI) / (2.0 * M_PI);
+        } else {
+            Logger::error("Torus::getUV: Invalid axis!");
+        }
+    } catch (...) {
+        Logger::error("Torus::getUV: Exception thrown!");
+        return {0.0, 0.0};
+    }
+
+    return {u, v};
 }
 
 // Attributes

@@ -2,62 +2,244 @@
 ** EPITECH PROJECT, 2025
 ** raytracer
 ** File description:
-** Rendering
+** Render
 */
 
 // Headers
 #include "Render.hpp"
 
 // Constructors
-RayTracer::Rendering::Rendering()
+RayTracer::Render::Render(const std::string &output) : _image(output)
 {
+    this->_stop = false;
+    this->_restart = false;
+    this->_progress = 0;
+    Logger::debug("Render [" + Logger::coloring("Initialized", MY_GREEN) + "]");
 }
 
 // Destructors
-RayTracer::Rendering::~Rendering()
+RayTracer::Render::~Render()
 {
+    Logger::debug("Render [" + Logger::coloring("Destroyed", MY_RED) + "]");
 }
 
-void RayTracer::Rendering::write_color(std::ofstream &ofs, RayTracer::Color color)
+// Getters
+bool RayTracer::Render::getRestart(void) const
 {
-    color.clamp();
-    int r = static_cast<int>(color.getRed());
-    int g = static_cast<int>(color.getGreen());
-    int b = static_cast<int>(color.getBlue());
-
-    ofs << r << " " << g << " " << b << std::endl;
+    return this->_restart;
 }
 
-void RayTracer::Rendering::render(const std::shared_ptr<Scene> &scene, const std::string &filepath)
+sf::Image RayTracer::Render::getDisplayedImage(void) const
 {
-    std::ofstream ofs(filepath);
+    return this->_imageDisplayed;
+}
+
+// Observer
+void RayTracer::Render::attach(std::shared_ptr<IProgressObserver> observer)
+{
+    this->_observers.push_back(observer);
+}
+
+void RayTracer::Render::detach(std::shared_ptr<IProgressObserver> observer)
+{
+    this->_observers.erase(std::remove(this->_observers.begin(), this->_observers.end(), observer),this->_observers.end());
+}
+
+void RayTracer::Render::notifyObservers(int percentage)
+{
+    for (auto &observer : this->_observers)
+        observer->update(percentage);
+}
+
+// Methods
+void RayTracer::Render::progress(double width, double height)
+{
+    int percentage = (this->_progress * 100) / (width * height);
+    static int lastPrinted = -1;
+
+    if (percentage < 0 || percentage > 100) {
+        lastPrinted = 0;
+        percentage = 0;
+    }
+    if (percentage <= 100 && percentage != lastPrinted) {
+        lastPrinted = percentage;
+        this->notifyObservers(percentage);
+    }
+}
+
+void RayTracer::Render::imageRendering(const std::shared_ptr<Scene> &scene)
+{
     std::shared_ptr<Camera> cam = scene->getCamera();
     Math::Point2D resolution = cam->getResolution();
     double width = resolution.getX();
     double height = resolution.getY();
     Tracer tracer(scene);
-    double old = 0;
 
-    Logger::debug("Rendering [" + Logger::coloring("0%", MY_ORANGE) + "]");
-    ofs << "P3" << std::endl << width << " " << height << std::endl << "255" << std::endl;
+    this->_imageDisplayed.resize({static_cast<unsigned int>(width), static_cast<unsigned int>(height)});
+    this->_image.init(width, height);
+    std::thread renderThread(&Render::createThreadPool, this, scene);
+    renderThread.join();
+    this->_image.save();
+}
 
-    for (int y = 0; y < height; y++) {
-        for (int x = 0; x < width; x++) {
+void RayTracer::Render::graphicRendering(const std::shared_ptr<Scene> &scene, const std::shared_ptr<sf::RenderWindow> &window, const std::string &input)
+{
+    double width = scene->getCamera()->getResolution().getX();
+    double height = scene->getCamera()->getResolution().getY();
+    sf::Texture texture;
+
+    this->_imageDisplayed.resize({static_cast<unsigned int>(width), static_cast<unsigned int>(height)});
+    this->_image.init(width, height);
+
+    if (!texture.loadFromImage(this->_imageDisplayed))
+        throw Errors::ArgumentError("Can't load image.");
+
+    sf::Sprite sprite(texture);
+    std::thread renderThread(&Render::createThreadPool, this, scene);
+
+    this->_input = input;
+    this->_inputLastChanged = std::filesystem::last_write_time(input);
+
+    while (window->isOpen()) {
+        while (const std::optional event = window->pollEvent()) {
+            if (event->is<sf::Event::Closed>()) {
+                this->_stop = true;
+                window->close();
+            }
+            if (const auto *keyPressed = event->getIf<sf::Event::KeyPressed>()) {
+                if (keyPressed->scancode == sf::Keyboard::Scancode::Escape) {
+                    this->_stop = true;
+                    window->close();
+                }
+                if (keyPressed->scancode == sf::Keyboard::Scancode::R) {
+                    this->_restart = true;
+                    this->_stop = true;
+                }
+            }
+        }
+        if (this->hasSceneChanged()) {
+            Logger::debug("Scene reloading...");
+            this->_stop = true;
+            renderThread.join();
+            RayTracer::Parsing::Parser parser(this->_input);
+            std::shared_ptr<Scene> newScene = parser.createScene();
+            newScene->getCamera()->setResolution(scene->getCamera()->getResolution());
+            this->_restart = false;
+            this->_stop = false;
+            if (renderThread.joinable())
+                renderThread.join();
+            this->_thread_pool.clear();
+            renderThread = std::thread(&Render::createThreadPool, this, newScene);
+            Logger::debug("Scene finished");
+        }
+        if (!this->_stop) {
+            {
+                std::lock_guard<std::mutex> lock(this->_displayMutex);
+                texture.update(this->_imageDisplayed);
+            }
+        } else {
+            window->setFramerateLimit(60);
+        }
+        window->draw(sprite);
+        window->display();
+        if (this->_restart)
+            break;
+    }
+    renderThread.join();
+}
+
+bool RayTracer::Render::hasSceneChanged(void)
+{
+    auto currentWriteTime = std::filesystem::last_write_time(this->_input);
+
+    if (currentWriteTime != this->_inputLastChanged) {
+        this->_inputLastChanged = currentWriteTime;
+        return true;
+    }
+    return false;
+}
+
+void RayTracer::Render::preview(const std::shared_ptr<Scene> &scene, const std::shared_ptr<sf::RenderWindow> &window)
+{
+    double width = scene->getCamera()->getResolution().getX();
+    double height = scene->getCamera()->getResolution().getY();
+    sf::Texture texture;
+
+    this->_imageDisplayed.resize({static_cast<unsigned int>(width), static_cast<unsigned int>(height)});
+    this->_image.init(width, height);
+
+    std::thread renderThread(&Render::createThreadPool, this, scene);
+    renderThread.join();
+
+    if (!texture.loadFromImage(this->_imageDisplayed))
+        throw Errors::ArgumentError("Can't load image.");
+
+    sf::Sprite sprite(texture);
+
+    window->clear();
+    window->draw(sprite);
+    window->display();
+}
+
+void RayTracer::Render::createThreadPool(const std::shared_ptr<Scene> &scene)
+{
+    unsigned int threadCounter = std::thread::hardware_concurrency();
+    std::shared_ptr<Camera> cam = scene->getCamera();
+    unsigned int height = static_cast<unsigned int>(cam->getResolution().getY());
+
+    for (unsigned int i = 0; i < threadCounter; ++i) {
+        unsigned int startY = i * (height / threadCounter);
+        unsigned int stopY = 0;
+
+        if (i == threadCounter - 1)
+            stopY = height;
+        else
+            stopY = startY + (height / threadCounter);
+
+        this->_thread_pool.emplace_back(&Render::worker, this, scene, startY, stopY);
+    }
+
+    for (auto &thread : this->_thread_pool)
+        thread.join();
+    this->_stop = false;
+}
+
+void RayTracer::Render::worker(const std::shared_ptr<Scene> &scene, unsigned int startY, unsigned int stopY)
+{
+    std::shared_ptr<Camera> cam = scene->getCamera();
+    Math::Point2D resolution = cam->getResolution();
+    double width = resolution.getX();
+    double height = resolution.getY();
+    Tracer tracer(scene);
+
+    this->progress(width, height);
+    for (unsigned int y = startY; y < stopY; y++) {
+        for (unsigned int x = 0; x < width; x++) {
+            if (this->_stop)
+                return;
             Ray ray = cam->ray(static_cast<double>(x) / width, static_cast<double>(y) / height);
             Result res = tracer.trace(nullptr, ray, 0);
 
             if (!res.isHit())
-                this->write_color(ofs, tracer.getSkyColor(ray));
+                this->_image.append(tracer.getSkyColor(ray), x, y);
             else
-                this->write_color(ofs, res.getColor() * scene->getAmbient());
+                this->_image.append(res.getColor() * scene->getAmbient(), x, y);
 
-            double percentage = (y + x) * 100 / (cam->getResolution().getY() + cam->getResolution().getX());
-
-            if (percentage - old >= 1) {
-                old = percentage;
-                Logger::debug("Rendering [" + Logger::coloring(std::to_string((int)percentage) + "%", MY_ORANGE) + "]");
+            this->_progress += 1;
+            this->progress(width, height);
+            {
+                std::lock_guard<std::mutex> lock(_displayMutex);
+                this->_imageDisplayed.setPixel(
+                    {x, y},
+                    sf::Color (
+                        static_cast<std::uint8_t>(this->_image.getBuffer()[y * width + x].getRed()),
+                        static_cast<std::uint8_t>(this->_image.getBuffer()[y * width + x].getGreen()),
+                        static_cast<std::uint8_t>(this->_image.getBuffer()[y * width + x].getBlue()),
+                        255
+                    )
+                );
             }
         }
     }
-    Logger::debug("Rendering [" + Logger::coloring("100%", MY_ORANGE) + "]");
+    this->progress(width, height);
 }

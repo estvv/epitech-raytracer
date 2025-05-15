@@ -138,10 +138,12 @@ std::map<std::string, std::shared_ptr<RayTracer::Texture>> RayTracer::Parsing::P
     for (int i = 0; i < textureConfig.length(); i++) {
         Object textureObj = textureConfig.get()[i];
 
-        std::shared_ptr<Texture> texture = TextureBuilder().build();
+        std::shared_ptr<Texture> texture = TextureBuilder()
+                                            .addType(textureObj.get("type"))
+                                            .build();
 
         for (auto &[key, val] : textureObj.asGroup()) {
-            if (key == "name")
+            if (key == "name" || key == "type")
                 continue;
             if (!texture->setAttribute(key, val))
                 throw RayTracer::Errors::PluginError("Can't set texture: " + key);

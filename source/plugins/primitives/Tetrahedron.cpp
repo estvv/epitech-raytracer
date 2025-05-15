@@ -274,8 +274,34 @@ void RayTracer::Tetrahedron::display(void)
 
 std::pair<double, double> RayTracer::Tetrahedron::getUV(Math::Point3D &point) const
 {
-    std::cout << point;
-    return {0.0, 0.0};
+    auto &[v0, v1, v2] = this->_lastFace;
+
+    RayTracer::Math::Vector3D v0v1 = v1 - v0;
+    RayTracer::Math::Vector3D v0v2 = v2 - v0;
+    RayTracer::Math::Vector3D v0p = point - v0;
+
+    double d00 = v0v1.dot(v0v1);
+    double d01 = v0v1.dot(v0v2);
+    double d11 = v0v2.dot(v0v2);
+    double d20 = v0p.dot(v0v1);
+    double d21 = v0p.dot(v0v2);
+
+    double denom = d00 * d11 - d01 * d01;
+    if (denom == 0)
+        return {0.0, 0.0};
+
+    double v = (d11 * d20 - d01 * d21) / denom;
+    double w = (d00 * d21 - d01 * d20) / denom;
+    double u = 1.0 - v - w;
+
+    Math::Vector3D uv0(0.0, 0.0, 0.0);
+    Math::Vector3D uv1(1.0, 0.0, 0.0);
+    Math::Vector3D uv2(0.5, 1.0, 0.0);
+
+    double u_coord = uv0.getX() * u + uv1.getX() * v + uv2.getX() * w;
+    double v_coord = uv0.getY() * u + uv1.getY() * v + uv2.getY() * w;
+
+    return {u_coord, v_coord};
 }
 
 // Attributes

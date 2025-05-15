@@ -25,6 +25,7 @@ std::ostream &RayTracer::Models::operator<<(std::ostream &os, const Lambert &lam
 RayTracer::Models::Lambert::Lambert()
 {
     this->initAttributes();
+    this->_exposure = 1;
     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
