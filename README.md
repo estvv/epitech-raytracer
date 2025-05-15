@@ -22,7 +22,6 @@
 ### Light:
 - [x] Directional light
 - [x] Ambient light
-
 ![](./documentation/img/high_ambient.png "High ambient")
 ![](./documentation/img/low_ambient.png "Low ambient")
 
