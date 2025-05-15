@@ -1,4 +1,5 @@
 # Raytracer
+![](./documentation/img/f_yeah.png "yeah")
 
 ## Versions
 - SFML: 2.6
@@ -86,12 +87,14 @@
 - [x] Refraction
 - [x] Reflection
 - [ ] Texturing from file
-- [ ] Texturing from procedural generation of chessboard
+- [x] Texturing from procedural generation of chessboard
 - [ ] Texturing from procedural generation of Perlin noise
 - [ ] Normal mapping
 ![](./documentation/img/basic_transparent.png "Transparent")
 ![](./documentation/img/basic_refraction.png "Refraction")
 ![](./documentation/img/basic_reflection.png "Reflection")
+![](./documentation/img/chessboard1.png "Chessboard")
+![](./documentation/img/chessboard2.png "Chessboard")
 
 ### Scene configuration:
 - [x] Import a scene in a scene

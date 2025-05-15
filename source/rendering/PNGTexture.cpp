@@ -37,9 +37,10 @@ RayTracer::PNGTexture::PNGTexture(std::string filePath)
     int h;
     int channels;
     unsigned char *data = stbi_load(this->_filepath.c_str(), &w, &h, &channels, 4);
-    
+
     if (!data) {
         Logger::info("TEXTURE:\t" + Logger::coloring("failed to load IMG PATH " + filePath, MY_BLUE));
+        return;
     }
     this->_pixels.assign(data, data + (w * h * 4));
     this->_chanel = 4;
@@ -47,7 +48,6 @@ RayTracer::PNGTexture::PNGTexture(std::string filePath)
     this->_height = h;
     this->initAttributes();
     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
-    //stbi_image_free(data);
 }
 
 RayTracer::PNGTexture::~PNGTexture()
@@ -59,8 +59,7 @@ RayTracer::PNGTexture::~PNGTexture()
 RayTracer::Color RayTracer::PNGTexture::getColorAtUV(double u, double v) const
 {
     if (this->_pixels.empty() || this->_width == 0 || this->_height == 0) {
-        Logger::error("HEREEREER\n");
-        return {255, 0, 255}; // magenta error color
+        return {255, 0, 255};
     }
 
     u = std::fmod(u, 1.0);
@@ -71,7 +70,7 @@ RayTracer::Color RayTracer::PNGTexture::getColorAtUV(double u, double v) const
     v = 1.0 - v; // flip vertical axis
 
     if (u < 0 || u > 1 || v < 0 || v > 1)
-        return Color(255, 0, 255); // magenta error color
+        return Color(255, 0, 255);
 
     double x = static_cast<int>(u * (this->_width - 1));
     double y = static_cast<int>(v * (this->_height - 1));
@@ -83,8 +82,7 @@ RayTracer::Color RayTracer::PNGTexture::getColorAtUV(double u, double v) const
     int index = (y * this->_width + x) * this->_chanel;
 
     if (index + 3 >= static_cast<int>(this->_pixels.size())) {
-        Logger::error("HEREEREER\n");
-        return {0, 255, 255}; // cyan error color
+        return {0, 255, 255};
     }
 
     double r = this->_pixels[index];
@@ -117,18 +115,16 @@ void RayTracer::PNGTexture::setFilepath(std::string filePath)
     int h;
     int channels;
     unsigned char *data = stbi_load(this->_filepath.c_str(), &w, &h, &channels, 4);
-    
+
     if (!data) {
         Logger::error("TEXTURE:\t" + Logger::coloring("failed to load IMG PATH", MY_BLUE));
         Logger::error("STBI failure reason: " + std::string(stbi_failure_reason()));
-        return;
     } else {
         this->_pixels.assign(data, data + (w * h * 4));
         this->_width = w;
         this->_height = h;
         this->_chanel = 4;
         Logger::info("Loaded texture size: " + toString(this->_pixels.size()));
-        //stbi_image_free(data);
     }
 }
 
