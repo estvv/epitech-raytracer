@@ -7,7 +7,7 @@
 ## ⚙️ Configuration
 
 
-## Features
+# Features
 
 ## Must:
 
@@ -23,22 +23,9 @@
 - [x] Directional light
 - [x] Ambient light
 
-![](./documentation/img/demo_subject.png "Subject demo")
-In the config file, edit the ambient coefficient.
-```cfg
-# Scene settings
-scene:
-{
-    ambient = 0.4,
-    depth = 2.0,
-    color:
-    {
-        r = 0.0,
-        g = 0.0,
-        b = 0.0
-    }
-}
-```
+![](./documentation/img/high_ambient.png "High ambient")
+![](./documentation/img/low_ambient.png "Low ambient")
+
 
 ### Material:
 - [x] Flat color
@@ -112,6 +99,8 @@ scene:
 - [ ] Set up antialiasing through supersampling
 - [ ] Set up antialiasing through adaptative supersampling
 
+> See "./scenes/templates/basic.cfg.template"
+
 ### Optimizations:
 - [ ] Space partionning (BVH)
 - [x] Multithreading
@@ -122,6 +111,10 @@ scene:
 - [x] Exit during or after generation
 - [x] Scene preview using a basic and fast renderer
 - [x] Automatic reload of a the scene at file change
+
+```sh
+./raytracer -g true
+```
 
 ## Bonus:
 
