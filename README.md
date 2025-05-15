@@ -1,8 +1,20 @@
+# Raytracer
+
+## Versions
+- SFML: 2.6
+- libconfig: 11.0
+
+## ⚙️ Configuration
+
+
+## Features
+
 ## Must:
 
 ### Primitives:
 - [x] Sphere
 - [x] Plane
+![](./documentation/img/basic_sphere.png "Simple sphere")
 
 ### Transformations:
 - [ ] Translation
@@ -11,13 +23,33 @@
 - [x] Directional light
 - [x] Ambient light
 
+![](./documentation/img/demo_subject.png "Subject demo")
+In the config file, edit the ambient coefficient.
+```cfg
+# Scene settings
+scene:
+{
+    ambient = 0.4,
+    depth = 2.0,
+    color:
+    {
+        r = 0.0,
+        g = 0.0,
+        b = 0.0
+    }
+}
+```
+
 ### Material:
 - [x] Flat color
+![](./documentation/img/basic_flat.png "Basic flat")
 
 ### Scene configuration:
 - [x] Add primitives to scene
 - [x] Set up lighting
 - [x] Set up camera
+
+> See "./scenes/templates/basic.cfg.template"
 
 ### Interface:
 - [x] No GUI, output to a PPM file
@@ -33,6 +65,7 @@
 
 ### Light:
 - [x] Drop shadows
+![](./documentation/img/demo_subject.png "Subject demo")
 
 ## Could:
 
@@ -58,6 +91,9 @@
 - [x] Colored light
 - [x] Phong
 - [ ] Ambient Occlusion
+![](./documentation/img/multiple_directional_lights.png "Multiple directional lights")
+![](./documentation/img/multiple_point_lights.png "Multiple point lights")
+![](./documentation/img/basic_colored_light.png "Colored light")
 
 ### Material:
 - [x] Transparency
@@ -67,6 +103,9 @@
 - [ ] Texturing from procedural generation of chessboard
 - [ ] Texturing from procedural generation of Perlin noise
 - [ ] Normal mapping
+![](./documentation/img/basic_transparent.png "Transparent")
+![](./documentation/img/basic_refraction.png "Refraction")
+![](./documentation/img/basic_reflection.png "Reflection")
 
 ### Scene configuration:
 - [x] Import a scene in a scene
@@ -88,3 +127,4 @@
 
 ### Transformations:
 - [x] Camera rotation
+![](./documentation/img/camera_rotation.png "Camera rotation")

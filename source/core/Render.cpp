@@ -57,6 +57,10 @@ void RayTracer::Render::progress(double width, double height)
     int percentage = (this->_progress * 100) / (width * height);
     static int lastPrinted = -1;
 
+    if (percentage < 0 || percentage > 100) {
+        lastPrinted = 0;
+        percentage = 0;
+    }
     if (percentage <= 100 && percentage != lastPrinted) {
         lastPrinted = percentage;
         this->notifyObservers(percentage);
