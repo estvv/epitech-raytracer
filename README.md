@@ -103,7 +103,7 @@
 
 > See "./scenes/templates/basic.cfg.template"
 
-![](./documentation/img/nrv_antialiasing_supersampling.png "NRV Antialiasing supersampling")
+![](./documentation/img/antialiasing.png "Antialiasing supersampling")
 
 ### Optimizations:
 - [ ] Space partionning (BVH)

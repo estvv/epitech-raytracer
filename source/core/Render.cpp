@@ -227,17 +227,22 @@ void RayTracer::Render::worker(const std::shared_ptr<Scene> &scene, unsigned int
 
             RayTracer::Color finalColor(0, 0, 0);
             if (scene->getAntialiasingN() != 0) {
+                Color hit(0, 0, 0);
+                Color miss(0, 0, 0);
+
                 for (int i = 0; i < scene->getAntialiasingN(); i++) {
                     for (int j = 0; j < scene->getAntialiasingN(); j++) {
                         Ray ray = cam->ray((x + jitter(j, scene->getAntialiasingN())) / width, (y + jitter(i, scene->getAntialiasingN())) / height);
                         Result res = tracer.trace(nullptr, ray, 0);
 
-                        if (!res.isHit())
-                            finalColor += tracer.getSkyColor(ray);
-                        else
-                            finalColor += res.getColor();
+                        if (!res.isHit()) {
+                            miss += tracer.getSkyColor(ray);
+                        } else {
+                            hit += res.getColor();
+                        }
                     }
                 }
+                finalColor = ((hit * scene->getAmbient()) + miss) *  1.0 / (scene->getAntialiasingN() * scene->getAntialiasingN());
             } else {
                 Ray ray = cam->ray(x / width, y / height);
                 Result res = tracer.trace(nullptr, ray, 0);
@@ -245,12 +250,9 @@ void RayTracer::Render::worker(const std::shared_ptr<Scene> &scene, unsigned int
                 if (!res.isHit())
                     finalColor += tracer.getSkyColor(ray);
                 else
-                    finalColor += res.getColor();
+                    finalColor = res.getColor() * scene->getAmbient();
             }
 
-            if (scene->getAntialiasingN() != 0)
-                finalColor *= 1.0 / (scene->getAntialiasingN() * scene->getAntialiasingN());
-            finalColor *= scene->getAmbient();
             this->_image.append(finalColor, x, y);
             this->_progress += 1;
             this->progress(width, height);
