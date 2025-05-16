@@ -37,10 +37,9 @@ RayTracer::PNGTexture::PNGTexture(std::string filePath)
     int h;
     int channels;
     unsigned char *data = stbi_load(this->_filepath.c_str(), &w, &h, &channels, 4);
-
+    
     if (!data) {
         Logger::info("TEXTURE:\t" + Logger::coloring("failed to load IMG PATH " + filePath, MY_BLUE));
-        return;
     }
     this->_pixels.assign(data, data + (w * h * 4));
     this->_chanel = 4;
@@ -59,7 +58,7 @@ RayTracer::PNGTexture::~PNGTexture()
 RayTracer::Color RayTracer::PNGTexture::getColorAtUV(double u, double v) const
 {
     if (this->_pixels.empty() || this->_width == 0 || this->_height == 0) {
-        return {255, 0, 255};
+        return {255, 0, 255}; //magenta
     }
 
     u = std::fmod(u, 1.0);
@@ -70,7 +69,7 @@ RayTracer::Color RayTracer::PNGTexture::getColorAtUV(double u, double v) const
     v = 1.0 - v; // flip vertical axis
 
     if (u < 0 || u > 1 || v < 0 || v > 1)
-        return Color(255, 0, 255);
+        return Color(255, 0, 255); //magenta
 
     double x = static_cast<int>(u * (this->_width - 1));
     double y = static_cast<int>(v * (this->_height - 1));
@@ -81,7 +80,7 @@ RayTracer::Color RayTracer::PNGTexture::getColorAtUV(double u, double v) const
 
     int index = (y * this->_width + x) * this->_chanel;
 
-    if (index + 3 >= static_cast<int>(this->_pixels.size())) {
+    if (index + 4 >= static_cast<int>(this->_pixels.size())) {
         return {0, 255, 255};
     }
 
@@ -91,7 +90,9 @@ RayTracer::Color RayTracer::PNGTexture::getColorAtUV(double u, double v) const
     double a = this->_chanel >= 4 ? this->_pixels[index + 3] : 255;
 
     // Alpha blending against white background (255)
-    double bg_r = 255.0, bg_g = 255.0, bg_b = 255.0;
+    double bg_r = 255.0;
+    double bg_g = 255.0;
+    double bg_b = 255.0;
 
     double r2 = r * (a / 255.0) + bg_r * (1.0 - a / 255.0);
     double g2 = g * (a / 255.0) + bg_g * (1.0 - a / 255.0);
