@@ -216,29 +216,40 @@ void RayTracer::Render::worker(const std::shared_ptr<Scene> &scene, unsigned int
     double width = resolution.getX();
     double height = resolution.getY();
     Tracer tracer(scene);
-    int nSum = scene->getAntialiasingN() * scene->getAntialiasingN();
-    double nCoeff = 1.0 / nSum;
 
     this->progress(width, height);
+
     for (unsigned int y = startY; y < stopY; y++) {
         for (unsigned int x = 0; x < width; x++) {
             if (this->_stop)
                 return;
 
             RayTracer::Color finalColor(0, 0, 0);
-            for (int i = 0; i < scene->getAntialiasingN(); i++) {
-                for (int j = 0; j < scene->getAntialiasingN(); j++) {
-                    Ray ray = cam->ray((x + jitter(j, scene->getAntialiasingN())) / width, (y + jitter(i, scene->getAntialiasingN())) / height);
-                    Result res = tracer.trace(nullptr, ray, 0);
+            if (scene->getAntialiasingN() != 0) {
+                for (int i = 0; i < scene->getAntialiasingN(); i++) {
+                    for (int j = 0; j < scene->getAntialiasingN(); j++) {
+                        Ray ray = cam->ray((x + jitter(j, scene->getAntialiasingN())) / width, (y + jitter(i, scene->getAntialiasingN())) / height);
+                        Result res = tracer.trace(nullptr, ray, 0);
 
-                    if (!res.isHit())
-                        finalColor += tracer.getSkyColor(ray);
-                    else
-                        finalColor += res.getColor();
+                        if (!res.isHit())
+                            finalColor += tracer.getSkyColor(ray);
+                        else
+                            finalColor += res.getColor();
+                    }
                 }
+            } else {
+                Ray ray = cam->ray(x / width, y / height);
+                Result res = tracer.trace(nullptr, ray, 0);
+
+                if (!res.isHit())
+                    finalColor += tracer.getSkyColor(ray);
+                else
+                    finalColor += res.getColor();
             }
 
-            finalColor = finalColor * nCoeff * scene->getAmbient();
+            if (scene->getAntialiasingN() != 0)
+                finalColor *= 1.0 / (scene->getAntialiasingN() * scene->getAntialiasingN());
+            finalColor *= scene->getAmbient();
             this->_image.append(finalColor, x, y);
             this->_progress += 1;
             this->progress(width, height);
