@@ -204,6 +204,7 @@ void RayTracer::Render::createThreadPool(const std::shared_ptr<Scene> &scene)
     this->_stop = false;
 }
 
+// Returns a random offset between :  [(i / n), ((i + 1) / N)]
 double jitter(int i, int n)
 {
     return (i + (rand() / (RAND_MAX + 1.0))) / n;
