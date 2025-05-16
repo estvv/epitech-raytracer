@@ -8,33 +8,79 @@
 // Headers
 #include "Vector3D.hpp"
 
+// Functions
+std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Math::Vector3D &vector)
+{
+	return os << "(Vector3D: " << vector.getX() << ", " << vector.getY() << ", " << vector.getZ() << ")";
+}
+
 // Constructors
-math::Vector3D::Vector3D()
+RayTracer::Math::Vector3D::Vector3D()
 {
     this->_x = 0;
     this->_y = 0;
     this->_z = 0;
 }
 
-math::Vector3D::Vector3D(double x, double y, double z)
+RayTracer::Math::Vector3D::Vector3D(double x, double y, double z)
 {
     this->_x = x;
     this->_y = y;
     this->_z = z;
 }
 
+RayTracer::Math::Vector3D::Vector3D(const Vector3D &vector)
+{
+    this->_x = vector._x;
+    this->_y = vector._y;
+    this->_z = vector._z;
+}
+
+RayTracer::Math::Vector3D::Vector3D(Vector3D &&vector)
+{
+    this->_x = vector._x;
+    this->_y = vector._y;
+    this->_z = vector._z;
+}
+
 // Destructors
-math::Vector3D::~Vector3D()
+RayTracer::Math::Vector3D::~Vector3D()
 {
 }
 
 // Operators
-math::Vector3D math::Vector3D::operator+(const math::Vector3D &vector) const
+RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator=(const Vector3D &vector)
 {
-    return math::Vector3D(this->_x + vector._x, this->_y + vector._y, this->_z + vector._z);
+    this->_x = vector._x;
+    this->_y = vector._y;
+    this->_z = vector._z;
+    return *this;
 }
 
-math::Vector3D &math::Vector3D::operator+=(const math::Vector3D &vector)
+RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator=(Vector3D &&vector)
+{
+    this->_x = vector._x;
+    this->_y = vector._y;
+    this->_z = vector._z;
+    return *this;
+}
+
+bool RayTracer::Math::Vector3D::operator==(const Vector3D &vector) const
+{
+    return this->_x == vector._x && this->_y == vector._y && this->_z == vector._z;
+}
+
+bool RayTracer::Math::Vector3D::operator!=(const Vector3D &vector) const
+{
+    return this->_x != vector._x || this->_y != vector._y || this->_z != vector._z;
+}
+
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::operator+(const Vector3D &vector) const
+{
+    return RayTracer::Math::Vector3D(this->_x + vector._x, this->_y + vector._y, this->_z + vector._z);
+}
+
+RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator+=(const Vector3D &vector)
 {
     this->_x += vector._x;
     this->_y += vector._y;
@@ -42,12 +88,12 @@ math::Vector3D &math::Vector3D::operator+=(const math::Vector3D &vector)
     return *this;
 }
 
-math::Vector3D math::Vector3D::operator-(const math::Vector3D &vector) const
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::operator-(const Vector3D &vector) const
 {
-    return math::Vector3D(this->_x - vector._x, this->_y - vector._y, this->_z - vector._z);
+    return RayTracer::Math::Vector3D(this->_x - vector._x, this->_y - vector._y, this->_z - vector._z);
 }
 
-math::Vector3D &math::Vector3D::operator-=(const math::Vector3D &vector)
+RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator-=(const Vector3D &vector)
 {
     this->_x -= vector._x;
     this->_y -= vector._y;
@@ -55,12 +101,12 @@ math::Vector3D &math::Vector3D::operator-=(const math::Vector3D &vector)
     return *this;
 }
 
-math::Vector3D math::Vector3D::operator*(const math::Vector3D &vector) const
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::operator*(const Vector3D &vector) const
 {
-    return math::Vector3D(this->_x * vector._x, this->_y * vector._y, this->_z * vector._z);
+    return RayTracer::Math::Vector3D(this->_x * vector._x, this->_y * vector._y, this->_z * vector._z);
 }
 
-math::Vector3D &math::Vector3D::operator*=(const math::Vector3D &vector)
+RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator*=(const Vector3D &vector)
 {
     this->_x *= vector._x;
     this->_y *= vector._y;
@@ -68,12 +114,51 @@ math::Vector3D &math::Vector3D::operator*=(const math::Vector3D &vector)
     return *this;
 }
 
-math::Vector3D math::Vector3D::operator*(const double &value) const
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::operator/(const Vector3D &vector) const
 {
-    return math::Vector3D(this->_x * value, this->_y * value, this->_z * value);
+    return RayTracer::Math::Vector3D(this->_x / vector._x, this->_y / vector._y, this->_z / vector._z);
 }
 
-math::Vector3D &math::Vector3D::operator*=(const double &value)
+RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator/=(const Vector3D &vector)
+{
+    this->_x /= vector._x;
+    this->_y /= vector._y;
+    this->_z /= vector._z;
+    return *this;
+}
+
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::operator+(double value) const
+{
+    return RayTracer::Math::Vector3D(this->_x + value, this->_y + value, this->_z + value);
+}
+
+RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator+=(double value)
+{
+    this->_x += value;
+    this->_y += value;
+    this->_z += value;
+    return *this;
+}
+
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::operator-(double value) const
+{
+    return RayTracer::Math::Vector3D(this->_x - value, this->_y - value, this->_z - value);
+}
+
+RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator-=(double value)
+{
+    this->_x -= value;
+    this->_y -= value;
+    this->_z -= value;
+    return *this;
+}
+
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::operator*(double value) const
+{
+    return RayTracer::Math::Vector3D(this->_x * value, this->_y * value, this->_z * value);
+}
+
+RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator*=(double value)
 {
     this->_x *= value;
     this->_y *= value;
@@ -81,12 +166,12 @@ math::Vector3D &math::Vector3D::operator*=(const double &value)
     return *this;
 }
 
-math::Vector3D math::Vector3D::operator/(const double &value) const
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::operator/(double value) const
 {
-    return math::Vector3D(this->_x / value, this->_y / value, this->_z / value);
+    return RayTracer::Math::Vector3D(this->_x / value, this->_y / value, this->_z / value);
 }
 
-math::Vector3D &math::Vector3D::operator/=(const double &value)
+RayTracer::Math::Vector3D &RayTracer::Math::Vector3D::operator/=(double value)
 {
     this->_x /= value;
     this->_y /= value;
@@ -95,28 +180,107 @@ math::Vector3D &math::Vector3D::operator/=(const double &value)
 }
 
 // Getters
-double math::Vector3D::x(void) const
+double RayTracer::Math::Vector3D::getX(void) const
 {
     return this->_x;
 }
 
-double math::Vector3D::y(void) const
+double RayTracer::Math::Vector3D::getY(void) const
 {
     return this->_y;
 }
 
-double math::Vector3D::z(void) const
+double RayTracer::Math::Vector3D::getZ(void) const
 {
     return this->_z;
 }
 
-// Methods
-double math::Vector3D::length(void) const
+// Setters
+void RayTracer::Math::Vector3D::setX(const double &x)
 {
-    return sqrt(pow(this->_x, 2) + pow(this->_y, 2) + pow(this->_z, 2));
+    this->_x = x;
 }
 
-double math::Vector3D::dot(const math::Vector3D &other) const
+void RayTracer::Math::Vector3D::setY(const double &y)
+{
+    this->_y = y;
+}
+
+void RayTracer::Math::Vector3D::setZ(const double &z)
+{
+    this->_z = z;
+}
+
+
+// Methods
+double RayTracer::Math::Vector3D::length(void) const
+{
+    return fabs(sqrt(pow(this->_x, 2) + pow(this->_y, 2) + pow(this->_z, 2)));
+}
+
+double RayTracer::Math::Vector3D::dot(const Vector3D &other) const
 {
     return this->_x * other._x + this->_y * other._y + this->_z * other._z;
+}
+
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::normalized(void) const
+{
+    double len = this->length();
+
+    if (len != 0)
+        return Vector3D(this->_x / len, this->_y / len, this->_z / len);
+    return *this;
+}
+
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::cross(const Vector3D &other) const
+{
+    return Vector3D(
+        this->_y * other._z - this->_z * other._y,
+        this->_z * other._x - this->_x * other._z,
+        this->_x * other._y - this->_y * other._x
+    );
+}
+
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::rotation(double angle, RayTracer::Math::Point3D &centroid, RayTracer::Math::Axis axis)
+{
+    if (axis == RayTracer::Math::Axis::NONE)
+        return *this;
+
+    float angleRad = angle * M_PI / 180.0;
+    float cosA = std::cos(angleRad);
+    float sinA = std::sin(angleRad);
+    double x = this->getX() - centroid.getX();
+    double y = this->getY() - centroid.getY();
+    double z = this->getZ() - centroid.getZ();
+
+    if (axis == RayTracer::Math::Axis::X) {
+        double yRot = y * cosA - z * sinA;
+        double zRot = y * sinA + z * cosA;
+
+        this->setY(yRot + centroid.getY());
+        this->setZ(zRot + centroid.getZ());
+    } else if (axis == RayTracer::Math::Axis::Y) {
+        double xRot = x * cosA - z * sinA;
+        double zRot = x * sinA + z * cosA;
+
+        this->setX(xRot + centroid.getX());
+        this->setZ(zRot + centroid.getZ());
+    } else if (axis == RayTracer::Math::Axis::Z) {
+        double xRot = x * cosA - y * sinA;
+        double yRot = x * sinA + y * cosA;
+
+        this->setX(xRot + centroid.getX());
+        this->setY(yRot + centroid.getY());
+    }
+    return *this;
+}
+
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::reflect(const Vector3D &normal) const
+{
+    return *this - normal * (2 * this->dot(normal));
+}
+
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::inverted(void) const
+{
+    return Vector3D(-this->_x, -this->_y, -this->_z);
 }

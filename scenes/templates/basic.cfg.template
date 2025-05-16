@@ -1,0 +1,57 @@
+# Scene settings
+scene:
+{
+    ambient = 0.0,
+    depth = 0.0,
+    color:
+    {
+        r = 0.0,
+        g = 0.0,
+        b = 0.0
+    }
+}
+
+camera:
+{
+    @include "utils/camera/camera.cfg",
+    fov = 70.0
+}
+
+# Materials list
+materials:
+(
+    {
+        @include "utils/materials/matte.cfg"
+    }
+)
+
+# Objects list
+objects:
+(
+    {
+        @include "utils/primitives/sphere.cfg"
+        @include "utils/colors/red.cfg"
+        position:
+        {
+            x = 0.0,
+            y = 0.0,
+            z = 0.0
+        },
+        radius = 0.0
+        material = "matte"
+    }
+)
+
+# Lights list
+lights:
+(
+    {
+        @include "utils/lights/pointLight.cfg"
+        position:
+        {
+            x = 0.0,
+            y = 0.0,
+            z = 0.0
+        }
+    }
+)

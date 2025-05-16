@@ -1,0 +1,92 @@
+/*
+** EPITECH PROJECT, 2025
+** raytracer
+** File description:
+** Cone
+*/
+
+#pragma once
+
+// Libraries
+#include <cmath>
+#include <vector>
+#include <map>
+#include <memory>
+#include <functional>
+
+// Headers
+#include "Point3D.hpp"
+#include "IPrimitives.hpp"
+#include "Color.hpp"
+#include "AttributesManager.hpp"
+#include "Logger.hpp"
+#include "Equation.hpp"
+
+// Macros
+#define EPSILON 1e-4
+
+namespace RayTracer
+{
+    class Cone : public virtual IPrimitives
+    {
+        public:
+            // Constructors
+            Cone();
+            Cone(Color color, double radius, double rotation, Math::Point3D center, Math::Axis axis, std::string material, std::string texture);
+            Cone(const Cone &cone);
+            Cone(Cone &&cone);
+
+            // Destructors
+            ~Cone();
+
+            // Operators
+            Cone &operator=(const Cone &cone);
+            Cone &operator=(Cone &&cone);
+
+            bool operator==(const Cone &cone) const;
+            bool operator!=(const Cone &cone) const;
+
+            // Getters
+            Color getColor(void) const;
+            Math::Point3D getCenter(void) const;
+            double getRadius(void) const;
+            double getRotation(void) const;
+            std::string getType(void) const;
+            std::string getMaterial(void) const;
+            std::string getTexture(void) const;
+            Math::Axis getAxis(void) const;
+            
+            // Setters
+            void setCenter(Math::Point3D center);
+            void setRadius(double radius);
+            void setColor(Color color);
+            void setRotation(const double &rotation);
+            void setMaterial(const std::string &material);
+            void setTexture(const std::string &texture);
+            void setAxis(const Math::Axis &axis);
+            
+            // Methods
+            Math::Vector3D normalAt(const Math::Point3D &point) const;
+            double getHitDistance(const RayTracer::Ray &ray) const;
+            std::pair<double, double> getUV(Math::Point3D &point) const;
+            void display(void);
+
+            // Attributes
+            void initAttributes(void);
+            bool setAttribute(const std::string &key, Parsing::Object value);
+            void rotation(void);
+
+            private:
+                Color _color;
+                double _radius;
+                double _rotation;
+                Math::Axis _axis;
+                Math::Point3D _center;
+                std::string _material;
+                std::string _texture;
+                AttributesManager _setter;
+    };
+
+    // Functions
+    std::ostream &operator<<(std::ostream &os, const RayTracer::Cone &cone);
+}

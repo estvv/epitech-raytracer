@@ -1,5 +1,13 @@
+# Binary
 raytracer
-build
-*.o
-vgcore.*
+
+# Folders
 .vscode
+build
+
+# Objects
+vgcore.*
+*.o
+*.so
+*.a
+*.ppm
