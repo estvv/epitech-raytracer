@@ -62,8 +62,14 @@ RayTracer::SceneBuilder &RayTracer::SceneBuilder::addAntialiasingN(double antial
     return *this;
 }
 
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addAmbientOcclusion(double ambientOcclusion)
+{
+    this->_ambientOcclusion = ambientOcclusion;
+    return *this;
+}
+
 // Builder
 std::shared_ptr<RayTracer::Scene> RayTracer::SceneBuilder::build(void)
 {
-    return std::make_shared<RayTracer::Scene>(this->_camera, this->_primitives, this->_lights, this->_materials, this->_textures, this->_ambient, this->_depth, this->_backgroundColor, this->_antialiasingN);
+    return std::make_shared<RayTracer::Scene>(this->_camera, this->_primitives, this->_lights, this->_materials, this->_textures, this->_ambient, this->_depth, this->_backgroundColor, this->_antialiasingN, this->_ambientOcclusion);
 }

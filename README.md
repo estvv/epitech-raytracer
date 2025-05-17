@@ -21,9 +21,11 @@
 - [ ] Translation
 
 ### Light:
+- [x] Point light
 - [x] Directional light
 - [x] Ambient light
 ![](./documentation/img/high_ambient.png "High ambient")
+![](./documentation/img/directional_light.png "Directional light")
 ![](./documentation/img/low_ambient.png "Low ambient")
 
 
@@ -77,10 +79,11 @@
 - [x] Multiple points lights
 - [x] Colored light
 - [x] Phong
-- [ ] Ambient Occlusion
+- [x] Ambient Occlusion
 ![](./documentation/img/multiple_directional_lights.png "Multiple directional lights")
 ![](./documentation/img/multiple_point_lights.png "Multiple point lights")
 ![](./documentation/img/basic_colored_light.png "Colored light")
+![](./documentation/img/ambient_occlusion.png "Ambient Occlusion")
 
 ### Material:
 - [x] Transparency

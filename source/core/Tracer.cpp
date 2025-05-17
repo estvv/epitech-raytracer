@@ -98,7 +98,7 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
                 }
             }
         }
-        double aoFactor = this->computeAmbientOcclusion(hitPoint, normal, closestPrim, inShadow, 16); // 16 is the number of rays to recast on each hit (a changer par un param de cfg)
+        double aoFactor = this->computeAmbientOcclusion(hitPoint, normal, closestPrim, inShadow, 16); // 16 is the number of rays to recast on each hit
 
         Color primColor;
         if (closestPrim->getTexture() == "NONE") {
@@ -151,17 +151,16 @@ RayTracer::Color RayTracer::Tracer::getSkyColor(const Ray &ray) const
 
 double RayTracer::Tracer::computeAmbientOcclusion(const Math::Point3D &point, const Math::Vector3D &normal, const std::shared_ptr<IPrimitives> &selfPrim, bool inShadow, int nRays) const
 {
-    const double maxDistance = 1.0;
-    const double falloffStrength = 6.0;  //the higher it is, the sharper the falloff
+    double falloffStrength = this->_scene->getAmbientOcclusion(); //the higher it is, the sharper the falloff
     double occlusion = 0.0;
 
-    if (!inShadow)
+    if (!inShadow || falloffStrength <= 0.0)
         return 1.0;
 
     for (int i = 0; i < nRays; i++) {
         Math::Vector3D dir = dir.randomHemisphereDirection(normal);
         Ray aoRay(point + normal * EPSILON, dir);
-        double minDist = maxDistance;
+        double minDist = 1.0;
         bool didHit = false;
 
         for (const auto &primitive : this->_scene->getPrimitives()) {
