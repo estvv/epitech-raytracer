@@ -36,7 +36,7 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
 
     for (auto &primitive : primitives) {
         if (!primitive)
-            continue;
+        continue;
 
         std::shared_ptr<IPrimitives> prim = primitive->getPrimitive();
         double hitDistance = prim->getHitDistance(ray);
@@ -48,7 +48,7 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
     }
 
     if (!closestPrim)
-        return Result(this->_scene->getBackgroundColor(), std::make_shared<Hit>(), false);
+    return Result(this->_scene->getBackgroundColor(), std::make_shared<Hit>(), false);
 
     Color finalColor(0, 0, 0);
     Math::Point3D hitPoint = ray.getOrigin() + ray.getDirection() * closestDistance;
@@ -60,12 +60,11 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
     } catch (const std::out_of_range &e) {
         throw RayTracer::Errors::ConfigError("Material not found: " + closestPrim->getMaterial());
     }
-
     Hit hit(closestDistance, hitPoint, normal, closestPrim, closestMaterial);
 
     for (auto &light : lights) {
         if (!light)
-            continue;
+        continue;
 
         auto lightObj = light->getLight();
         Math::Vector3D lightDir = lightObj->calculateDirection(hitPoint).normalized();
@@ -74,14 +73,14 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
         double lightDistance = INFINITY;
 
         if (lightObj->hasPosition())
-            lightDistance = lightObj->getDistance(hitPoint);
+        lightDistance = lightObj->getDistance(hitPoint);
         for (auto &primitive : primitives) {
             if (!primitive)
-                continue;
+            continue;
 
             auto prim = primitive->getPrimitive();
             if (prim == closestPrim)
-                continue;
+            continue;
 
             double hitDist = prim->getHitDistance(lightRay);
 
@@ -117,16 +116,30 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
             Result behind = this->trace(closestPrim, transparentRay, depth + 1);
 
             if (behind.isHit())
-                finalColor += finalColor * (1 - closestMaterial->getTransparency()) + behind.getColor() * closestMaterial->getTransparency();
+            finalColor += finalColor * (1 - closestMaterial->getTransparency()) + behind.getColor() * closestMaterial->getTransparency();
             else
-                finalColor += this->getSkyColor(transparentRay);
+            finalColor += this->getSkyColor(transparentRay);
         }
 
         finalColor += closestMaterial->applyModels(shading, std::make_shared<Hit>(hit), *this, depth);
+        if (closestPrim->getTexture() != "NONE") {
+            finalColor = Color(
+                std::min(1.0, finalColor.getRed()),
+                std::min(1.0, finalColor.getGreen()),
+                std::min(1.0, finalColor.getBlue())
+            );
+        }
     }
 
-    return Result(finalColor, std::make_shared<Hit>(hit), true);
-
+    if (closestPrim->getTexture() != "NONE") {
+        Color scaledColor = Color(
+            std::clamp(finalColor.getRed() * 255.0, 0.0, 255.0),
+            std::clamp(finalColor.getGreen() * 255.0, 0.0, 255.0),
+            std::clamp(finalColor.getBlue() * 255.0, 0.0, 255.0)
+        );
+        return Result(scaledColor, std::make_shared<Hit>(hit), true);
+    } else
+        return Result(finalColor, std::make_shared<Hit>(hit), true);
 }
 
 RayTracer::Color RayTracer::Tracer::getSkyColor(const Ray &ray) const

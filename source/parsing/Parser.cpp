@@ -148,7 +148,6 @@ std::map<std::string, std::shared_ptr<RayTracer::Texture>> RayTracer::Parsing::P
             if (!texture->setAttribute(key, val))
                 throw RayTracer::Errors::PluginError("Can't set texture: " + key);
         }
-
         texture->display();
         textures.emplace(textureObj.get("name"), texture);
     }
