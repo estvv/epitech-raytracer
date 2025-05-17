@@ -99,6 +99,8 @@ RayTracer::Color RayTracer::Material::applyModels(const Shading &shading, const 
         return result;
     }
 
+    result *= shading.getAmbientOcclusion();
+
     for (auto &model : this->_models)
         result += model->getModel()->compute(shading);
 
@@ -145,6 +147,7 @@ RayTracer::Color RayTracer::Material::applyReflectivity(const Shading &shading, 
             newHit->getPrimitive()->getColor(),
             shading.getAmbient(),
             shading.getDepth(),
+            shading.getAmbientOcclusion(),
             false
         );
         rc = newHit->getMaterial()->applyModels(newShade, newHit, tracer, depth + 1);
@@ -204,6 +207,7 @@ RayTracer::Color RayTracer::Material::applyRefractivity(const Shading &shading, 
             newHit->getPrimitive()->getColor(),
             shading.getAmbient(),
             shading.getDepth(),
+            shading.getAmbientOcclusion(),
             false
         );
         rc = newHit->getMaterial()->applyModels(newShade, newHit, tracer, depth + 1);
@@ -235,6 +239,7 @@ RayTracer::Color RayTracer::Material::applyTransparency(const Shading &shading, 
             newHit->getPrimitive()->getColor(),
             shading.getAmbient(),
             shading.getDepth(),
+            shading.getAmbientOcclusion(),
             false
         );
         tc = newHit->getMaterial()->applyModels(newShade, newHit, tracer, depth + 1);

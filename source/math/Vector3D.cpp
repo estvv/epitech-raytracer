@@ -284,3 +284,21 @@ RayTracer::Math::Vector3D RayTracer::Math::Vector3D::inverted(void) const
 {
     return Vector3D(-this->_x, -this->_y, -this->_z);
 }
+
+RayTracer::Math::Vector3D RayTracer::Math::Vector3D::randomHemisphereDirection(const Vector3D &normal)
+{
+    double u = static_cast<double>(rand() / RAND_MAX);
+    double v = static_cast<double>(rand() / RAND_MAX);
+    double theta = acos(sqrt(1.0 - u));
+    double phi = 2.0 * M_PI * v;
+    double x = sin(theta) * cos(phi);
+    double y = sin(theta) * sin(phi);
+    double z = cos(theta);
+
+    RayTracer::Math::Vector3D dir(x, y, z);
+
+    if (dir.dot(normal) < 0)
+        dir = dir * -1;
+
+    return dir.normalized();
+}

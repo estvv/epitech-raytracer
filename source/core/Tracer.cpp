@@ -99,6 +99,7 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
                 }
             }
         }
+        double aoFactor = this->computeAmbientOcclusion(hitPoint, normal, closestPrim, inShadow, 16); // 16 is the number of rays to recast on each hit (a changer par un param de cfg)
 
         Color primColor;
         if (closestPrim->getTexture() == "NONE") {
@@ -108,7 +109,7 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
             primColor = textures[closestPrim->getTexture()]->getColorAtUV(u, v);
         }
 
-        Shading shading(hitPoint, normal, viewDir, lightDir, light->getLight()->getColor(), primColor, this->_scene->getAmbient(), this->_scene->getDepth(), inShadow);
+        Shading shading(hitPoint, normal, viewDir, lightDir, light->getLight()->getColor(), primColor, this->_scene->getAmbient(), this->_scene->getDepth(), inShadow, aoFactor);
 
         if (closestMaterial->getTransparency() > 0) {
             Ray transparentRay(hitPoint + normal * EPSILON, ray.getDirection());
@@ -133,4 +134,41 @@ RayTracer::Color RayTracer::Tracer::getSkyColor(const Ray &ray) const
     double t = 0.5 * (ray.getDirection().getY() + 1);
 
     return (Color(1, 1, 1) * (1 - t) + Color(0.5, 0.7, 1) * t) * 255;
+}
+
+double RayTracer::Tracer::computeAmbientOcclusion(const Math::Point3D &point, const Math::Vector3D &normal, const std::shared_ptr<IPrimitives> &selfPrim, bool inShadow, int nRays) const
+{
+    const double maxDistance = 1.0;
+    const double falloffStrength = 6.0;  //the higher it is, the sharper the falloff
+    double occlusion = 0.0;
+
+    if (!inShadow)
+        return 1.0;
+
+    for (int i = 0; i < nRays; i++) {
+        Math::Vector3D dir = dir.randomHemisphereDirection(normal);
+        Ray aoRay(point + normal * EPSILON, dir);
+        double minDist = maxDistance;
+        bool didHit = false;
+
+        for (const auto &primitive : this->_scene->getPrimitives()) {
+            if (!primitive)
+                continue;
+
+            auto prim = primitive->getPrimitive();
+            if (prim == selfPrim)
+                continue;
+
+            double dist = prim->getHitDistance(aoRay);
+            if (dist >= EPSILON && dist < minDist) {
+                minDist = dist;
+                didHit = true;
+            }
+        }
+
+        if (didHit)
+            occlusion += std::exp(-minDist * falloffStrength);
+    }
+
+    return 1.0 - (occlusion / nRays);
 }

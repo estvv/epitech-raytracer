@@ -17,7 +17,7 @@ namespace RayTracer
         public:
             // Constructors
             Shading();
-            Shading(const Math::Point3D &hit, const Math::Vector3D &normal, const Math::Vector3D &view, const Math::Vector3D &light, const Color &lightColor, const Color &baseColor, double ambient, double depth, bool shadow);
+            Shading(const Math::Point3D &hit, const Math::Vector3D &normal, const Math::Vector3D &view, const Math::Vector3D &light, const Color &lightColor, const Color &baseColor, double ambient, double depth, bool shadow, double ambientOcclusion);
 
             // Destructors
             ~Shading();
@@ -32,6 +32,7 @@ namespace RayTracer
             double getAmbient(void) const;
             double getDepth(void) const;
             bool isInShadow(void) const;
+            double getAmbientOcclusion(void) const;
 
         private:
             Math::Point3D _hitPoint;
@@ -43,5 +44,6 @@ namespace RayTracer
             double _ambient;
             double _depth;
             bool _inShadow;
+            double _ambientOcclusion;
     };
 };

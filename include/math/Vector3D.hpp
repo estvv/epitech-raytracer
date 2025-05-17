@@ -70,9 +70,10 @@ namespace RayTracer
                 double dot(const Vector3D &vector) const;
                 Vector3D normalized(void) const;
                 Vector3D cross(const Vector3D &other) const;
-                RayTracer::Math::Vector3D rotation(double angle, RayTracer::Math::Point3D &centroid, RayTracer::Math::Axis axis);
+                Vector3D rotation(double angle, RayTracer::Math::Point3D &centroid, RayTracer::Math::Axis axis);
                 Vector3D reflect(const Vector3D &normal) const;
                 Vector3D inverted(void) const;
+                Vector3D randomHemisphereDirection(const Vector3D &normal);
 
             private:
                 double _x;

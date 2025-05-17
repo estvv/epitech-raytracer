@@ -21,7 +21,7 @@ RayTracer::Shading::Shading()
     this->_inShadow = false;
 }
 
-RayTracer::Shading::Shading(const Math::Point3D &hit, const Math::Vector3D &normal, const Math::Vector3D &view, const Math::Vector3D &light, const Color &lightColor, const Color &baseColor, double ambient, double depth, bool shadow)
+RayTracer::Shading::Shading(const Math::Point3D &hit, const Math::Vector3D &normal, const Math::Vector3D &view, const Math::Vector3D &light, const Color &lightColor, const Color &baseColor, double ambient, double depth, bool shadow, double ambientOcclusion)
 {
     this->_hitPoint = hit;
     this->_normal = normal;
@@ -32,6 +32,7 @@ RayTracer::Shading::Shading(const Math::Point3D &hit, const Math::Vector3D &norm
     this->_ambient = ambient;
     this->_depth = depth;
     this->_inShadow = shadow;
+    this->_ambientOcclusion = ambientOcclusion;
 }
 
 // Destructors
@@ -83,4 +84,9 @@ double RayTracer::Shading::getDepth(void) const
 bool RayTracer::Shading::isInShadow(void) const
 {
     return this->_inShadow;
+}
+
+double RayTracer::Shading::getAmbientOcclusion(void) const
+{
+    return this->_ambientOcclusion;
 }
