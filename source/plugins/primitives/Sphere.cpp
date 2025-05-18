@@ -215,7 +215,7 @@ void RayTracer::Sphere::initAttributes(void)
     this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
 }
 
-void RayTracer::Sphere::rotation(void) {}
+RayTracer::Math::RotationMatrix RayTracer::Sphere::getMatrix(void) {return Math::RotationMatrix();}
 
 bool RayTracer::Sphere::setAttribute(const std::string &key, Parsing::Object value)
 {
