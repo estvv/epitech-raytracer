@@ -83,7 +83,8 @@
 ![](./documentation/img/multiple_directional_lights.png "Multiple directional lights")
 ![](./documentation/img/multiple_point_lights.png "Multiple point lights")
 ![](./documentation/img/basic_colored_light.png "Colored light")
-![](./documentation/img/ambient_occlusion.png "Ambient Occlusion")
+![](./documentation/img/ambient_occlusion2.png "Ambient Occlusion")
+![](./documentation/img/color_bleed.png "Color Bleed")
 
 ### Material:
 - [x] Transparency
