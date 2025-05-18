@@ -25,7 +25,7 @@ namespace RayTracer
         public:
             // Constructors
             Plane();
-            Plane(Color color, Math::Axis axis, Math::Point3D angle, double position, double scale, std::string material, std::string texture);
+            Plane(Color color, Math::Axis axis, double position, double scale, std::string material, std::string texture);
             Plane(const Plane &plane);
             Plane(Plane &&plane);
 
@@ -41,7 +41,6 @@ namespace RayTracer
 
             // Getters
             Color getColor(void) const;
-            Math::Point3D getAngle(void) const;
             Math::Axis getAxis(void) const;
             double getPosition(void) const;
             std::string getMaterial(void) const;
@@ -51,7 +50,7 @@ namespace RayTracer
             
             // Setters
             void setColor(const Color &color);
-            void setAngle(const Math::Point3D &point);
+            void setRotation(const Math::Vector3D rotation);
             void setAxis(const Math::Axis &axis);
             void setPosition(double position);
             void setMaterial(const std::string &material);
@@ -62,16 +61,16 @@ namespace RayTracer
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
             std::pair<double, double> getUV(Math::Point3D &point) const;
+            Math::RotationMatrix getMatrix(void);
 
             void display(void);
 
             // Attributes
             void initAttributes(void);
             bool setAttribute(const std::string &key, Parsing::Object value);
-            void rotation(void);
         private:
             Color _color;
-            Math::Point3D _angle;
+            Math::RotationMatrix _rotationMatrix;
             Math::Axis _axis;
             double _position;
             double _scale;

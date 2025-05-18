@@ -15,7 +15,7 @@ RayTracer::GUI::App::App(const std::shared_ptr<Scene> &scene, const std::string 
     this->_input = input;
     this->_output = output;
     this->_current = 0;
-    this->_window = std::make_shared<sf::RenderWindow>(sf::VideoMode::getDesktopMode(), "RayTracer", sf::Style::Default);
+    this->_window = std::make_shared<sf::RenderWindow>(sf::VideoMode::getDesktopMode(), "RayTracer", sf::Style::None);
     if (this->_input == "")
         this->_screens.push_back(std::make_shared<Menu>());
     else

@@ -20,6 +20,7 @@
 #include "Color.hpp"
 #include "AttributesManager.hpp"
 #include "Logger.hpp"
+#include "RotationMatrix.hpp"
 
 // Macros
 #define EPSILON 1e-4
@@ -31,7 +32,7 @@ namespace RayTracer
         public:
             // Constructors
             Pyramid();
-            Pyramid(Color color, Math::Point3D centroid, Math::Axis axis, double rotation, std::string material, std::string texture);
+            Pyramid(Color color, Math::Point3D centroid, Math::Axis axis, std::string material, std::string texture);
             Pyramid(const Pyramid &pyramid);
             Pyramid(Pyramid &&pyramid);
 
@@ -52,22 +53,22 @@ namespace RayTracer
             Math::Axis getAxis(void) const;
             std::string getMaterial(void) const;
             std::string getTexture(void) const;
-            double getRotation(void) const;
-            
+
             // Setters
             void setCentroid(Math::Point3D centroid);
             void setColor(Color color);
-            void setRotation(const double &angle);
+            void setRotation(const Math::Vector3D rotation);
             void setAxis(const Math::Axis &axis);
             void setMaterial(const std::string &material);
             void setTexture(const std::string &texture);
-            
+
             // Methods
+            double HitFace(const RayTracer::Ray &ray, Math::Point3D p1, Math::Point3D p2, Math::Point3D p3) const;
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
             std::pair<double, double> getUV(Math::Point3D &point) const;
+            Math::RotationMatrix getMatrix(void);
             void display(void);
-            void rotation(void);
 
             // Attributes
             void initAttributes(void);
@@ -83,6 +84,7 @@ namespace RayTracer
                 Math::Point3D _centroid;
                 mutable std::tuple<Math::Point3D, Math::Point3D, Math::Point3D> _lastFace;
                 double _rotation;
+                Math::RotationMatrix _rotationMatrix;
                 Math::Axis _axis;
                 std::string _material;
                 std::string _texture;
