@@ -11,7 +11,7 @@
 #include "Ray.hpp"
 #include "Color.hpp"
 #include "Object.hpp"
-
+#include "RotationMatrix.hpp"
 namespace RayTracer
 {
     class IPrimitives
@@ -30,7 +30,6 @@ namespace RayTracer
             virtual Math::Vector3D normalAt(const Math::Point3D &point) const = 0;
             virtual double getHitDistance(const Ray &ray) const = 0;
             virtual std::pair<double, double> getUV(Math::Point3D &point) const = 0;
-            virtual void rotation(void) = 0;
             virtual void display(void) = 0;
 
             // Attributes

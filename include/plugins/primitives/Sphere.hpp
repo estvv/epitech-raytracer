@@ -62,12 +62,12 @@ namespace RayTracer
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
             std::pair<double, double> getUV(Math::Point3D &point) const;
+            Math::RotationMatrix getMatrix(void);
             void display(void);
 
             // Attributes
             void initAttributes(void);
             bool setAttribute(const std::string &key, Parsing::Object value);
-            void rotation(void);
 
             private:
                 Color _color;

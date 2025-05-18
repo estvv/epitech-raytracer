@@ -35,15 +35,14 @@ RayTracer::Triangle::Triangle()
     this->_normal = RayTracer::Math::Vector3D();
     this->_axis = RayTracer::Math::NONE;
     this->_centroid = RayTracer::Math::Point3D();
-    this->_position = 0;
-    this->_angle = 0.0;
+    this->_position = RayTracer::Math::Vector3D();
     this->_material = "";
     this->_texture = "";
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Triangle::Triangle(Color color, RayTracer::Math::Axis axis, Math::Point3D a, Math::Point3D b, Math::Point3D c, Math::Vector3D normal, Math::Point3D centroid, double position, double angle, std::string material, std::string texture)
+RayTracer::Triangle::Triangle(Color color, RayTracer::Math::Axis axis, Math::Point3D a, Math::Point3D b, Math::Point3D c, Math::Vector3D normal, Math::Point3D centroid, Math::Vector3D position, Math::Vector3D rotation, std::string material, std::string texture)
 {
     this->_color = color;
     this->_a = a;
@@ -53,7 +52,7 @@ RayTracer::Triangle::Triangle(Color color, RayTracer::Math::Axis axis, Math::Poi
     this->_axis = axis;
     this->_position = position;
     this->_centroid = centroid;
-    this->_angle = angle;
+    this->_rotationMatrix = Math::RotationMatrix(rotation);
     this->_material = material;
     this->_texture = texture;
     this->initAttributes();
@@ -70,7 +69,6 @@ RayTracer::Triangle::Triangle(const Triangle &triangle)
     this->setAxis(triangle.getAxis());
     this->setPosition(triangle.getPosition());
     this->setCentroid(triangle.getCentroid());
-    this->setRotation(triangle.getRotation());
     this->setMaterial(triangle.getMaterial());
     this->setTexture(triangle.getTexture());
 }
@@ -85,7 +83,6 @@ RayTracer::Triangle::Triangle(Triangle &&triangle)
     this->setAxis(triangle.getAxis());
     this->setPosition(triangle.getPosition());
     this->setCentroid(triangle.getCentroid());
-    this->setRotation(triangle.getRotation());
     this->setMaterial(triangle.getMaterial());
     this->setTexture(triangle.getTexture());
 }
@@ -106,7 +103,6 @@ RayTracer::Triangle &RayTracer::Triangle::operator=(const Triangle &triangle)
     this->setAxis(triangle.getAxis());
     this->setPosition(triangle.getPosition());
     this->setCentroid(triangle.getCentroid());
-    this->setRotation(triangle.getRotation());
     this->setMaterial(triangle.getMaterial());
     this->setTexture(triangle.getTexture());
     return *this;
@@ -122,7 +118,6 @@ RayTracer::Triangle &RayTracer::Triangle::operator=(Triangle &&triangle)
     this->setAxis(triangle.getAxis());
     this->setPosition(triangle.getPosition());
     this->setCentroid(triangle.getCentroid());
-    this->setRotation(triangle.getRotation());
     this->setMaterial(triangle.getMaterial());
     this->setTexture(triangle.getTexture());
     return *this;
@@ -130,12 +125,12 @@ RayTracer::Triangle &RayTracer::Triangle::operator=(Triangle &&triangle)
 
 bool RayTracer::Triangle::operator==(const Triangle &obj) const
 {
-    return this->getRotation() == obj.getRotation() && this->getAxis() == obj.getAxis() && this->getColor() == obj.getColor() && this->getMaterial() == obj.getMaterial() && this->getCentroid() == obj.getCentroid() && this->getTexture() == obj.getTexture();
+    return this->getAxis() == obj.getAxis() && this->getColor() == obj.getColor() && this->getMaterial() == obj.getMaterial() && this->getCentroid() == obj.getCentroid() && this->getTexture() == obj.getTexture();
 }
 
 bool RayTracer::Triangle::operator!=(const Triangle &obj) const
 {
-    return this->getRotation() != obj.getRotation() || this->getAxis() != obj.getAxis() || this->getColor() != obj.getColor() || this->getMaterial() != obj.getMaterial() || this->getCentroid() != obj.getCentroid() || this->getTexture() != obj.getTexture();
+    return this->getAxis() != obj.getAxis() || this->getColor() != obj.getColor() || this->getMaterial() != obj.getMaterial() || this->getCentroid() != obj.getCentroid() || this->getTexture() != obj.getTexture();
 }
 
 // Getters
@@ -174,14 +169,9 @@ RayTracer::Math::Axis RayTracer::Triangle::getAxis(void) const
     return this->_axis;
 }
 
-double RayTracer::Triangle::getPosition(void) const
+RayTracer::Math::Vector3D RayTracer::Triangle::getPosition(void) const
 {
     return this->_position;
-}
-
-double RayTracer::Triangle::getRotation(void) const
-{
-    return this->_angle;
 }
 
 std::string RayTracer::Triangle::getType(void) const
@@ -207,17 +197,18 @@ void RayTracer::Triangle::setColor(const RayTracer::Color &color)
 
 void RayTracer::Triangle::setA(const RayTracer::Math::Point3D &a)
 {
-    this->_a = a;
+    this->_a = a +  this->_position;
+
 }
 
 void RayTracer::Triangle::setB(const RayTracer::Math::Point3D &b)
 {
-    this->_b = b;
+    this->_b = b +  this->_position;
 }
 
 void RayTracer::Triangle::setC(const RayTracer::Math::Point3D &c)
 {
-    this->_c = c;
+    this->_c = c +  this->_position;
 }
 
 void RayTracer::Triangle::setNormal(const RayTracer::Math::Vector3D &normal)
@@ -227,7 +218,7 @@ void RayTracer::Triangle::setNormal(const RayTracer::Math::Vector3D &normal)
 
 void RayTracer::Triangle::setCentroid(const RayTracer::Math::Point3D &centroid)
 {
-    this->_centroid = centroid;
+    this->_centroid = centroid + this->_position;
 }
 
 void RayTracer::Triangle::setAxis(const RayTracer::Math::Axis &axis)
@@ -235,14 +226,29 @@ void RayTracer::Triangle::setAxis(const RayTracer::Math::Axis &axis)
     this->_axis = axis;
 }
 
-void RayTracer::Triangle::setPosition(const double &position)
+void RayTracer::Triangle::setPosition(const Math::Vector3D &position)
 {
     this->_position = position;
+    this->_a = this->_a +  position;
+    this->_b = this->_b + position;
+    this->_c = this->_c + position;
+    this->_centroid = this->_centroid + position;
 }
 
-void RayTracer::Triangle::setRotation(const double &angle)
+void RayTracer::Triangle::setRotation(const Math::Vector3D rotation)
 {
-    this->_angle = angle;
+    this->_rotationMatrix = Math::RotationMatrix(rotation);
+
+    auto localize = [&](Math::Point3D &p) {
+        Math::Vector3D rel = p - this->_centroid;
+        rel = this->_rotationMatrix.applyMatrix(rel);
+        p = this->_centroid + rel;
+    };
+
+    localize(this->_a);
+    localize(this->_b);
+    localize(this->_c);
+
 }
 
 void RayTracer::Triangle::setMaterial(const std::string &material)
@@ -264,24 +270,28 @@ RayTracer::Math::Vector3D RayTracer::Triangle::normalAt(const RayTracer::Math::P
 double RayTracer::Triangle::getHitDistance(const RayTracer::Ray &ray) const
 {
     // Compute triangle edges
+    RayTracer::Math::Point3D origin = this->_centroid + this->_rotationMatrix.applyInvertedMatrix(ray.getOrigin() - this->_centroid);
+    RayTracer::Math::Vector3D direction = this->_rotationMatrix.applyInvertedMatrix(ray.getDirection());
+    RayTracer::Ray localRay(origin, direction);
+
     Math::Vector3D edge1 = this->getB() - this->getA();
     Math::Vector3D edge2 = this->getC() - this->getA();
 
     // Begin Möller–Trumbore algorithm
-    Math::Vector3D h = ray.getDirection().cross(edge2);
+    Math::Vector3D h = localRay.getDirection().cross(edge2);
     double det = edge1.dot(h);
 
     if (std::fabs(det) < 1e-6)
         return INFINITY;
 
     double invDet = 1.0 / det;
-    Math::Vector3D s = ray.getOrigin() - this->getA();
+    Math::Vector3D s = localRay.getOrigin() - this->getA();
     double u = s.dot(h) * invDet;
     if (u < 0.0 || u > 1.0)
         return INFINITY;
 
     Math::Vector3D q = s.cross(edge1);
-    double v = ray.getDirection().dot(q) * invDet;
+    double v = localRay.getDirection().dot(q) * invDet;
     if (v < 0.0 || (u + v) > 1.0)
         return INFINITY;
 
@@ -290,14 +300,6 @@ double RayTracer::Triangle::getHitDistance(const RayTracer::Ray &ray) const
         return INFINITY;
 
     return t;
-}
-
-void RayTracer::Triangle::rotation(void)
-{
-    this->setA(this->getA().rotation(this->_angle, this->_centroid, this->_axis));
-    this->setB(this->getB().rotation(this->_angle, this->_centroid, this->_axis));
-    this->setC(this->getC().rotation(this->_angle, this->_centroid, this->_axis));
-    this->getNormal().rotation(this->_angle, this->_centroid, this->_axis);
 }
 
 void RayTracer::Triangle::display(void)
@@ -309,7 +311,7 @@ std::pair<double, double> RayTracer::Triangle::getUV(Math::Point3D &point) const
 {
     Math::Vector3D v0 = this->getB() - this->getA();
     Math::Vector3D v1 = this->getC() - this->getA();
-    Math::Vector3D v2 = point - this->getA();
+    Math::Vector3D v2 = this->_rotationMatrix.applyInvertedMatrix(point) - this->getA();
 
     double d00 = v0.dot(v0);
     double d01 = v0.dot(v1);
@@ -334,14 +336,13 @@ void RayTracer::Triangle::initAttributes(void)
 {
     this->_setter.registerAttribute("color", [&](Parsing::Object value) {this->setColor(static_cast<Color>(value));});
     this->_setter.registerAttribute("axis", [&](Parsing::Object value) {this->setAxis(static_cast<Math::Axis>(value));});
-    this->_setter.registerAttribute("position", [&](Parsing::Object value) {this->setPosition(static_cast<double>(value));});
+    this->_setter.registerAttribute("position", [&](Parsing::Object value) {this->setPosition(static_cast<Math::Vector3D>(value));});
     this->_setter.registerAttribute("positionA", [&](Parsing::Object value) {this->setA(static_cast<Math::Point3D>(value));});
     this->_setter.registerAttribute("positionB", [&](Parsing::Object value) {this->setB(static_cast<Math::Point3D>(value));});
     this->_setter.registerAttribute("positionC", [&](Parsing::Object value) {this->setC(static_cast<Math::Point3D>(value));});
     this->_setter.registerAttribute("normal", [&](Parsing::Object value) {this->setNormal(static_cast<Math::Vector3D>(value));});
-    this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<double>(value));});
+    this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<Math::Vector3D>(value));});
     this->_setter.registerAttribute("centroid", [&](Parsing::Object value) {this->setCentroid(static_cast<Math::Point3D>(value));});
-    this->_setter.registerAttribute("angle", [&](Parsing::Object value) {this->setRotation(static_cast<double>(value));});
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
     this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
 }

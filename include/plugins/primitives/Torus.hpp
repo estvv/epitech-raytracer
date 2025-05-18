@@ -64,7 +64,7 @@ namespace RayTracer
             void setAxis(Math::Axis axis);
             void setMaterial(const std::string &material);
             void setTexture(const std::string &texture);
-            
+            void setRotation(const Math::Vector3D rotation);
             
             // Methods
             Math::Vector3D normalAt(const Math::Point3D &point) const;
@@ -81,6 +81,7 @@ namespace RayTracer
             Color _color;
             double _centerRadius;
             double _externRadius;
+            Math::RotationMatrix _rotationMatrix;
             Math::Point3D _center;
             Math::Axis _axis;
             std::string _material;
