@@ -28,7 +28,7 @@ namespace RayTracer
     {
         public:
             // Constructors
-            Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_ptr<Primitive>> primitives, std::vector<std::shared_ptr<Light>> lights, std::map<std::string, std::shared_ptr<Material>> material, std::map<std::string, std::shared_ptr<Texture>> texture, double ambient, double diffuse, const Color &backgroundColor, double antialiasingN, double ambientOcclusion);
+            Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_ptr<Primitive>> primitives, std::vector<std::shared_ptr<Light>> lights, std::map<std::string, std::shared_ptr<Material>> material, std::map<std::string, std::shared_ptr<Texture>> texture, double ambient, double diffuse, const Color &backgroundColor, double antialiasingN, double ambientOcclusion, double colorBleedStrength, double shadingDetail);
             Scene(const Scene &scene);
             Scene(Scene &&scene);
 
@@ -50,12 +50,16 @@ namespace RayTracer
             const Color &getBackgroundColor(void) const;
             double getAntialiasingN(void) const;
             double getAmbientOcclusion(void) const;
+            double getColorBleedStrength(void) const;
+            double getShadingDetail(void) const;
 
         private:
             double _ambient;
             double _depth;
             double _antialiasingN;
             double _ambientOcclusion;
+            double _colorBleedStrength;
+            double _shadingDetail;
             std::shared_ptr<Camera> _camera;
             std::vector<std::shared_ptr<Light>> _lights;
             std::vector<std::shared_ptr<Primitive>> _primitives;

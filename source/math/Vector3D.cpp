@@ -287,18 +287,24 @@ RayTracer::Math::Vector3D RayTracer::Math::Vector3D::inverted(void) const
 
 RayTracer::Math::Vector3D RayTracer::Math::Vector3D::randomHemisphereDirection(const Vector3D &normal)
 {
-    double u = static_cast<double>(rand() / RAND_MAX);
-    double v = static_cast<double>(rand() / RAND_MAX);
-    double theta = acos(sqrt(1.0 - u));
+    Vector3D tangent;
+    double u = static_cast<double>(rand()) / RAND_MAX;
+    double v = static_cast<double>(rand()) / RAND_MAX;
+
+    double r = std::sqrt(1.0 - u * u);
     double phi = 2.0 * M_PI * v;
-    double x = sin(theta) * cos(phi);
-    double y = sin(theta) * sin(phi);
-    double z = cos(theta);
 
-    RayTracer::Math::Vector3D dir(x, y, z);
+    double x = r * std::cos(phi);
+    double y = r * std::sin(phi);
+    double z = u;
 
-    if (dir.dot(normal) < 0)
-        dir = dir * -1;
+    if (std::fabs(normal.getX()) > std::abs(normal.getZ()))
+        tangent = Vector3D(-normal.getY(), normal.getX(), 0).normalized();
+    else
+        tangent = Vector3D(0, -normal.getZ(), normal.getY()).normalized();
 
-    return dir.normalized();
+    Vector3D bitangent = normal.cross(tangent).normalized();
+    Vector3D worldDir = tangent * x + bitangent * y + normal * z;
+
+    return worldDir.normalized();
 }

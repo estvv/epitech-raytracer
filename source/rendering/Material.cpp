@@ -99,7 +99,7 @@ RayTracer::Color RayTracer::Material::applyModels(const Shading &shading, const 
         return result;
     }
 
-    result *= shading.getAmbientOcclusion();
+    result *= tracer.computeAmbientOcclusion(shading.getHitPoint(), shading.getNormal(), shading.getSelfPrim());
 
     for (auto &model : this->_models)
         result += model->getModel()->compute(shading);
@@ -113,6 +113,7 @@ RayTracer::Color RayTracer::Material::applyModels(const Shading &shading, const 
     if (this->_transparency > 0)
         result = applyTransparency(shading, hit, tracer, result, depth);
 
+    result += tracer.computeColorBleed(shading.getHitPoint(), shading.getNormal(), shading.getSelfPrim());
     return result;
 }
 
@@ -147,8 +148,8 @@ RayTracer::Color RayTracer::Material::applyReflectivity(const Shading &shading, 
             newHit->getPrimitive()->getColor(),
             shading.getAmbient(),
             shading.getDepth(),
-            shading.getAmbientOcclusion(),
-            false
+            false,
+            shading.getSelfPrim()
         );
         rc = newHit->getMaterial()->applyModels(newShade, newHit, tracer, depth + 1);
     } else {
@@ -207,8 +208,8 @@ RayTracer::Color RayTracer::Material::applyRefractivity(const Shading &shading, 
             newHit->getPrimitive()->getColor(),
             shading.getAmbient(),
             shading.getDepth(),
-            shading.getAmbientOcclusion(),
-            false
+            false,
+            shading.getSelfPrim()
         );
         rc = newHit->getMaterial()->applyModels(newShade, newHit, tracer, depth + 1);
     } else {
@@ -239,8 +240,8 @@ RayTracer::Color RayTracer::Material::applyTransparency(const Shading &shading, 
             newHit->getPrimitive()->getColor(),
             shading.getAmbient(),
             shading.getDepth(),
-            shading.getAmbientOcclusion(),
-            false
+            false,
+            shading.getSelfPrim()
         );
         tc = newHit->getMaterial()->applyModels(newShade, newHit, tracer, depth + 1);
     } else {

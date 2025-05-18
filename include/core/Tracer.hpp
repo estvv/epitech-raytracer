@@ -38,7 +38,8 @@ namespace RayTracer
             // Methods
             Result trace(const std::shared_ptr<IPrimitives> &hitPrim, const Ray &ray, int depth) const;
             Color getSkyColor(const Ray &ray) const;
-            double computeAmbientOcclusion(const Math::Point3D &point, const Math::Vector3D &normal, const std::shared_ptr<IPrimitives> &selfPrim, bool inShadow, int nRays) const;
+            double computeAmbientOcclusion(const Math::Point3D &hitPoint, const Math::Vector3D &normal, const std::shared_ptr<IPrimitives> &selfPrim) const;
+            Color computeColorBleed(const Math::Point3D &hitPoint, const Math::Vector3D &normal, const std::shared_ptr<IPrimitives> &selfPrim) const;
 
         private:
             std::shared_ptr<Scene> _scene;

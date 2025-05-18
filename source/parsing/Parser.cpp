@@ -154,7 +154,6 @@ std::map<std::string, std::shared_ptr<RayTracer::Texture>> RayTracer::Parsing::P
     return textures;
 }
 
-
 std::shared_ptr<RayTracer::Scene> RayTracer::Parsing::Parser::createScene(void)
 {
     Object sceneConfig = this->_root.get("scene");
@@ -170,5 +169,7 @@ std::shared_ptr<RayTracer::Scene> RayTracer::Parsing::Parser::createScene(void)
             .addBackgroundColor(sceneConfig.get("color").asColor())
             .addAntialiasingN(sceneConfig.get("antialiasingN"))
             .addAmbientOcclusion(sceneConfig.get("ambientOcclusion"))
+            .addColorBleedStrength(sceneConfig.get("colorBleedStrength"))
+            .addShadingDetail(sceneConfig.get("shadingDetail"))
             .build();
 }

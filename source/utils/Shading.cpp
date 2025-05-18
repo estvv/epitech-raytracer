@@ -5,6 +5,7 @@
 ** Shading
 */
 
+#include <memory>
 #include "Shading.hpp"
 
 // Constructors
@@ -19,9 +20,10 @@ RayTracer::Shading::Shading()
     this->_ambient = 0;
     this->_depth = 0;
     this->_inShadow = false;
+    this->_selfPrim = nullptr;
 }
 
-RayTracer::Shading::Shading(const Math::Point3D &hit, const Math::Vector3D &normal, const Math::Vector3D &view, const Math::Vector3D &light, const Color &lightColor, const Color &baseColor, double ambient, double depth, bool shadow, double ambientOcclusion)
+RayTracer::Shading::Shading(const Math::Point3D &hit, const Math::Vector3D &normal, const Math::Vector3D &view, const Math::Vector3D &light, const Color &lightColor, const Color &baseColor, double ambient, double depth, bool shadow, /* double ambientOcclusion, */ const std::shared_ptr<IPrimitives> &selfPrim)
 {
     this->_hitPoint = hit;
     this->_normal = normal;
@@ -32,7 +34,7 @@ RayTracer::Shading::Shading(const Math::Point3D &hit, const Math::Vector3D &norm
     this->_ambient = ambient;
     this->_depth = depth;
     this->_inShadow = shadow;
-    this->_ambientOcclusion = ambientOcclusion;
+    this->_selfPrim = selfPrim;
 }
 
 // Destructors
@@ -86,7 +88,7 @@ bool RayTracer::Shading::isInShadow(void) const
     return this->_inShadow;
 }
 
-double RayTracer::Shading::getAmbientOcclusion(void) const
+const std::shared_ptr<RayTracer::IPrimitives> &RayTracer::Shading::getSelfPrim(void) const
 {
-    return this->_ambientOcclusion;
+    return this->_selfPrim;
 }

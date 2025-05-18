@@ -9,7 +9,7 @@
 #include "Scene.hpp"
 
 // Constructors
-RayTracer::Scene::Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_ptr<Primitive>> primitives, std::vector<std::shared_ptr<Light>> lights, std::map<std::string, std::shared_ptr<Material>> materials, std::map<std::string, std::shared_ptr<Texture>> textures, double ambient, double depth, const Color &backgroundColor, double antialiasingN, double ambientOcclusion)
+RayTracer::Scene::Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_ptr<Primitive>> primitives, std::vector<std::shared_ptr<Light>> lights, std::map<std::string, std::shared_ptr<Material>> materials, std::map<std::string, std::shared_ptr<Texture>> textures, double ambient, double depth, const Color &backgroundColor, double antialiasingN, double ambientOcclusion, double colorBleedStrength, double shadingDetail)
 {
     this->_camera = camera;
     this->_primitives = primitives;
@@ -21,6 +21,9 @@ RayTracer::Scene::Scene(std::shared_ptr<Camera> camera, std::vector<std::shared_
     this->_backgroundColor = backgroundColor;
     this->_antialiasingN = antialiasingN;
     this->_ambientOcclusion = ambientOcclusion;
+    this->_colorBleedStrength = colorBleedStrength;
+    this->_shadingDetail = shadingDetail;
+
 }
 
 RayTracer::Scene::Scene(const Scene &scene)
@@ -35,6 +38,8 @@ RayTracer::Scene::Scene(const Scene &scene)
     this->_backgroundColor = scene._backgroundColor;
     this->_antialiasingN = scene._antialiasingN;
     this->_ambientOcclusion = scene._ambientOcclusion;
+    this->_colorBleedStrength = scene._colorBleedStrength;
+    this->_shadingDetail = scene._shadingDetail;
 }
 
 RayTracer::Scene::Scene(Scene &&scene)
@@ -49,6 +54,8 @@ RayTracer::Scene::Scene(Scene &&scene)
     this->_backgroundColor = scene._backgroundColor;
     this->_antialiasingN = scene._antialiasingN;
     this->_ambientOcclusion = scene._ambientOcclusion;
+    this->_colorBleedStrength = scene._colorBleedStrength;
+    this->_shadingDetail = scene._shadingDetail;
 }
 
 // Destructors
@@ -69,6 +76,8 @@ RayTracer::Scene &RayTracer::Scene::operator=(const RayTracer::Scene &scene)
     this->_backgroundColor = scene._backgroundColor;
     this->_antialiasingN = scene._antialiasingN;
     this->_ambientOcclusion = scene._ambientOcclusion;
+    this->_colorBleedStrength = scene._colorBleedStrength;
+    this->_shadingDetail = scene._shadingDetail;
     return *this;
 }
 
@@ -84,6 +93,8 @@ RayTracer::Scene &RayTracer::Scene::operator=(RayTracer::Scene &&scene)
     this->_backgroundColor = scene._backgroundColor;
     this->_antialiasingN = scene._antialiasingN;
     this->_ambientOcclusion = scene._ambientOcclusion;
+    this->_colorBleedStrength = scene._colorBleedStrength;
+    this->_shadingDetail = scene._shadingDetail;
     return *this;
 }
 
@@ -136,4 +147,14 @@ double RayTracer::Scene::getAntialiasingN(void) const
 double RayTracer::Scene::getAmbientOcclusion(void) const
 {
     return this->_ambientOcclusion;
+}
+
+double RayTracer::Scene::getColorBleedStrength(void) const
+{
+    return this->_colorBleedStrength;
+}
+
+double RayTracer::Scene::getShadingDetail(void) const
+{
+    return this->_shadingDetail;
 }

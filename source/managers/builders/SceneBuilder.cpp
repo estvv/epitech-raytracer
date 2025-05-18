@@ -68,8 +68,20 @@ RayTracer::SceneBuilder &RayTracer::SceneBuilder::addAmbientOcclusion(double amb
     return *this;
 }
 
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addColorBleedStrength(double colorBleedStrength)
+{
+    this->_colorBleedStrength = colorBleedStrength;
+    return *this;
+}
+
+RayTracer::SceneBuilder &RayTracer::SceneBuilder::addShadingDetail(double shadingDetail)
+{
+    this->_shadingDetail = shadingDetail;
+    return *this;
+}
+
 // Builder
 std::shared_ptr<RayTracer::Scene> RayTracer::SceneBuilder::build(void)
 {
-    return std::make_shared<RayTracer::Scene>(this->_camera, this->_primitives, this->_lights, this->_materials, this->_textures, this->_ambient, this->_depth, this->_backgroundColor, this->_antialiasingN, this->_ambientOcclusion);
+    return std::make_shared<RayTracer::Scene>(this->_camera, this->_primitives, this->_lights, this->_materials, this->_textures, this->_ambient, this->_depth, this->_backgroundColor, this->_antialiasingN, this->_ambientOcclusion, this->_colorBleedStrength, this->_shadingDetail);
 }
