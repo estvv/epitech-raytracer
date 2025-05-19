@@ -18,7 +18,6 @@ int RayTracer::GUI::Rendering::run(const std::shared_ptr<sf::RenderWindow> &wind
 {
     RayTracer::Render renderer(this->_output);
 
-    renderer.attach(std::make_shared<ProgressObserver>());
     window->setFramerateLimit(1);
     if (scene == nullptr) {
         try {

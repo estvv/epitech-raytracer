@@ -7,6 +7,7 @@
 
 #include "AMatrix4D.hpp"
 
+// Functions
 std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Math::AMatrix4D &matrix4D)
 {
     std::array<RayTracer::Math::Vector4D, 4> matrix = matrix4D.getMatrix();
@@ -20,6 +21,7 @@ std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Math::AMa
     return os;
 }
 
+// Constructors
 RayTracer::Math::AMatrix4D::AMatrix4D()
 {
     for (int i = 0; i != 4; i++) {
@@ -36,22 +38,18 @@ RayTracer::Math::AMatrix4D::AMatrix4D(Vector4D v0, Vector4D v1, Vector4D v2, Vec
     this->_matrix[3] = v3;
 }
 
-
-RayTracer::Math::AMatrix4D::~AMatrix4D() {}
-
-RayTracer::Math::Vector3D &RayTracer::Math::AMatrix4D::applyInvertedMatrix(const RayTracer::Math::Vector3D &vector) const
+// Destructors
+RayTracer::Math::AMatrix4D::~AMatrix4D()
 {
-    Math::Vector3D *result = new Vector3D(vector);
-    return *result;
 }
 
-RayTracer::Math::Point3D &RayTracer::Math::AMatrix4D::applyInvertedMatrix(const RayTracer::Math::Point3D &point) const
+// Getters
+const std::array<RayTracer::Math::Vector4D, 4> &RayTracer::Math::AMatrix4D::getMatrix(void) const
 {
-    Math::Point3D *result = new Point3D(point);
-    return *result;
-
+    return this->_matrix;
 }
 
+// Operators
 RayTracer::Math::AMatrix4D RayTracer::Math::AMatrix4D::operator*(const RayTracer::Math::AMatrix4D &other) const
 {
     AMatrix4D result;
@@ -70,19 +68,23 @@ RayTracer::Math::AMatrix4D RayTracer::Math::AMatrix4D::operator*(const RayTracer
     return result;
 }
 
-const std::array<RayTracer::Math::Vector4D, 4> &RayTracer::Math::AMatrix4D::getMatrix(void) const
+// Methods
+RayTracer::Math::Vector3D RayTracer::Math::AMatrix4D::applyInvertedMatrix(const RayTracer::Math::Vector3D &vector) const
 {
-    return this->_matrix;
+    return Vector3D(vector);
 }
 
-RayTracer::Math::Vector3D &RayTracer::Math::AMatrix4D::applyMatrix(const RayTracer::Math::Vector3D &vector) const
+RayTracer::Math::Point3D RayTracer::Math::AMatrix4D::applyInvertedMatrix(const RayTracer::Math::Point3D &point) const
 {
-    Math::Vector3D *result = new Vector3D(vector);
-    return *result;
+    return Point3D(point);
 }
 
-RayTracer::Math::Point3D &RayTracer::Math::AMatrix4D::applyMatrix(const RayTracer::Math::Point3D &point) const
+RayTracer::Math::Vector3D RayTracer::Math::AMatrix4D::applyMatrix(const RayTracer::Math::Vector3D &vector) const
 {
-    Math::Point3D *result = new Point3D(point);
-    return *result;
+    return vector;
+}
+
+RayTracer::Math::Point3D RayTracer::Math::AMatrix4D::applyMatrix(const RayTracer::Math::Point3D &point) const
+{
+    return point;
 }

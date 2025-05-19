@@ -48,7 +48,7 @@ RayTracer::TextureBuilder &RayTracer::TextureBuilder::addHeight(double height)
 std::shared_ptr<RayTracer::Texture> RayTracer::TextureBuilder::build(void)
 {
     if (this->_type.compare("png") == 0)
-        return std::make_shared<PNGTexture>(this->_filePath);
+        return std::make_shared<PNGTexture>();
     else
         return std::make_shared<ChessBoardTexture>(this->_a, this->_b, this->_width, this->_height);
 }

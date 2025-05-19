@@ -24,10 +24,15 @@
 #include "Root.hpp"
 #include "Object.hpp"
 
+// Factories
+#include "APluginFactory.hpp"
+#include "PrimitiveFactory.hpp"
+#include "LightFactory.hpp"
+#include "ModelFactory.hpp"
+
 // Builders
 #include "SceneBuilder.hpp"
 #include "CameraBuilder.hpp"
-#include "PluginsManager.hpp"
 #include "MaterialBuilder.hpp"
 #include "TextureBuilder.hpp"
 

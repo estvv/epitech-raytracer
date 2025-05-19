@@ -14,7 +14,6 @@
 
 // Headers
 #include "Camera.hpp"
-#include "PluginsManager.hpp"
 #include "Primitive.hpp"
 #include "Light.hpp"
 #include "Material.hpp"

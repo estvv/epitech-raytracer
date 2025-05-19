@@ -12,7 +12,6 @@
 #include "Scene.hpp"
 #include "Render.hpp"
 #include "Parser.hpp"
-#include "ProgressObserver.hpp"
 
 namespace RayTracer
 {

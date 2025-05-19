@@ -50,14 +50,14 @@ namespace RayTracer
             std::string getMaterial(void) const;
             std::string getTexture(void) const;
             std::string getType(void) const;
-            
+
             // Setters
             void setCenter(const Math::Point3D &center);
             void setRadius(double radius);
             void setColor(const Color &color);
             void setMaterial(const std::string &material);
             void setTexture(const std::string &texture);
-            
+
             // Methods
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
@@ -80,4 +80,4 @@ namespace RayTracer
 
     // Functions
     std::ostream &operator<<(std::ostream &os, const RayTracer::Sphere &sphere);
-}
+};

@@ -18,13 +18,17 @@ namespace RayTracer
         class IMatrix4D
         {
             public:
+                // Destructors
                 virtual ~IMatrix4D() = default;
 
-                virtual RayTracer::Math::Vector3D &applyInvertedMatrix(const RayTracer::Math::Vector3D &vector) const = 0;
-                virtual RayTracer::Math::Vector3D &applyMatrix(const RayTracer::Math::Vector3D &vector) const = 0;
-                virtual RayTracer::Math::Point3D &applyInvertedMatrix(const RayTracer::Math::Point3D &vector) const = 0;
-                virtual RayTracer::Math::Point3D &applyMatrix(const RayTracer::Math::Point3D &vector) const = 0;
+                // Getters
                 virtual const std::array<Vector4D, 4> &getMatrix() const = 0;
+
+                // Methods
+                virtual RayTracer::Math::Vector3D applyInvertedMatrix(const RayTracer::Math::Vector3D &vector) const = 0;
+                virtual RayTracer::Math::Vector3D applyMatrix(const RayTracer::Math::Vector3D &vector) const = 0;
+                virtual RayTracer::Math::Point3D applyInvertedMatrix(const RayTracer::Math::Point3D &vector) const = 0;
+                virtual RayTracer::Math::Point3D applyMatrix(const RayTracer::Math::Point3D &vector) const = 0;
         };
     }
 }

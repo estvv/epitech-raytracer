@@ -36,7 +36,7 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
 
     for (auto &primitive : primitives) {
         if (!primitive)
-        continue;
+            continue;
 
         std::shared_ptr<IPrimitives> prim = primitive->getPrimitive();
         double hitDistance = prim->getHitDistance(ray);
@@ -48,7 +48,7 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
     }
 
     if (!closestPrim)
-    return Result(this->_scene->getBackgroundColor(), std::make_shared<Hit>(), false);
+        return Result(this->_scene->getBackgroundColor(), std::make_shared<Hit>(), false);
 
     Color finalColor(0, 0, 0);
     Math::Point3D hitPoint = ray.getOrigin() + ray.getDirection() * closestDistance;
@@ -76,11 +76,11 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
         lightDistance = lightObj->getDistance(hitPoint);
         for (auto &primitive : primitives) {
             if (!primitive)
-            continue;
+                continue;
 
             auto prim = primitive->getPrimitive();
             if (prim == closestPrim)
-            continue;
+                continue;
 
             double hitDist = prim->getHitDistance(lightRay);
 
@@ -115,9 +115,9 @@ RayTracer::Result RayTracer::Tracer::trace(const std::shared_ptr<IPrimitives> &h
             Result behind = this->trace(closestPrim, transparentRay, depth + 1);
 
             if (behind.isHit())
-            finalColor += finalColor * (1 - closestMaterial->getTransparency()) + behind.getColor() * closestMaterial->getTransparency();
+                finalColor += finalColor * (1 - closestMaterial->getTransparency()) + behind.getColor() * closestMaterial->getTransparency();
             else
-            finalColor += this->getSkyColor(transparentRay);
+                finalColor += this->getSkyColor(transparentRay);
         }
 
         finalColor += closestMaterial->applyModels(shading, std::make_shared<Hit>(hit), *this, depth);

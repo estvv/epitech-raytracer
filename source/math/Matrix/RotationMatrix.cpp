@@ -7,9 +7,10 @@
 
 #include "RotationMatrix.hpp"
 
+// Constructors
 RayTracer::Math::RotationMatrix::RotationMatrix()
 {
-    this->_rotation = {0,0,0};
+    this->_rotation = {0, 0, 0};
 }
 
 RayTracer::Math::RotationMatrix::RotationMatrix(const RayTracer::Math::Vector3D &rotation)
@@ -17,9 +18,13 @@ RayTracer::Math::RotationMatrix::RotationMatrix(const RayTracer::Math::Vector3D 
     this->_rotation = rotation;
 }
 
-RayTracer::Math::RotationMatrix::~RotationMatrix() {}
+// Destructors
+RayTracer::Math::RotationMatrix::~RotationMatrix()
+{
+}
 
-RayTracer::Math::Vector3D &RayTracer::Math::RotationMatrix::applyInvertedMatrix(const RayTracer::Math::Vector3D &vector) const
+// Methods
+RayTracer::Math::Vector3D RayTracer::Math::RotationMatrix::applyInvertedMatrix(const RayTracer::Math::Vector3D &vector) const
 {
     double angleX = this->_rotation.getX() * M_PI / 180.0;
     double angleY = this->_rotation.getY() * M_PI / 180.0;
@@ -45,16 +50,16 @@ RayTracer::Math::Vector3D &RayTracer::Math::RotationMatrix::applyInvertedMatrix(
     };
     RayTracer::Math::AMatrix4D rotationMatrix = rotateZ * rotateY * rotateX;
 
-    Math::Vector3D *result = new Math::Vector3D(vector);
+    Math::Vector3D result = Math::Vector3D(vector);
     std::array<Math::Vector4D, 4> matrix = rotationMatrix.getMatrix();
-    result->setX(matrix[0][0] * vector.getX() + matrix[0][1] * vector.getY() + matrix[0][2] * vector.getZ());
-    result->setY(matrix[1][0] * vector.getX() + matrix[1][1] * vector.getY() + matrix[1][2] * vector.getZ());
-    result->setZ(matrix[2][0] * vector.getX() + matrix[2][1] * vector.getY() + matrix[2][2] * vector.getZ());
+    result.setX(matrix[0][0] * vector.getX() + matrix[0][1] * vector.getY() + matrix[0][2] * vector.getZ());
+    result.setY(matrix[1][0] * vector.getX() + matrix[1][1] * vector.getY() + matrix[1][2] * vector.getZ());
+    result.setZ(matrix[2][0] * vector.getX() + matrix[2][1] * vector.getY() + matrix[2][2] * vector.getZ());
 
-    return *result;
+    return result;
 }
 
-RayTracer::Math::Vector3D &RayTracer::Math::RotationMatrix::applyMatrix(const RayTracer::Math::Vector3D &vector) const
+RayTracer::Math::Vector3D RayTracer::Math::RotationMatrix::applyMatrix(const RayTracer::Math::Vector3D &vector) const
 {
     double angleX = this->_rotation.getX() * M_PI / 180.0;
     double angleY = this->_rotation.getY() * M_PI / 180.0;
@@ -80,17 +85,17 @@ RayTracer::Math::Vector3D &RayTracer::Math::RotationMatrix::applyMatrix(const Ra
     };
     RayTracer::Math::AMatrix4D rotationMatrix = (rotateZ * rotateY) * rotateX;
 
-    Math::Vector3D *result = new Math::Vector3D(vector);
+    Math::Vector3D result = Math::Vector3D(vector);
     std::array<Math::Vector4D, 4> matrix = rotationMatrix.getMatrix();
 
-    result->setX(matrix[0][0] * vector.getX() + matrix[0][1] * vector.getY() + matrix[0][2] * vector.getZ());
-    result->setY(matrix[1][0] * vector.getX() + matrix[1][1] * vector.getY() + matrix[1][2] * vector.getZ());
-    result->setZ(matrix[2][0] * vector.getX() + matrix[2][1] * vector.getY() + matrix[2][2] * vector.getZ());
+    result.setX(matrix[0][0] * vector.getX() + matrix[0][1] * vector.getY() + matrix[0][2] * vector.getZ());
+    result.setY(matrix[1][0] * vector.getX() + matrix[1][1] * vector.getY() + matrix[1][2] * vector.getZ());
+    result.setZ(matrix[2][0] * vector.getX() + matrix[2][1] * vector.getY() + matrix[2][2] * vector.getZ());
 
-    return *result;
+    return result;
 }
 
-RayTracer::Math::Point3D &RayTracer::Math::RotationMatrix::applyInvertedMatrix(const RayTracer::Math::Point3D &point) const
+RayTracer::Math::Point3D RayTracer::Math::RotationMatrix::applyInvertedMatrix(const RayTracer::Math::Point3D &point) const
 {
     double angleX = this->_rotation.getX() * M_PI / 180.0;
     double angleY = this->_rotation.getY() * M_PI / 180.0;
@@ -115,17 +120,17 @@ RayTracer::Math::Point3D &RayTracer::Math::RotationMatrix::applyInvertedMatrix(c
     };
     AMatrix4D rotationMatrix = rotateZ * rotateY * rotateX;
 
-    Math::Point3D *result = new Math::Point3D(point);
+    Math::Point3D result = Math::Point3D(point);
     std::array<Math::Vector4D, 4> matrix = rotationMatrix.getMatrix();
 
-    result->setX(matrix[0][0] * point.getX() + matrix[0][1] * point.getY() + matrix[0][2] * point.getZ());
-    result->setY(matrix[1][0] * point.getX() + matrix[1][1] * point.getY() + matrix[1][2] * point.getZ());
-    result->setZ(matrix[2][0] * point.getX() + matrix[2][1] * point.getY() + matrix[2][2] * point.getZ());
+    result.setX(matrix[0][0] * point.getX() + matrix[0][1] * point.getY() + matrix[0][2] * point.getZ());
+    result.setY(matrix[1][0] * point.getX() + matrix[1][1] * point.getY() + matrix[1][2] * point.getZ());
+    result.setZ(matrix[2][0] * point.getX() + matrix[2][1] * point.getY() + matrix[2][2] * point.getZ());
 
-    return *result;
+    return result;
 }
 
-RayTracer::Math::Point3D &RayTracer::Math::RotationMatrix::applyMatrix(const RayTracer::Math::Point3D &point) const
+RayTracer::Math::Point3D RayTracer::Math::RotationMatrix::applyMatrix(const RayTracer::Math::Point3D &point) const
 {
     double angleX = this->_rotation.getX() * M_PI / 180.0;
     double angleY = this->_rotation.getY() * M_PI / 180.0;
@@ -151,11 +156,11 @@ RayTracer::Math::Point3D &RayTracer::Math::RotationMatrix::applyMatrix(const Ray
     };
     RayTracer::Math::AMatrix4D rotationMatrix = rotateZ * rotateY * rotateX;
 
-    Math::Point3D *result = new Math::Point3D(point);
+    Math::Point3D result = Math::Point3D(point);
     std::array<Math::Vector4D, 4> matrix = rotationMatrix.getMatrix();
-    result->setX(matrix[0][0] * point.getX() + matrix[0][1] * point.getY() + matrix[0][2] * point.getZ());
-    result->setY(matrix[1][0] * point.getX() + matrix[1][1] * point.getY() + matrix[1][2] * point.getZ());
-    result->setZ(matrix[2][0] * point.getX() + matrix[2][1] * point.getY() + matrix[2][2] * point.getZ());
+    result.setX(matrix[0][0] * point.getX() + matrix[0][1] * point.getY() + matrix[0][2] * point.getZ());
+    result.setY(matrix[1][0] * point.getX() + matrix[1][1] * point.getY() + matrix[1][2] * point.getZ());
+    result.setZ(matrix[2][0] * point.getX() + matrix[2][1] * point.getY() + matrix[2][2] * point.getZ());
 
-    return *result;
+    return result;
 }

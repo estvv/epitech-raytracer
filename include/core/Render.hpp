@@ -26,7 +26,6 @@
 #include "Tracer.hpp"
 #include "Image.hpp"
 #include "Parser.hpp"
-#include "IProgressObserver.hpp"
 
 namespace RayTracer
 {
@@ -42,11 +41,6 @@ namespace RayTracer
             // Getters
             bool getRestart(void) const;
             sf::Image getDisplayedImage(void) const;
-
-            // Observer
-            void attach(std::shared_ptr<IProgressObserver> observer);
-            void detach(std::shared_ptr<IProgressObserver> observer);
-            void notifyObservers(int percentage);
 
             // Methods
             void progress(double width, double height);
@@ -67,6 +61,5 @@ namespace RayTracer
             std::atomic<int> _progress;
             std::vector<std::thread> _thread_pool;
             std::filesystem::file_time_type _inputLastChanged;
-            std::vector<std::shared_ptr<IProgressObserver>> _observers;
     };
 };

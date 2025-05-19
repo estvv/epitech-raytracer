@@ -9,7 +9,7 @@
 
 // Headers
 #include "IModels.hpp"
-#include "PluginsManager.hpp"
+#include "ModelFactory.hpp"
 
 namespace RayTracer
 {
@@ -19,7 +19,7 @@ namespace RayTracer
         {
             public:
                 // Constructors
-                Model(const std::shared_ptr<PluginsManager> &loader, const std::shared_ptr<IModels> &model);
+                Model(const std::shared_ptr<ModelFactory> &loader, const std::shared_ptr<IModels> &model);
 
                 // Destructors
                 ~Model();
@@ -29,10 +29,10 @@ namespace RayTracer
 
                 // Getters
                 std::shared_ptr<IModels> getModel(void) const;
-                std::shared_ptr<PluginsManager> getLoader(void) const;
+                std::shared_ptr<ModelFactory> getLoader(void) const;
 
             private:
-                std::shared_ptr<PluginsManager> _loader;
+                std::shared_ptr<ModelFactory> _loader;
                 std::shared_ptr<IModels> _model;
         };
     };

@@ -9,7 +9,7 @@
 
 // Headers
 #include "IPrimitives.hpp"
-#include "PluginsManager.hpp"
+#include "PrimitiveFactory.hpp"
 
 namespace RayTracer
 {
@@ -17,7 +17,7 @@ namespace RayTracer
     {
         public:
             // Constructors
-            Primitive(const std::shared_ptr<PluginsManager> &loader, const std::shared_ptr<IPrimitives> &primitive);
+            Primitive(const std::shared_ptr<PrimitiveFactory> &loader, const std::shared_ptr<IPrimitives> &primitive);
 
             // Destructors
             ~Primitive();
@@ -27,10 +27,10 @@ namespace RayTracer
 
             // Getters
             std::shared_ptr<IPrimitives> getPrimitive(void) const;
-            std::shared_ptr<PluginsManager> getLoader(void) const;
+            std::shared_ptr<PrimitiveFactory> getLoader(void) const;
 
         private:
-            std::shared_ptr<PluginsManager> _loader;
+            std::shared_ptr<PrimitiveFactory> _loader;
             std::shared_ptr<IPrimitives> _primitive;
     };
 };

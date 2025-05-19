@@ -12,8 +12,14 @@
 #include "Color.hpp"
 #include "Object.hpp"
 #include "RotationMatrix.hpp"
+
 namespace RayTracer
 {
+    namespace Parsing
+    {
+        class Object;
+    };
+
     class IPrimitives
     {
         public:
@@ -25,7 +31,7 @@ namespace RayTracer
             virtual std::string getType(void) const = 0;
             virtual std::string getMaterial(void) const = 0;
             virtual std::string getTexture(void) const = 0;
-            
+
             // Methods
             virtual Math::Vector3D normalAt(const Math::Point3D &point) const = 0;
             virtual double getHitDistance(const Ray &ray) const = 0;

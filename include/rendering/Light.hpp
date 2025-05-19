@@ -9,7 +9,7 @@
 
 // Headers
 #include "ILights.hpp"
-#include "PluginsManager.hpp"
+#include "LightFactory.hpp"
 
 namespace RayTracer
 {
@@ -17,7 +17,7 @@ namespace RayTracer
     {
         public:
             // Constructors
-            Light(const std::shared_ptr<PluginsManager> &loader, const std::shared_ptr<ILights> &Light);
+            Light(const std::shared_ptr<LightFactory> &loader, const std::shared_ptr<ILights> &Light);
 
             // Destructors
             ~Light();
@@ -27,10 +27,10 @@ namespace RayTracer
 
             // Getters
             std::shared_ptr<ILights> getLight(void) const;
-            std::shared_ptr<PluginsManager> getLoader(void) const;
+            std::shared_ptr<LightFactory> getLoader(void) const;
 
         private:
-            std::shared_ptr<PluginsManager> _loader;
+            std::shared_ptr<LightFactory> _loader;
             std::shared_ptr<ILights> _light;
     };
 };

@@ -40,6 +40,7 @@ RayTracer::PNGTexture::PNGTexture(std::string filePath)
 
     if (!data) {
         Logger::info("TEXTURE:\t" + Logger::coloring("failed to load IMG PATH " + filePath, MY_BLUE));
+        throw RayTracer::Errors::FileNotFound(filePath);
     }
     this->_pixels.assign(data, data + (w * h * 4));
     this->_chanel = 4;
