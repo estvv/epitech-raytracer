@@ -25,7 +25,7 @@ namespace RayTracer
         public:
             // Constructors
             Triangle();
-            Triangle(Color color, Math::Axis axis, Math::Point3D a, Math::Point3D b, Math::Point3D c, Math::Vector3D normal, Math::Point3D centroid, Math::Vector3D position, Math::Vector3D rotation, std::string material, std::string texture);
+            Triangle(Color color, Math::Axis axis, Math::Point3D a, Math::Point3D b, Math::Point3D c, Math::Vector3D normal, Math::Point3D centroid, Math::Vector3D position, Math::Vector3D rotation, std::string material, std::string texture, double scale);
             Triangle(const Triangle &plane);
             Triangle(Triangle &&plane);
 
@@ -64,8 +64,10 @@ namespace RayTracer
             void setRotation(const Math::Vector3D rotation);
             void setMaterial(const std::string &material);
             void setTexture(const std::string &texture);
+            void setScale(double scale);
 
             // Methods
+            void scaling(void);
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
             std::pair<double, double> getUV(Math::Point3D &point) const;
@@ -87,6 +89,7 @@ namespace RayTracer
             Math::RotationMatrix _rotationMatrix;
             std::string _material;
             std::string _texture;
+            double _scale;
             AttributesManager _setter;
     };
 

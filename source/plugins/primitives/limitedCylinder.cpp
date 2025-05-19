@@ -34,11 +34,12 @@ RayTracer::limitedCylinder::limitedCylinder()
     this->_material = "";
     this->_texture = "";
     this->_rotationMatrix = RayTracer::Math::RotationMatrix();
+    this->_scale = 0;
     this->initAttributes();
     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::limitedCylinder::limitedCylinder(Color color, double radius, double height, RayTracer::Math::Point3D center, std::string material, std::string texture)
+RayTracer::limitedCylinder::limitedCylinder(Color color, double radius, double height, RayTracer::Math::Point3D center, std::string material, std::string texture, double scale)
 {
     this->_color = color;
     this->_radius = radius;
@@ -47,6 +48,7 @@ RayTracer::limitedCylinder::limitedCylinder(Color color, double radius, double h
     this->_material = material;
     this->_texture = texture;
     this->_rotationMatrix = RayTracer::Math::RotationMatrix();
+    this->_scale = scale;
     this->initAttributes();
     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -205,7 +207,18 @@ void RayTracer::limitedCylinder::setTexture(const std::string &texture)
     this->_texture = texture;
 }
 
+void RayTracer::limitedCylinder::setScale(double scale)
+{
+    this->_scale = scale;
+}
+
 // Methods
+void RayTracer::limitedCylinder::scaling(void)
+{
+    this->_radius *= this->_scale;
+    this->_height *= this->_scale;
+}
+
 RayTracer::Math::Vector3D RayTracer::limitedCylinder::normalAt(const RayTracer::Math::Point3D &point) const
 {
     using RayTracer::Math::Vector3D;
@@ -342,6 +355,7 @@ void RayTracer::limitedCylinder::initAttributes(void)
     this->_setter.registerAttribute("axis", [&](Parsing::Object value) {this->setAxis(static_cast<Math::Axis>(value));});
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
     this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
+    this->_setter.registerAttribute("scale", [&](Parsing::Object value) {this->setScale(static_cast<double>(value));});
 }
 
 bool RayTracer::limitedCylinder::setAttribute(const std::string &key, Parsing::Object value)

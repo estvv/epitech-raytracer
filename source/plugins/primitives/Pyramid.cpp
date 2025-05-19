@@ -39,11 +39,12 @@ RayTracer::Pyramid::Pyramid()
     this->_rotationMatrix = RayTracer::Math::RotationMatrix();
     this->_material = "";
     this->_texture = "";
+    this->_scale = 0;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Pyramid::Pyramid(Color color, Math::Point3D centroid, Math::Axis axis, std::string material, std::string texture)
+RayTracer::Pyramid::Pyramid(Color color, Math::Point3D centroid, Math::Axis axis, std::string material, std::string texture, double scale)
 {
     this->_color = color;
     this->_axis = axis;
@@ -55,6 +56,7 @@ RayTracer::Pyramid::Pyramid(Color color, Math::Point3D centroid, Math::Axis axis
     this->_e = RayTracer::Math::Point3D(centroid.getX(), centroid.getY(), centroid.getZ() + 1);
     this->_material = material;
     this->_texture = texture;
+    this->_scale = scale;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -194,7 +196,16 @@ void RayTracer::Pyramid::setTexture(const std::string &texture)
     this->_texture = texture;
 }
 
+void RayTracer::Pyramid::setScale(double scale)
+{
+    this->_scale = scale;
+}
+
 // Methods
+void RayTracer::Pyramid::scaling(void)
+{
+}
+
 RayTracer::Math::Vector3D RayTracer::Pyramid::normalAt(const RayTracer::Math::Point3D &point [[maybe_unused]]) const
 {
     const auto &[p1, p2, p3] = this->_lastFace;
@@ -335,6 +346,7 @@ void RayTracer::Pyramid::initAttributes(void)
     this->_setter.registerAttribute("position", [&](Parsing::Object value) {this->setCentroid(static_cast<Math::Point3D>(value));});
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
     this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
+    this->_setter.registerAttribute("scale", [&](Parsing::Object value) {this->setScale(static_cast<double>(value));});
 }
 
 bool RayTracer::Pyramid::setAttribute(const std::string &key, Parsing::Object value)

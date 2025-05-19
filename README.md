@@ -19,6 +19,8 @@
 ### Transformations:
 - [x] Translation
 
+> See "./scenes/templates/basic.cfg.template"
+
 ### Light:
 - [x] Point light
 - [x] Directional light
@@ -74,10 +76,12 @@
 ![](./documentation/img/torus.png "Limited Cone")
 
 ### Transformations:
-- [ ] Scale
+- [x] Scale
 - [ ] Shear
 - [ ] Transformation Matrix
 - [ ] Scene graph
+
+> See "./scenes/templates/basic.cfg.template"
 
 ### Light:
 - [x] Multiple directional lights

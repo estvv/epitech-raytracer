@@ -37,11 +37,12 @@ RayTracer::limitedCone::limitedCone()
     this->_axis = Math::Axis::NONE;
     this->_material = "";
     this->_texture = "";
+    this->_scale = 0;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::limitedCone::limitedCone(Color color, double radius, double height, double rotation, Math::Point3D center, Math::Axis axis, std::string material, std::string texture)
+RayTracer::limitedCone::limitedCone(Color color, double radius, double height, double rotation, Math::Point3D center, Math::Axis axis, std::string material, std::string texture, double scale)
 {
     this->_color = color;
     this->_center = center;
@@ -52,6 +53,7 @@ RayTracer::limitedCone::limitedCone(Color color, double radius, double height, d
     this->_axis = axis;
     this->_material = material;
     this->_texture = texture;
+    this->_scale = scale;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -200,7 +202,18 @@ void RayTracer::limitedCone::setTexture(const std::string &texture)
     this->_texture = texture;
 }
 
+void RayTracer::limitedCone::setScale(double scale)
+{
+    this->_scale = scale;
+}
+
 // Methods
+void RayTracer::limitedCone::scaling(void)
+{
+    this->_height *= this->_scale;
+    this->_radius *= this->_scale;
+}
+
 RayTracer::Math::Vector3D RayTracer::limitedCone::normalAt(const RayTracer::Math::Point3D &point) const
 {
     Math::Vector3D localPoint = this->_rotationMatrix.applyInvertedMatrix(point) -  this->_rotationMatrix.applyInvertedMatrix(this->_center);
@@ -296,6 +309,7 @@ void RayTracer::limitedCone::initAttributes(void)
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
     this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
     this->_setter.registerAttribute("axis", [&](Parsing::Object value) {this->setAxis(static_cast<Math::Axis>(value));});
+    this->_setter.registerAttribute("scale", [&](Parsing::Object value) {this->setScale(static_cast<double>(value));});
 }
 
 bool RayTracer::limitedCone::setAttribute(const std::string &key, Parsing::Object value)

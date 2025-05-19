@@ -56,6 +56,7 @@ std::vector<std::shared_ptr<RayTracer::Primitive>> RayTracer::Parsing::Parser::c
                 throw RayTracer::Errors::PluginError("Can't set primitives: " + key);
         }
         primitiveObj->display();
+        primitiveObj->scaling();
         primitives.push_back(std::make_shared<Primitive>(std::make_shared<PrimitiveFactory>(factory), primitiveObj));
     }
     return primitives;

@@ -32,7 +32,11 @@ namespace RayTracer
             virtual std::string getMaterial(void) const = 0;
             virtual std::string getTexture(void) const = 0;
 
+            // Setters
+            virtual void setScale(double scale) = 0;
+
             // Methods
+            virtual void scaling(void) = 0;
             virtual Math::Vector3D normalAt(const Math::Point3D &point) const = 0;
             virtual double getHitDistance(const Ray &ray) const = 0;
             virtual std::pair<double, double> getUV(Math::Point3D &point) const = 0;

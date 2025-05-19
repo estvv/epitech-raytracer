@@ -181,6 +181,10 @@ void RayTracer::Plane::setScale(double scale)
 }
 
 // Methods
+void RayTracer::Plane::scaling(void)
+{
+}
+
 RayTracer::Math::Vector3D RayTracer::Plane::normalAt(const RayTracer::Math::Point3D & /* point */) const
 {
     RayTracer::Math::Vector3D localNormal;
@@ -295,7 +299,6 @@ void RayTracer::Plane::initAttributes(void)
     this->_setter.registerAttribute("scale", [&](Parsing::Object value) {this->setScale(static_cast<double>(value));});
     this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<Math::Vector3D>(value));});
 }
-
 
 bool RayTracer::Plane::setAttribute(const std::string &key, Parsing::Object value)
 {

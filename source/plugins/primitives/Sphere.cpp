@@ -34,17 +34,19 @@ RayTracer::Sphere::Sphere()
     this->_radius = 0;
     this->_material = "";
     this->_texture = "";
+    this->_scale = 0;
     this->initAttributes();
     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Sphere::Sphere(Color color, double radius, Math::Point3D center, std::string material, std::string texture)
+RayTracer::Sphere::Sphere(Color color, double radius, Math::Point3D center, std::string material, std::string texture, double scale)
 {
     this->_color = color;
     this->_center = center;
     this->_radius = radius;
     this->_material = material;
     this->_texture = texture;
+    this->_scale = scale;
     this->initAttributes();
     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -160,7 +162,17 @@ void RayTracer::Sphere::setTexture(const std::string &texture)
     this->_texture = texture;
 }
 
+void RayTracer::Sphere::setScale(double scale)
+{
+    this->_scale = scale;
+}
+
 // Methods
+void RayTracer::Sphere::scaling(void)
+{
+    this->_radius *= this->_scale;
+}
+
 RayTracer::Math::Vector3D RayTracer::Sphere::normalAt(const RayTracer::Math::Point3D &point) const
 {
     return (point - this->_center).normalized();
@@ -213,6 +225,7 @@ void RayTracer::Sphere::initAttributes(void)
     this->_setter.registerAttribute("radius", [&](Parsing::Object value) {this->setRadius(static_cast<double>(value));});
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
     this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
+    this->_setter.registerAttribute("scale", [&](Parsing::Object value) {this->setScale(static_cast<double>(value));});
 }
 
 RayTracer::Math::RotationMatrix RayTracer::Sphere::getMatrix(void) {return Math::RotationMatrix();}

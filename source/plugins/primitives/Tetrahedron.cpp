@@ -38,11 +38,12 @@ RayTracer::Tetrahedron::Tetrahedron()
     this->_texture = "";
     this->_centroid = RayTracer::Math::Point3D();
     this->_rotationMatrix = Math::RotationMatrix();
+    this->_scale = 0;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Tetrahedron::Tetrahedron(Color color, Math::Point3D centroid, Math::Axis axis, std::string material, std::string texture)
+RayTracer::Tetrahedron::Tetrahedron(Color color, Math::Point3D centroid, Math::Axis axis, std::string material, std::string texture, double scale)
 {
     this->_color = color;
     this->_axis = axis;
@@ -53,6 +54,7 @@ RayTracer::Tetrahedron::Tetrahedron(Color color, Math::Point3D centroid, Math::A
     this->_d = RayTracer::Math::Point3D(centroid.getX(), centroid.getY() + 0.834, centroid.getZ() + 0.33);
     this->_material = material;
     this->_texture = texture;
+    this->_scale = scale;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -190,7 +192,16 @@ void RayTracer::Tetrahedron::setTexture(const std::string &texture)
     this->_texture = texture;
 }
 
+void RayTracer::Tetrahedron::setScale(double scale)
+{
+    this->_scale = scale;
+}
+
 // Methods
+void RayTracer::Tetrahedron::scaling(void)
+{
+}
+
 RayTracer::Math::Vector3D RayTracer::Tetrahedron::normalAt(const RayTracer::Math::Point3D &point[[maybe_unused]]) const
 {
     const auto &[p1, p2, p3] = this->_lastFace;
@@ -322,6 +333,7 @@ void RayTracer::Tetrahedron::initAttributes(void)
     this->_setter.registerAttribute("angle", [&](Parsing::Object value) {this->setRotation(static_cast<Math::Vector3D>(value));});
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
     this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
+    this->_setter.registerAttribute("scale", [&](Parsing::Object value) {this->setScale(static_cast<double>(value));});
 }
 
 bool RayTracer::Tetrahedron::setAttribute(const std::string &key, Parsing::Object value)

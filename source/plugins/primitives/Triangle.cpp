@@ -38,11 +38,12 @@ RayTracer::Triangle::Triangle()
     this->_position = RayTracer::Math::Vector3D();
     this->_material = "";
     this->_texture = "";
+    this->_scale = 0;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Triangle::Triangle(Color color, RayTracer::Math::Axis axis, Math::Point3D a, Math::Point3D b, Math::Point3D c, Math::Vector3D normal, Math::Point3D centroid, Math::Vector3D position, Math::Vector3D rotation, std::string material, std::string texture)
+RayTracer::Triangle::Triangle(Color color, RayTracer::Math::Axis axis, Math::Point3D a, Math::Point3D b, Math::Point3D c, Math::Vector3D normal, Math::Point3D centroid, Math::Vector3D position, Math::Vector3D rotation, std::string material, std::string texture, double scale)
 {
     this->_color = color;
     this->_a = a;
@@ -55,6 +56,7 @@ RayTracer::Triangle::Triangle(Color color, RayTracer::Math::Axis axis, Math::Poi
     this->_rotationMatrix = Math::RotationMatrix(rotation);
     this->_material = material;
     this->_texture = texture;
+    this->_scale = scale;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -261,7 +263,16 @@ void RayTracer::Triangle::setTexture(const std::string &texture)
     this->_texture = texture;
 }
 
+void RayTracer::Triangle::setScale(double scale)
+{
+    this->_scale = scale;
+}
+
 // Methods
+void RayTracer::Triangle::scaling(void)
+{
+}
+
 RayTracer::Math::Vector3D RayTracer::Triangle::normalAt(const RayTracer::Math::Point3D &point[[maybe_unused]]) const
 {
     return this->_normal;
@@ -345,6 +356,7 @@ void RayTracer::Triangle::initAttributes(void)
     this->_setter.registerAttribute("centroid", [&](Parsing::Object value) {this->setCentroid(static_cast<Math::Point3D>(value));});
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
     this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
+    this->_setter.registerAttribute("scale", [&](Parsing::Object value) {this->setScale(static_cast<double>(value));});
 }
 
 bool RayTracer::Triangle::setAttribute(const std::string &key, Parsing::Object value)

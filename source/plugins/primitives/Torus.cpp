@@ -35,11 +35,12 @@ RayTracer::Torus::Torus()
     this->_externRadius = 0;
     this->_material = "";
     this->_texture = "";
+    this->_scale = 0;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Torus::Torus(Color color, double centerRadius, double externRadius, Math::Point3D center, std::string material, std::string texture)
+RayTracer::Torus::Torus(Color color, double centerRadius, double externRadius, Math::Point3D center, std::string material, std::string texture, double scale)
 {
     this->_color = color;
     this->_center = center;
@@ -47,6 +48,7 @@ RayTracer::Torus::Torus(Color color, double centerRadius, double externRadius, M
     this->_externRadius = externRadius;
     this->_material = material;
     this->_texture = texture;
+    this->_scale = scale;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -191,6 +193,16 @@ void RayTracer::Torus::setRotation(const Math::Vector3D rotation)
     this->_rotationMatrix = Math::RotationMatrix(rotation);
 }
 
+void RayTracer::Torus::setScale(double scale)
+{
+    this->_scale = scale;
+}
+
+// Methods
+void RayTracer::Torus::scaling(void)
+{
+}
+
 double RayTracer::Torus::getHitDistance(const RayTracer::Ray &ray) const
 {
     if (this->getAxis() != Math::Axis::Y)
@@ -295,9 +307,12 @@ void RayTracer::Torus::initAttributes(void)
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
     this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
     this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<Math::Vector3D>(value));});
+    this->_setter.registerAttribute("scale", [&](Parsing::Object value) {this->setScale(static_cast<double>(value));});
 }
 
-void RayTracer::Torus::rotation(void) {}
+void RayTracer::Torus::rotation(void)
+{
+}
 
 void RayTracer::Torus::display(void)
 {

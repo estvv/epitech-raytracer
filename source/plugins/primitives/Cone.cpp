@@ -35,11 +35,12 @@ RayTracer::Cone::Cone()
     this->_axis = Math::Axis::NONE;
     this->_material = "";
     this->_texture = "";
+    this->_scale = 0;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Cone::Cone(Color color, double radius, Math::Point3D center, Math::Axis axis, std::string material, std::string texture)
+RayTracer::Cone::Cone(Color color, double radius, Math::Point3D center, Math::Axis axis, std::string material, std::string texture, double scale)
 {
     this->_color = color;
     this->_center = center;
@@ -48,6 +49,7 @@ RayTracer::Cone::Cone(Color color, double radius, Math::Point3D center, Math::Ax
     this->_axis = axis;
     this->_material = material;
     this->_texture = texture;
+    this->_scale = scale;
     this->_rotationMatrix = Math::RotationMatrix();
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
@@ -184,7 +186,17 @@ void RayTracer::Cone::setTexture(const std::string &texture)
     this->_texture = texture;
 }
 
+void RayTracer::Cone::setScale(double scale)
+{
+    this->_scale = scale;
+}
+
 // Methods
+void RayTracer::Cone::scaling(void)
+{
+    this->_radius *= this->_scale;
+}
+
 RayTracer::Math::Vector3D RayTracer::Cone::normalAt(const RayTracer::Math::Point3D &point) const
 {
     Math::Vector3D localPoint = point - this->_center;
@@ -264,6 +276,7 @@ void RayTracer::Cone::initAttributes(void)
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
     this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
     this->_setter.registerAttribute("axis", [&](Parsing::Object value) {this->setAxis(static_cast<Math::Axis>(value));});
+    this->_setter.registerAttribute("scale", [&](Parsing::Object value) {this->setScale(static_cast<double>(value));});
 }
 
 bool RayTracer::Cone::setAttribute(const std::string &key, Parsing::Object value)

@@ -31,17 +31,19 @@ RayTracer::Cylinder::Cylinder()
     this->_axis = Math::Axis::NONE;
     this->_material = "";
     this->_texture = "";
+    this->_scale = 0;
     this->initAttributes();
     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Cylinder::Cylinder(Color color, double radius, RayTracer::Math::Point3D center, std::string material, std::string texture)
+RayTracer::Cylinder::Cylinder(Color color, double radius, RayTracer::Math::Point3D center, std::string material, std::string texture, double scale)
 {
     this->_color = color;
     this->_radius = radius;
     this->_center = center;
     this->_material = material;
     this->_texture = texture;
+    this->_scale = scale;
     this->initAttributes();
     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -176,7 +178,17 @@ void RayTracer::Cylinder::setTexture(const std::string &texture)
     this->_texture = texture;
 }
 
+void RayTracer::Cylinder::setScale(double scale)
+{
+    this->_scale = scale;
+}
+
 // Methods
+void RayTracer::Cylinder::scaling(void)
+{
+    this->_radius *= this->_scale;
+}
+
 RayTracer::Math::Vector3D RayTracer::Cylinder::normalAt(const RayTracer::Math::Point3D &point) const
 {
     return (point - this->_center).normalized();

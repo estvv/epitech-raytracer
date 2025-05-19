@@ -47,7 +47,7 @@ namespace RayTracer
             std::string getTexture(void) const;
             std::string getType(void) const;
             double getScale(void) const;
-            
+
             // Setters
             void setColor(const Color &color);
             void setRotation(const Math::Vector3D rotation);
@@ -56,8 +56,9 @@ namespace RayTracer
             void setMaterial(const std::string &material);
             void setScale(double scale);
             void setTexture(const std::string &texture);
-            
+
             // Methods
+            void scaling(void);
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
             std::pair<double, double> getUV(Math::Point3D &point) const;
