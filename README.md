@@ -16,7 +16,7 @@ raytracer:
         [-g/--graph]: Boolean to graphical mode.
 ```
 
-## Plugins
+## 🦠 Plugins
 
 Every Light, Lighting Model, and Primitive is dynamically linked at runtime.
 
@@ -123,7 +123,7 @@ Reference your plugin by name in a .cfg scene file.
 ### Transformations:
 - [x] Translation
 
-> See "./scenes/templates/basic.cfg.template"
+> Cf. a config file.
 
 ### Light:
 - [x] Point light
