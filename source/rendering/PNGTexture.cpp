@@ -36,7 +36,7 @@ RayTracer::PNGTexture::PNGTexture(std::string filePath)
     int w;
     int h;
     int channels;
-    unsigned char *data = stbi_load(this->_filepath.c_str(), &w, &h, &channels, 4);
+    auto data = stbi_load(this->_filepath.c_str(), &w, &h, &channels, 4);
 
     if (!data) {
         Logger::info("TEXTURE:\t" + Logger::coloring("failed to load IMG PATH " + filePath, MY_BLUE));
