@@ -27,7 +27,7 @@ namespace RayTracer
         public:
             // Constructors
             Cylinder();
-            Cylinder(Color color, double radius, Math::Point3D center, std::string material, std::string texture);
+            Cylinder(Color color, double radius, Math::Point3D center, std::string material, std::string texture, double scale);
             Cylinder(const Cylinder &cylinder);
             Cylinder(Cylinder &&cylinder);
 
@@ -49,36 +49,38 @@ namespace RayTracer
             std::string getType(void) const;
             std::string getTexture(void) const;
             Math::Axis getAxis(void) const;
-            double getRotation(void) const;
-            
+
             // Setters
             void setColor(const Color &color);
             void setRadius(double radius);
             void setCenter(const Math::Point3D &center);
-            void setRotation(const double &rotation);
+            void setRotation(const Math::Vector3D rotation);
             void setAxis(const Math::Axis &axis);
             void setMaterial(const std::string &material);
             void setTexture(const std::string &texture);
-            
+            void setScale(double scale);
+
             // Methods
+            void scaling(void);
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
             std::pair<double, double> getUV(Math::Point3D &point) const;
+            Math::RotationMatrix getMatrix(void);
             void display(void);
 
             // Attributes
             void initAttributes(void);
             bool setAttribute(const std::string &key, Parsing::Object value);
-            void rotation(void);
 
         private:
             Color _color;
             double _radius;
-            double _rotation;
+            Math::RotationMatrix _rotationMatrix;
             Math::Axis _axis;
             Math::Point3D _center;
             std::string _material;
             std::string _texture;
+            double _scale;
             AttributesManager _setter;
     };
 

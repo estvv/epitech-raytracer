@@ -25,7 +25,7 @@ namespace RayTracer
         public:
             // Constructors
             Triangle();
-            Triangle(Color color, Math::Axis axis, Math::Point3D a, Math::Point3D b, Math::Point3D c, Math::Vector3D normal, Math::Point3D centroid, double position, double angle, std::string material, std::string texture);
+            Triangle(Color color, Math::Axis axis, Math::Point3D a, Math::Point3D b, Math::Point3D c, Math::Vector3D normal, Math::Point3D centroid, Math::Vector3D position, Math::Vector3D rotation, std::string material, std::string texture, double scale);
             Triangle(const Triangle &plane);
             Triangle(Triangle &&plane);
 
@@ -47,12 +47,11 @@ namespace RayTracer
             Math::Vector3D getNormal(void) const;
             Math::Point3D getCentroid(void) const;
             Math::Axis getAxis(void) const;
-            double getPosition(void) const;
-            double getRotation(void) const;
+            Math::Vector3D getPosition(void) const;
             std::string getMaterial(void) const;
             std::string getTexture(void) const;
             std::string getType(void) const;
-            
+
             // Setters
             void setColor(const Color &color);
             void setA(const Math::Point3D &point);
@@ -61,17 +60,18 @@ namespace RayTracer
             void setNormal(const Math::Vector3D &normal);
             void setCentroid(const Math::Point3D &centroid);
             void setAxis(const Math::Axis &axis);
-            void setPosition(const double &position);
-            void setRotation(const double &rotation);
+            void setPosition(const Math::Vector3D &position);
+            void setRotation(const Math::Vector3D rotation);
             void setMaterial(const std::string &material);
             void setTexture(const std::string &texture);
-            
+            void setScale(double scale);
+
             // Methods
+            void scaling(void);
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
             std::pair<double, double> getUV(Math::Point3D &point) const;
             void display(void);
-            void rotation(void);
 
             // Attributes
             void initAttributes(void);
@@ -84,11 +84,12 @@ namespace RayTracer
             Math::Point3D _c;
             Math::Vector3D _normal;
             Math::Axis _axis;
-            double _position;
+            Math::Vector3D _position;
             Math::Point3D _centroid;
-            double _angle;
+            Math::RotationMatrix _rotationMatrix;
             std::string _material;
             std::string _texture;
+            double _scale;
             AttributesManager _setter;
     };
 

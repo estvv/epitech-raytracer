@@ -19,6 +19,7 @@
 #include "IPrimitives.hpp"
 #include "Color.hpp"
 #include "AttributesManager.hpp"
+#include "RotationMatrix.hpp"
 #include "Logger.hpp"
 
 // Macros
@@ -31,7 +32,7 @@ namespace RayTracer
         public:
             // Constructors
             Tetrahedron();
-            Tetrahedron(Color color, Math::Point3D centroid, Math::Axis axis, double rotation, std::string material, std::string texture);
+            Tetrahedron(Color color, Math::Point3D centroid, Math::Axis axis, std::string material, std::string texture, double scale);
             Tetrahedron(const Tetrahedron &tetrahedron);
             Tetrahedron(Tetrahedron &&tetrahedron);
 
@@ -52,21 +53,22 @@ namespace RayTracer
             std::string getMaterial(void) const;
             std::string getTexture(void) const;
             Math::Axis getAxis(void) const;
-            double getRotation(void) const;
-            
+
             // Setters
             void setCentroid(Math::Point3D centroid);
             void setColor(Color color);
-            void setRotation(const double &angle);
+            void setRotation(const Math::RotationMatrix &angle);
             void setAxis(const Math::Axis &axis);
             void setMaterial(const std::string &material);
             void setTexture(const std::string &texture);
-            
+            void setScale(double scale);
+
             // Methods
+            void scaling(void);
             Math::Vector3D normalAt(const Math::Point3D &point) const;
             double getHitDistance(const RayTracer::Ray &ray) const;
             std::pair<double, double> getUV(Math::Point3D &point) const;
-            void rotation(void);
+            Math::RotationMatrix getMatrix(void);
             void display(void);
 
             // Attributes
@@ -80,11 +82,12 @@ namespace RayTracer
                 Math::Point3D _c;
                 Math::Point3D _d;
                 Math::Point3D _centroid;
+                Math::RotationMatrix _rotationMatrix;
                 mutable std::tuple<Math::Point3D, Math::Point3D, Math::Point3D> _lastFace;
-                double _rotation;
                 Math::Axis _axis;
                 std::string _material;
                 std::string _texture;
+                double _scale;
                 AttributesManager _setter;
     };
 

@@ -22,14 +22,13 @@ extern "C"
 
 std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Plane &plane)
 {
-    return os << "(Plane: (Color: " << plane.getColor() << "), (Angle: " << plane.getAngle() << "), (Axis: " << plane.getAxis() << "), (Position: " << plane.getPosition() << "), (Material: " << plane.getMaterial() << "), (Texture: " << plane.getTexture() << "), (Scale: " << plane.getScale() << "))";
+    return os << "(Plane: (Color: " << plane.getColor() << "), (Axis: " << plane.getAxis() << "), (Position: " << plane.getPosition() << "), (Material: " << plane.getMaterial() << "), (Texture: " << plane.getTexture() << "), (Scale: " << plane.getScale() << "))";
 }
 
 // Constructors
 RayTracer::Plane::Plane()
 {
     this->_color = RayTracer::Color();
-    this->_angle = RayTracer::Math::Point3D();
     this->_axis = RayTracer::Math::NONE;
     this->_position = 0;
     this->_material = "";
@@ -39,10 +38,9 @@ RayTracer::Plane::Plane()
     Logger::info("Constructors:\t" + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Plane::Plane(Color color, RayTracer::Math::Axis axis, Math::Point3D angle, double position, double scale, std::string material, std::string texture)
+RayTracer::Plane::Plane(Color color, RayTracer::Math::Axis axis, double position, double scale, std::string material, std::string texture)
 {
     this->_color = color;
-    this->_angle = angle;
     this->_axis = axis;
     this->_position = position;
     this->_material = material;
@@ -55,7 +53,6 @@ RayTracer::Plane::Plane(Color color, RayTracer::Math::Axis axis, Math::Point3D a
 RayTracer::Plane::Plane(const Plane &plane)
 {
     this->setColor(plane.getColor());
-    this->setAngle(plane.getAngle());
     this->setAxis(plane.getAxis());
     this->setPosition(plane.getPosition());
     this->setTexture(plane.getTexture());
@@ -66,7 +63,6 @@ RayTracer::Plane::Plane(const Plane &plane)
 RayTracer::Plane::Plane(Plane &&plane)
 {
     this->setColor(plane.getColor());
-    this->setAngle(plane.getAngle());
     this->setAxis(plane.getAxis());
     this->setPosition(plane.getPosition());
     this->setTexture(plane.getTexture());
@@ -83,7 +79,6 @@ RayTracer::Plane::~Plane()
 RayTracer::Plane &RayTracer::Plane::operator=(const Plane &plane)
 {
     this->setColor(plane.getColor());
-    this->setAngle(plane.getAngle());
     this->setAxis(plane.getAxis());
     this->setPosition(plane.getPosition());
     this->setTexture(plane.getTexture());
@@ -95,7 +90,6 @@ RayTracer::Plane &RayTracer::Plane::operator=(const Plane &plane)
 RayTracer::Plane &RayTracer::Plane::operator=(Plane &&plane)
 {
     this->setColor(plane.getColor());
-    this->setAngle(plane.getAngle());
     this->setAxis(plane.getAxis());
     this->setPosition(plane.getPosition());
     this->setTexture(plane.getTexture());
@@ -106,12 +100,12 @@ RayTracer::Plane &RayTracer::Plane::operator=(Plane &&plane)
 
 bool RayTracer::Plane::operator==(const Plane &plane) const
 {
-    return this->getAngle() == plane.getAngle() && this->getAxis() == plane.getAxis() && this->getColor() == plane.getColor() && this->getMaterial() == plane.getMaterial() && this->getPosition() == plane.getPosition() && this->getTexture() == plane.getTexture() && this->getScale() == plane.getScale();
+    return this->getAxis() == plane.getAxis() && this->getColor() == plane.getColor() && this->getMaterial() == plane.getMaterial() && this->getPosition() == plane.getPosition() && this->getTexture() == plane.getTexture() && this->getScale() == plane.getScale();
 }
 
 bool RayTracer::Plane::operator!=(const Plane &plane) const
 {
-    return this->getAngle() != plane.getAngle() || this->getAxis() != plane.getAxis() || this->getColor() != plane.getColor() || this->getMaterial() != plane.getMaterial() || this->getPosition() != plane.getPosition() || this->getTexture() != plane.getTexture() || this->getScale() != plane.getScale();
+    return this->getAxis() != plane.getAxis() || this->getColor() != plane.getColor() || this->getMaterial() != plane.getMaterial() || this->getPosition() != plane.getPosition() || this->getTexture() != plane.getTexture() || this->getScale() != plane.getScale();
 }
 
 // Getters
@@ -120,10 +114,6 @@ RayTracer::Color RayTracer::Plane::getColor(void) const
     return this->_color;
 }
 
-RayTracer::Math::Point3D RayTracer::Plane::getAngle(void) const
-{
-    return this->_angle;
-}
 
 RayTracer::Math::Axis RayTracer::Plane::getAxis(void) const
 {
@@ -161,11 +151,6 @@ void RayTracer::Plane::setColor(const RayTracer::Color &color)
     this->_color = color;
 }
 
-void RayTracer::Plane::setAngle(const RayTracer::Math::Point3D &angle)
-{
-    this->_angle = angle;
-}
-
 void RayTracer::Plane::setAxis(const RayTracer::Math::Axis &axis)
 {
     this->_axis = axis;
@@ -174,6 +159,11 @@ void RayTracer::Plane::setAxis(const RayTracer::Math::Axis &axis)
 void RayTracer::Plane::setPosition(double position)
 {
     this->_position = position;
+}
+
+void RayTracer::Plane::setRotation(const RayTracer::Math::Vector3D rotation)
+{
+    this->_rotationMatrix = Math::RotationMatrix(rotation);
 }
 
 void RayTracer::Plane::setMaterial(const std::string &material)
@@ -191,48 +181,67 @@ void RayTracer::Plane::setScale(double scale)
 }
 
 // Methods
-RayTracer::Math::Vector3D RayTracer::Plane::normalAt(const RayTracer::Math::Point3D &point[[maybe_unused]]) const
+void RayTracer::Plane::scaling(void)
 {
-    if (this->_axis == RayTracer::Math::Axis::Z)
-        return {0, 0, 1};
-    else if (this->_axis == RayTracer::Math::Axis::Y)
-        return {0, -1, 0};
-    else if (this->_axis == RayTracer::Math::Axis::X)
-        return {1, 0, 0};
-    else
-        return {0, 0, 0};
+}
+
+RayTracer::Math::Vector3D RayTracer::Plane::normalAt(const RayTracer::Math::Point3D & /* point */) const
+{
+    RayTracer::Math::Vector3D localNormal;
+
+    switch (this->_axis) {
+        case RayTracer::Math::Axis::Z:
+            localNormal = {0, 0, 1};
+            break;
+        case RayTracer::Math::Axis::Y:
+            localNormal = {0, -1, 0};
+            break;
+        case RayTracer::Math::Axis::X:
+            localNormal = {1, 0, 0};
+            break;
+        default:
+            // Optional: handle invalid axis more gracefully
+            return {0, 0, 1};  // Safe fallback
+    }
+
+    // Transform the normal using the inverse of the rotation matrix
+    RayTracer::Math::Vector3D worldNormal = this->_rotationMatrix.applyMatrix(localNormal);
+
+    // Optional: normalize the result to ensure it's a unit vector
+    return worldNormal.normalized();
 }
 
 double RayTracer::Plane::getHitDistance(const RayTracer::Ray &ray) const
 {
+    RayTracer::Ray localRay = {this->_rotationMatrix.applyInvertedMatrix(ray.getOrigin()), this->_rotationMatrix.applyInvertedMatrix(ray.getDirection())};
     if (this->_axis == RayTracer::Math::Axis::NONE)
         return INFINITY;
 
     if (this->_axis == RayTracer::Math::Axis::Z) {
-        double dz = ray.getDirection().getZ();
+        double dz = localRay.getDirection().getZ();
         if (std::abs(dz) < 1e-6)
             return INFINITY;
-        double t = (this->_position - ray.getOrigin().getZ()) / dz;
+        double t = (this->_position - localRay.getOrigin().getZ()) / dz;
         if (t < 0)
             return INFINITY;
         return t;
     }
 
     if (this->_axis == RayTracer::Math::Axis::Y) {
-        double dy = ray.getDirection().getY();
+        double dy = localRay.getDirection().getY();
         if (std::abs(dy) < 1e-6)
             return INFINITY;
-        double t = (this->_position - ray.getOrigin().getY()) / dy;
+        double t = (this->_position - localRay.getOrigin().getY()) / dy;
         if (t < 0)
             return INFINITY;
         return t;
     }
 
     if (this->_axis == RayTracer::Math::Axis::X) {
-        double dx = ray.getDirection().getX();
+        double dx = localRay.getDirection().getX();
         if (std::abs(dx) < 1e-6)
             return INFINITY;
-        double t = (this->_position - ray.getOrigin().getX()) / dx;
+        double t = (this->_position - localRay.getOrigin().getX()) / dx;
         if (t < 0)
             return INFINITY;
         return t;
@@ -241,7 +250,7 @@ double RayTracer::Plane::getHitDistance(const RayTracer::Ray &ray) const
     return INFINITY;
 }
 
-void RayTracer::Plane::rotation(void) {}
+RayTracer::Math::RotationMatrix RayTracer::Plane::getMatrix(void) {return Math::RotationMatrix();}
 
 void RayTracer::Plane::display(void)
 {
@@ -288,6 +297,7 @@ void RayTracer::Plane::initAttributes(void)
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
     this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
     this->_setter.registerAttribute("scale", [&](Parsing::Object value) {this->setScale(static_cast<double>(value));});
+    this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<Math::Vector3D>(value));});
 }
 
 bool RayTracer::Plane::setAttribute(const std::string &key, Parsing::Object value)

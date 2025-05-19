@@ -9,7 +9,7 @@
 #include "Model.hpp"
 
 // Constructors
-RayTracer::Models::Model::Model(const std::shared_ptr<PluginsManager> &loader, const std::shared_ptr<IModels> &model)
+RayTracer::Models::Model::Model(const std::shared_ptr<ModelFactory> &loader, const std::shared_ptr<IModels> &model)
 {
     this->_loader = loader;
     this->_model = model;
@@ -32,7 +32,7 @@ std::shared_ptr<RayTracer::Models::IModels> RayTracer::Models::Model::getModel(v
     return this->_model;
 }
 
-std::shared_ptr<RayTracer::PluginsManager> RayTracer::Models::Model::getLoader(void) const
+std::shared_ptr<RayTracer::ModelFactory> RayTracer::Models::Model::getLoader(void) const
 {
     return this->_loader;
 }

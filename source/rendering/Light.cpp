@@ -9,7 +9,7 @@
 #include "Light.hpp"
 
 // Constructors
-RayTracer::Light::Light(const std::shared_ptr<PluginsManager> &loader, const std::shared_ptr<ILights> &light)
+RayTracer::Light::Light(const std::shared_ptr<LightFactory> &loader, const std::shared_ptr<ILights> &light)
 {
     this->_loader = loader;
     this->_light = light;
@@ -32,7 +32,7 @@ std::shared_ptr<RayTracer::ILights> RayTracer::Light::getLight(void) const
     return this->_light;
 }
 
-std::shared_ptr<RayTracer::PluginsManager> RayTracer::Light::getLoader(void) const
+std::shared_ptr<RayTracer::LightFactory> RayTracer::Light::getLoader(void) const
 {
     return this->_loader;
 }

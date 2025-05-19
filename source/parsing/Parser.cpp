@@ -46,8 +46,8 @@ std::vector<std::shared_ptr<RayTracer::Primitive>> RayTracer::Parsing::Parser::c
     for (int i = 0; i < primitivesConfig.length(); i++) {
         Object primitive = primitivesConfig.get()[i];
         std::string type = primitive.get("type");
-        RayTracer::PluginsManager loader("./plugins/" + type + ".so");
-        std::shared_ptr<IPrimitives> primitiveObj = loader.getInstance<RayTracer::IPrimitives>("createPrimitive");
+        PrimitiveFactory factory("./plugins/" + type + ".so");
+        std::shared_ptr<IPrimitives> primitiveObj = factory.create("createPrimitive");
 
         for (auto &[key, val] : primitive.asGroup()) {
             if (key == "type")
@@ -56,7 +56,8 @@ std::vector<std::shared_ptr<RayTracer::Primitive>> RayTracer::Parsing::Parser::c
                 throw RayTracer::Errors::PluginError("Can't set primitives: " + key);
         }
         primitiveObj->display();
-        primitives.push_back(std::make_shared<Primitive>(std::make_shared<RayTracer::PluginsManager>(loader), primitiveObj));
+        primitiveObj->scaling();
+        primitives.push_back(std::make_shared<Primitive>(std::make_shared<PrimitiveFactory>(factory), primitiveObj));
     }
     return primitives;
 }
@@ -69,17 +70,17 @@ std::vector<std::shared_ptr<RayTracer::Light>> RayTracer::Parsing::Parser::creat
     for (int i = 0; i < lightsConfig.length(); i++) {
         Object light = lightsConfig.get()[i];
         std::string type = light.get("type");
-        RayTracer::PluginsManager loader("./plugins/" + type + ".so");
-        std::shared_ptr<ILights> lightObj = loader.getInstance<RayTracer::ILights>("createLight");
+        LightFactory factory("./plugins/" + type + ".so");
+        std::shared_ptr<ILights> lightObj = factory.create("createLight");
 
         for (auto &[key, val] : light.asGroup()) {
             if (key == "type" || key == "intensity")
                 continue;
             if (!lightObj->setAttribute(key, val))
-                throw RayTracer::Errors::PluginError("Can't set light: " + key);
+                throw Errors::PluginError("Can't set light: " + key);
         }
         lightObj->display();
-        lights.push_back(std::make_shared<Light>(std::make_shared<RayTracer::PluginsManager>(loader), lightObj));
+        lights.push_back(std::make_shared<Light>(std::make_shared<LightFactory>(factory), lightObj));
     }
     return lights;
 }
@@ -92,8 +93,8 @@ std::vector<std::shared_ptr<RayTracer::Models::Model>> RayTracer::Parsing::Parse
     for (int i = 0; i < modelConfig.length(); i++) {
         Object light = modelConfig.get()[i];
         std::string name = light.get("name");
-        RayTracer::PluginsManager loader("./plugins/" + name + ".so");
-        std::shared_ptr<Models::IModels> modelObj = loader.getInstance<RayTracer::Models::IModels>("createModel");
+        ModelFactory factory("./plugins/" + name + ".so");
+        std::shared_ptr<Models::IModels> modelObj = factory.create("createModel");
 
         for (auto &[key, val] : light.asGroup()) {
             if (key == "name")
@@ -102,7 +103,7 @@ std::vector<std::shared_ptr<RayTracer::Models::Model>> RayTracer::Parsing::Parse
                 throw RayTracer::Errors::PluginError("Can't set model: " + key);
         }
         modelObj->display();
-        models.push_back(std::make_shared<Models::Model>(std::make_shared<RayTracer::PluginsManager>(loader), modelObj));
+        models.push_back(std::make_shared<Models::Model>(std::make_shared<ModelFactory>(factory), modelObj));
     }
     return models;
 }
@@ -148,13 +149,11 @@ std::map<std::string, std::shared_ptr<RayTracer::Texture>> RayTracer::Parsing::P
             if (!texture->setAttribute(key, val))
                 throw RayTracer::Errors::PluginError("Can't set texture: " + key);
         }
-
         texture->display();
         textures.emplace(textureObj.get("name"), texture);
     }
     return textures;
 }
-
 
 std::shared_ptr<RayTracer::Scene> RayTracer::Parsing::Parser::createScene(void)
 {
@@ -170,5 +169,8 @@ std::shared_ptr<RayTracer::Scene> RayTracer::Parsing::Parser::createScene(void)
             .addPrimitives(this->createPrimitives())
             .addBackgroundColor(sceneConfig.get("color").asColor())
             .addAntialiasingN(sceneConfig.get("antialiasingN"))
+            .addAmbientOcclusion(sceneConfig.get("ambientOcclusion"))
+            .addColorBleedStrength(sceneConfig.get("colorBleedStrength"))
+            .addShadingDetail(sceneConfig.get("shadingDetail"))
             .build();
 }

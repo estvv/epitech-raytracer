@@ -22,7 +22,7 @@ extern "C"
 
 std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Tetrahedron &tetrahedron)
 {
-    return os << "(Tetrahedron: (Color: " << tetrahedron.getColor() << "), (Centroid: " << tetrahedron.getCentroid() << "), (Axis: " << tetrahedron.getAxis() << "), (Rotation: " << tetrahedron.getRotation() << "), (Texture: " << tetrahedron.getTexture() << "))";
+    return os << "(Tetrahedron: (Color: " << tetrahedron.getColor() << "), (Centroid: " << tetrahedron.getCentroid() << "), (Axis: " << tetrahedron.getAxis() << "), (Texture: " << tetrahedron.getTexture() << "))";
 }
 
 // Constructors
@@ -37,11 +37,13 @@ RayTracer::Tetrahedron::Tetrahedron()
     this->_material = "";
     this->_texture = "";
     this->_centroid = RayTracer::Math::Point3D();
+    this->_rotationMatrix = Math::RotationMatrix();
+    this->_scale = 0;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Tetrahedron::Tetrahedron(Color color, Math::Point3D centroid, Math::Axis axis, double rotation, std::string material, std::string texture)
+RayTracer::Tetrahedron::Tetrahedron(Color color, Math::Point3D centroid, Math::Axis axis, std::string material, std::string texture, double scale)
 {
     this->_color = color;
     this->_axis = axis;
@@ -50,10 +52,9 @@ RayTracer::Tetrahedron::Tetrahedron(Color color, Math::Point3D centroid, Math::A
     this->_b = RayTracer::Math::Point3D(centroid.getX() + 0.5, centroid.getY() - 0.33, centroid.getZ() - 0.335);
     this->_c = RayTracer::Math::Point3D(centroid.getX(), centroid.getY() - 0.33, centroid.getZ() + 0.835);
     this->_d = RayTracer::Math::Point3D(centroid.getX(), centroid.getY() + 0.834, centroid.getZ() + 0.33);
-    this->_rotation = rotation;
     this->_material = material;
     this->_texture = texture;
-    this->rotation();
+    this->_scale = scale;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -63,7 +64,6 @@ RayTracer::Tetrahedron::Tetrahedron(const Tetrahedron &tetrahedron)
     this->setColor(tetrahedron.getColor());
     this->setCentroid(tetrahedron.getCentroid());
     this->setAxis(tetrahedron.getAxis());
-    this->setRotation(tetrahedron.getRotation());
     this->setMaterial(tetrahedron.getMaterial());
     this->setTexture(tetrahedron.getTexture());
 }
@@ -73,7 +73,6 @@ RayTracer::Tetrahedron::Tetrahedron(Tetrahedron &&tetrahedron)
     this->setColor(tetrahedron.getColor());
     this->setCentroid(tetrahedron.getCentroid());
     this->setAxis(tetrahedron.getAxis());
-    this->setRotation(tetrahedron.getRotation());
     this->setMaterial(tetrahedron.getMaterial());
     this->setTexture(tetrahedron.getTexture());
 }
@@ -89,7 +88,6 @@ RayTracer::Tetrahedron &RayTracer::Tetrahedron::operator=(const Tetrahedron &tet
     this->setColor(tetrahedron.getColor());
     this->setCentroid(tetrahedron.getCentroid());
     this->setAxis(tetrahedron.getAxis());
-    this->setRotation(tetrahedron.getRotation());
     this->setMaterial(tetrahedron.getMaterial());
     this->setTexture(tetrahedron.getTexture());
     return *this;
@@ -100,7 +98,6 @@ RayTracer::Tetrahedron &RayTracer::Tetrahedron::operator=(Tetrahedron &&tetrahed
     this->setColor(tetrahedron.getColor());
     this->setCentroid(tetrahedron.getCentroid());
     this->setAxis(tetrahedron.getAxis());
-    this->setRotation(tetrahedron.getRotation());
     this->setMaterial(tetrahedron.getMaterial());
     this->setTexture(tetrahedron.getTexture());
     return *this;
@@ -108,12 +105,12 @@ RayTracer::Tetrahedron &RayTracer::Tetrahedron::operator=(Tetrahedron &&tetrahed
 
 bool RayTracer::Tetrahedron::operator==(const Tetrahedron &obj) const
 {
-    return this->getRotation() == obj.getRotation() && this->getAxis() == obj.getAxis() && this->getColor() == obj.getColor() && this->getMaterial() == obj.getMaterial()  && this->getTexture() == obj.getTexture();
+    return this->getAxis() == obj.getAxis() && this->getColor() == obj.getColor() && this->getMaterial() == obj.getMaterial()  && this->getTexture() == obj.getTexture();
 }
 
 bool RayTracer::Tetrahedron::operator!=(const Tetrahedron &obj) const
 {
-    return this->getRotation() != obj.getRotation() || this->getAxis() != obj.getAxis() || this->getColor() != obj.getColor() || this->getMaterial() != obj.getMaterial() || this->getTexture() != obj.getTexture();
+    return this->getAxis() != obj.getAxis() || this->getColor() != obj.getColor() || this->getMaterial() != obj.getMaterial() || this->getTexture() != obj.getTexture();
 }
 
 // Getters
@@ -132,10 +129,6 @@ RayTracer::Math::Axis RayTracer::Tetrahedron::getAxis(void) const
     return this->_axis;
 }
 
-double RayTracer::Tetrahedron::getRotation(void) const
-{
-    return this->_rotation;
-}
 
 std::string RayTracer::Tetrahedron::getMaterial(void) const
 {
@@ -165,7 +158,6 @@ void RayTracer::Tetrahedron::setCentroid(const RayTracer::Math::Point3D centroid
     this->_b = RayTracer::Math::Point3D(centroid.getX() + 0.5, centroid.getY() - 0.33, centroid.getZ() - 0.335);
     this->_c = RayTracer::Math::Point3D(centroid.getX(), centroid.getY() - 0.33, centroid.getZ() + 0.835);
     this->_d = RayTracer::Math::Point3D(centroid.getX(), centroid.getY() + 0.834, centroid.getZ() + 0.33);
-    this->rotation();
 }
 
 void RayTracer::Tetrahedron::setAxis(const RayTracer::Math::Axis &axis)
@@ -173,9 +165,21 @@ void RayTracer::Tetrahedron::setAxis(const RayTracer::Math::Axis &axis)
     this->_axis = axis;
 }
 
-void RayTracer::Tetrahedron::setRotation(const double &rotation)
+void RayTracer::Tetrahedron::setRotation(const Math::RotationMatrix &rotation)
 {
-    this->_rotation = rotation;
+    this->_rotationMatrix = Math::RotationMatrix(rotation);
+
+    // Transform base and apex points relative to centroid
+    auto localize = [&](Math::Point3D &p) {
+        Math::Vector3D rel = p - this->_centroid;
+        rel = this->_rotationMatrix.applyMatrix(rel);
+        p = this->_centroid + rel;
+    };
+
+    localize(this->_a);
+    localize(this->_b);
+    localize(this->_c);
+    localize(this->_d);
 }
 
 void RayTracer::Tetrahedron::setMaterial(const std::string &material)
@@ -188,15 +192,29 @@ void RayTracer::Tetrahedron::setTexture(const std::string &texture)
     this->_texture = texture;
 }
 
+void RayTracer::Tetrahedron::setScale(double scale)
+{
+    this->_scale = scale;
+}
+
 // Methods
+void RayTracer::Tetrahedron::scaling(void)
+{
+}
+
 RayTracer::Math::Vector3D RayTracer::Tetrahedron::normalAt(const RayTracer::Math::Point3D &point[[maybe_unused]]) const
 {
-    auto &[p1, p2, p3] = this->_lastFace;
+    const auto &[p1, p2, p3] = this->_lastFace;
 
+    // Compute local-space normal
     RayTracer::Math::Vector3D edge1 = p2 - p1;
     RayTracer::Math::Vector3D edge2 = p3 - p1;
+    RayTracer::Math::Vector3D localNormal = edge1.cross(edge2).normalized();
 
-    return edge1.cross(edge2).normalized();
+    // Transform normal to world space correctly (with inverse transpose)
+    RayTracer::Math::Vector3D worldNormal = this->_rotationMatrix.applyMatrix(localNormal).normalized();
+
+    return worldNormal;
 }
 
 double HitFace(const RayTracer::Ray &ray, RayTracer::Math::Point3D p1, RayTracer::Math::Point3D p2, RayTracer::Math::Point3D p3)
@@ -232,25 +250,29 @@ double RayTracer::Tetrahedron::getHitDistance(const RayTracer::Ray &ray) const
 {
     double closestT = INFINITY;
 
-    double t = HitFace(ray, this->_a, this->_b, this->_c);
+    RayTracer::Math::Point3D origin = this->_centroid + this->_rotationMatrix.applyInvertedMatrix(ray.getOrigin() - this->_centroid);
+    RayTracer::Math::Vector3D direction = this->_rotationMatrix.applyInvertedMatrix(ray.getDirection());
+    RayTracer::Ray localRay(origin, direction);
+
+    double t = HitFace(localRay, this->_a, this->_b, this->_c);
     if (t < closestT && t > EPSILON) {
         this->_lastFace = {this->_a, this->_b, this->_c};
             closestT = t;
     }
 
-    t = HitFace(ray, this->_a, this->_c, this->_d);
+    t = HitFace(localRay, this->_a, this->_c, this->_d);
     if (t < closestT && t > EPSILON) {
         this->_lastFace = {this->_a, this->_c, this->_d};
         closestT = t;
     }
 
-    t = HitFace(ray, this->_a, this->_d, this->_b);
+    t = HitFace(localRay, this->_a, this->_d, this->_b);
     if (t < closestT && t > EPSILON) {
         this->_lastFace = {this->_a, this->_d, this->_b};
         closestT = t;
     }
 
-    t = HitFace(ray, this->_b, this->_d, this->_c);
+    t = HitFace(localRay, this->_b, this->_d, this->_c);
     if (t < closestT && t > EPSILON) {
         this->_lastFace = {this->_b, this->_d, this->_c};
         closestT = t;
@@ -259,12 +281,9 @@ double RayTracer::Tetrahedron::getHitDistance(const RayTracer::Ray &ray) const
     return closestT;
 }
 
-void RayTracer::Tetrahedron::rotation(void)
+RayTracer::Math::RotationMatrix RayTracer::Tetrahedron::getMatrix(void)
 {
-    this->_a.rotation(this->_rotation, this->_centroid, this->_axis);
-    this->_b.rotation(this->_rotation, this->_centroid, this->_axis);
-    this->_c.rotation(this->_rotation, this->_centroid, this->_axis);
-    this->_d.rotation(this->_rotation, this->_centroid, this->_axis);
+    return this->_rotationMatrix;
 }
 
 void RayTracer::Tetrahedron::display(void)
@@ -278,7 +297,7 @@ std::pair<double, double> RayTracer::Tetrahedron::getUV(Math::Point3D &point) co
 
     RayTracer::Math::Vector3D v0v1 = v1 - v0;
     RayTracer::Math::Vector3D v0v2 = v2 - v0;
-    RayTracer::Math::Vector3D v0p = point - v0;
+    RayTracer::Math::Vector3D v0p = this->_rotationMatrix.applyInvertedMatrix(point) - v0;
 
     double d00 = v0v1.dot(v0v1);
     double d01 = v0v1.dot(v0v2);
@@ -309,11 +328,12 @@ void RayTracer::Tetrahedron::initAttributes(void)
 {
     this->_setter.registerAttribute("color", [&](Parsing::Object value) {this->setColor(static_cast<Color>(value));});
     this->_setter.registerAttribute("axis", [&](Parsing::Object value) {this->setAxis(static_cast<Math::Axis>(value));});
-    this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<double>(value));});
+    this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<Math::RotationMatrix>(value));});
     this->_setter.registerAttribute("position", [&](Parsing::Object value) {this->setCentroid(static_cast<Math::Point3D>(value));});
-    this->_setter.registerAttribute("angle", [&](Parsing::Object value) {this->setRotation(static_cast<double>(value));});
+    this->_setter.registerAttribute("angle", [&](Parsing::Object value) {this->setRotation(static_cast<Math::Vector3D>(value));});
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
     this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
+    this->_setter.registerAttribute("scale", [&](Parsing::Object value) {this->setScale(static_cast<double>(value));});
 }
 
 bool RayTracer::Tetrahedron::setAttribute(const std::string &key, Parsing::Object value)

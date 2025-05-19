@@ -24,7 +24,7 @@ extern "C"
 
 std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::limitedCone &cone)
 {
-    return os << "(limited Cone: (Color: " << cone.getColor() << "), (Center: " << cone.getCenter() << "), (Radius: " << cone.getRadius() << "), (Height: " << cone.getHeight() << "), , (Rotation: " << cone.getRotation() << "), , (Height: " << cone.getHeight() << "), (Axis: " << cone.getAxis() << "), (Texture: " << cone.getTexture() << "))";
+    return os << "(limited Cone: (Color: " << cone.getColor() << "), (Center: " << cone.getCenter() << "), (Radius: " << cone.getRadius() << "), (Height: " << cone.getHeight() << "), (Axis: " << cone.getAxis() << "), (Texture: " << cone.getTexture() << "))";
 }
 
 // Constructors
@@ -37,11 +37,12 @@ RayTracer::limitedCone::limitedCone()
     this->_axis = Math::Axis::NONE;
     this->_material = "";
     this->_texture = "";
+    this->_scale = 0;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::limitedCone::limitedCone(Color color, double radius, double height, double rotation, Math::Point3D center, Math::Axis axis, std::string material, std::string texture)
+RayTracer::limitedCone::limitedCone(Color color, double radius, double height, double rotation, Math::Point3D center, Math::Axis axis, std::string material, std::string texture, double scale)
 {
     this->_color = color;
     this->_center = center;
@@ -52,6 +53,7 @@ RayTracer::limitedCone::limitedCone(Color color, double radius, double height, d
     this->_axis = axis;
     this->_material = material;
     this->_texture = texture;
+    this->_scale = scale;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -62,7 +64,6 @@ RayTracer::limitedCone::limitedCone(const limitedCone &cone)
     this->setCenter(cone.getCenter());
     this->setRadius(cone.getRadius());
     this->setHeight(cone.getHeight());
-    this->setRotation(cone.getRotation());
     this->setAxis(cone.getAxis());
     this->setMaterial(cone.getMaterial());
     this->setTexture(cone.getTexture());
@@ -74,7 +75,6 @@ RayTracer::limitedCone::limitedCone(limitedCone &&cone)
     this->setCenter(cone.getCenter());
     this->setRadius(cone.getRadius());
     this->setHeight(cone.getHeight());
-    this->setRotation(cone.getRotation());
     this->setAxis(cone.getAxis());
     this->setMaterial(cone.getMaterial());
     this->setTexture(cone.getTexture());
@@ -92,7 +92,6 @@ RayTracer::limitedCone &RayTracer::limitedCone::operator=(const limitedCone &con
     this->setCenter(cone.getCenter());
     this->setRadius(cone.getRadius());
     this->setHeight(cone.getHeight());
-    this->setRotation(cone.getRotation());
     this->setAxis(cone.getAxis());
     this->setMaterial(cone.getMaterial());
     this->setTexture(cone.getTexture());
@@ -105,7 +104,6 @@ RayTracer::limitedCone &RayTracer::limitedCone::operator=(limitedCone &&cone)
     this->setCenter(cone.getCenter());
     this->setRadius(cone.getRadius());
     this->setHeight(cone.getHeight());
-    this->setRotation(cone.getRotation());
     this->setAxis(cone.getAxis());
     this->setMaterial(cone.getMaterial());
     this->setTexture(cone.getTexture());
@@ -114,12 +112,12 @@ RayTracer::limitedCone &RayTracer::limitedCone::operator=(limitedCone &&cone)
 
 bool RayTracer::limitedCone::operator==(const limitedCone &obj) const
 {
-    return this->getRotation() == obj.getRotation() && this->getAxis() == obj.getAxis() && this->getColor() == obj.getColor() && this->getMaterial() == obj.getMaterial() && this->getCenter() == obj.getCenter() && this->getTexture() == obj.getTexture();
+    return this->getAxis() == obj.getAxis() && this->getColor() == obj.getColor() && this->getMaterial() == obj.getMaterial() && this->getCenter() == obj.getCenter() && this->getTexture() == obj.getTexture();
 }
 
 bool RayTracer::limitedCone::operator!=(const limitedCone &obj) const
 {
-    return this->getRotation() != obj.getRotation() || this->getAxis() != obj.getAxis() || this->getColor() != obj.getColor() || this->getMaterial() != obj.getMaterial() || this->getCenter() != obj.getCenter() || this->getTexture() != obj.getTexture();
+    return this->getAxis() != obj.getAxis() || this->getColor() != obj.getColor() || this->getMaterial() != obj.getMaterial() || this->getCenter() != obj.getCenter() || this->getTexture() != obj.getTexture();
 }
 
 // Getters
@@ -146,11 +144,6 @@ RayTracer::Color RayTracer::limitedCone::getColor(void) const
 std::string RayTracer::limitedCone::getType(void) const
 {
     return "limitedCone";
-}
-
-double RayTracer::limitedCone::getRotation(void) const
-{
-    return this->_rotation;
 }
 
 RayTracer::Math::Axis RayTracer::limitedCone::getAxis(void) const
@@ -189,9 +182,9 @@ void RayTracer::limitedCone::setColor(Color color)
     this->_color = color;
 }
 
-void RayTracer::limitedCone::setRotation(const double &rotation)
+void RayTracer::limitedCone::setRotation(const Math::Vector3D rotation)
 {
-    this->_rotation = rotation;
+    this->_rotationMatrix = Math::RotationMatrix(rotation);
 }
 
 void RayTracer::limitedCone::setAxis(const Math::Axis &axis)
@@ -209,10 +202,21 @@ void RayTracer::limitedCone::setTexture(const std::string &texture)
     this->_texture = texture;
 }
 
+void RayTracer::limitedCone::setScale(double scale)
+{
+    this->_scale = scale;
+}
+
 // Methods
+void RayTracer::limitedCone::scaling(void)
+{
+    this->_height *= this->_scale;
+    this->_radius *= this->_scale;
+}
+
 RayTracer::Math::Vector3D RayTracer::limitedCone::normalAt(const RayTracer::Math::Point3D &point) const
 {
-    Math::Vector3D localPoint = point - this->_center;
+    Math::Vector3D localPoint = this->_rotationMatrix.applyInvertedMatrix(point) -  this->_rotationMatrix.applyInvertedMatrix(this->_center);
 
     double x = localPoint.getX();
     double y = localPoint.getY();
@@ -222,15 +226,16 @@ RayTracer::Math::Vector3D RayTracer::limitedCone::normalAt(const RayTracer::Math
     double k2 = k * k;
 
     Math::Vector3D normal(x, y, k2 * z);
-    return normal.normalized();
+    return this->_rotationMatrix.applyMatrix(normal).normalized();
 }
 
 double RayTracer::limitedCone::getHitDistance(const RayTracer::Ray &ray) const
 {
-    RayTracer::Math::Vector3D dir = ray.getDirection().normalized();
-    RayTracer::Math::Vector3D origin = ray.getOrigin() - this->_center;
+    RayTracer::Ray localRay = {this->_rotationMatrix.applyInvertedMatrix(ray.getOrigin()), this->_rotationMatrix.applyInvertedMatrix(ray.getDirection())};
+    RayTracer::Math::Vector3D dir = localRay.getDirection().normalized();
+    RayTracer::Math::Vector3D origin = localRay.getOrigin() - this->_rotationMatrix.applyInvertedMatrix(this->_center);
 
-    
+
     double dx = dir.getX();
     double dy = dir.getY();
     double dz = dir.getZ();
@@ -263,11 +268,9 @@ double RayTracer::limitedCone::getHitDistance(const RayTracer::Ray &ray) const
     return INFINITY;
 }
 
-void RayTracer::limitedCone::rotation(void)
+RayTracer::Math::RotationMatrix RayTracer::limitedCone::getMatrix(void)
 {
-    std::cout << this->getCenter().getX() << " " << this->getCenter().getY() << " " << this->getCenter().getZ() << std::endl;
-    this->setCenter(this->getCenter().rotation(this->_rotation, this->getCenter(), this->getAxis()));
-    std::cout << this->getCenter().getX() << " " << this->getCenter().getY() << " " << this->getCenter().getZ() << std::endl;
+    return this->_rotationMatrix;
 }
 
 void RayTracer::limitedCone::display(void)
@@ -277,7 +280,8 @@ void RayTracer::limitedCone::display(void)
 
 std::pair<double, double> RayTracer::limitedCone::getUV(Math::Point3D &point) const
 {
-    Math::Vector3D dp = point - this->_center;
+    Math::Vector3D dp = this->_rotationMatrix.applyInvertedMatrix(point) - this->_rotationMatrix.applyInvertedMatrix(this->_center);
+
     double halfHeight = this->_height / 2.0;
 
     if (std::abs(dp.getZ() + halfHeight) < 1e-6) {
@@ -301,10 +305,11 @@ void RayTracer::limitedCone::initAttributes(void)
     this->_setter.registerAttribute("position", [&](Parsing::Object value) {this->setCenter(static_cast<Math::Point3D>(value));});
     this->_setter.registerAttribute("radius", [&](Parsing::Object value) {this->setRadius(static_cast<double>(value));});
     this->_setter.registerAttribute("height", [&](Parsing::Object value) {this->setHeight(static_cast<double>(value));});
-    this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<double>(value));});
+    this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<Math::Vector3D>(value));});
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
     this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
     this->_setter.registerAttribute("axis", [&](Parsing::Object value) {this->setAxis(static_cast<Math::Axis>(value));});
+    this->_setter.registerAttribute("scale", [&](Parsing::Object value) {this->setScale(static_cast<double>(value));});
 }
 
 bool RayTracer::limitedCone::setAttribute(const std::string &key, Parsing::Object value)

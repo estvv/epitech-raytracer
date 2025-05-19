@@ -35,11 +35,12 @@ RayTracer::Torus::Torus()
     this->_externRadius = 0;
     this->_material = "";
     this->_texture = "";
+    this->_scale = 0;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Torus::Torus(Color color, double centerRadius, double externRadius, Math::Point3D center, std::string material, std::string texture)
+RayTracer::Torus::Torus(Color color, double centerRadius, double externRadius, Math::Point3D center, std::string material, std::string texture, double scale)
 {
     this->_color = color;
     this->_center = center;
@@ -47,6 +48,7 @@ RayTracer::Torus::Torus(Color color, double centerRadius, double externRadius, M
     this->_externRadius = externRadius;
     this->_material = material;
     this->_texture = texture;
+    this->_scale = scale;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -186,81 +188,57 @@ void RayTracer::Torus::setTexture(const std::string &texture)
     this->_texture = texture;
 }
 
-RayTracer::Math::Vector3D RayTracer::Torus::normalAt(const RayTracer::Math::Point3D &point) const
+void RayTracer::Torus::setRotation(const Math::Vector3D rotation)
 {
-    // Convert point to torus local space
-    Math::Vector3D p = point - this->_center;
+    this->_rotationMatrix = Math::RotationMatrix(rotation);
+}
 
-    if (this->getAxis() == Math::X) {
-        const double yz_dist = std::sqrt(std::pow(p.getY(),2) + std::pow(p.getZ(), 2));
-        if (RayTracer::Math::Equation::isZero(yz_dist))
-            return Math::Vector3D(p.getX(), 0, 0).normalized();
-        const double scale = this->_centerRadius / yz_dist;
-        Math::Vector3D ringcenter (0.0, p.getY() * scale, p.getZ() * scale);
-        return (p - ringcenter).normalized();
-    } else if (this->getAxis() == Math::Y) {
-        const double xz_dist = std::sqrt(std::pow(p.getX(),2) + std::pow(p.getZ(), 2));
-        if (RayTracer::Math::Equation::isZero(xz_dist)) {
-            return Math::Vector3D(0, p.getY(), 0).normalized();
-        }
-        const double scale = this->_centerRadius / xz_dist;
-        Math::Vector3D ringCenter(p.getX() * scale, 0.0, p.getZ() * scale);
-        // Vector from ringCenter to point is the normal
-        return (p - ringCenter).normalized();
-    } else if (this->getAxis() == Math::Z){
-        const double xy_dist = std::sqrt(std::pow(p.getY(),2) + std::pow(p.getY(), 2));
-        if (RayTracer::Math::Equation::isZero(xy_dist)) {
-            return Math::Vector3D(0, 0, p.getZ()).normalized();
-        }
-        const double scale = this->_centerRadius / xy_dist;
-        Math::Vector3D ringCenter(p.getX() * scale, p.getY() * scale, 0);
-        // Vector from ringCenter to point is the normal
-        return (p - ringCenter).normalized();
-    } else {
-        return {0,0,0};
-    }
+void RayTracer::Torus::setScale(double scale)
+{
+    this->_scale = scale;
+}
+
+// Methods
+void RayTracer::Torus::scaling(void)
+{
 }
 
 double RayTracer::Torus::getHitDistance(const RayTracer::Ray &ray) const
 {
-// Ray components
-    if (this->getAxis() == Math::Axis::NONE)
+    if (this->getAxis() != Math::Axis::Y)
         return INFINITY;
-    Math::Vector3D O = ray.getOrigin() - this->_center;
-    Math::Vector3D D = ray.getDirection();
 
-    // Constants
-    double R = this->_centerRadius;
-    double r = this->_externRadius;
+    // Transform ray to torus local space (Y-axis aligned)
+    RayTracer::Ray localRay = {this->_rotationMatrix.applyInvertedMatrix(ray.getOrigin()), this->_rotationMatrix.applyInvertedMatrix(ray.getDirection())};
 
+    Math::Vector3D O = localRay.getOrigin() - this->_rotationMatrix.applyInvertedMatrix(this->_center);
+    Math::Vector3D D = localRay.getDirection();
 
-    double sum_d_sq = D.dot(D);
-    double sum_o_sq = O.dot(O);
-    double dot_od = D.dot(O);
+    // Torus parameters
+    double R = this->_centerRadius;  // major radius (distance from center to tube center)
+    double r = this->_externRadius;  // minor radius (tube radius)
 
-    double k = sum_o_sq + std::pow(R, 2) - std::pow(r, 2);
-    double G, H, e;
+    // Precompute values
+    double ox = O.getX(), oy = O.getY(), oz = O.getZ();
+    double dx = D.getX(), dy = D.getY(), dz = D.getZ();
 
-    if (this->_axis == Math::Axis::X) {
-        G = 4.0 * std::pow(R, 2) * (D.getY() * O.getY() + D.getZ() * O.getZ());
-        H = 4.0 * std::pow(R, 2) * (std::pow(D.getY(), 2) + std::pow(D.getZ(), 2));
-        e = k * k - 4.0 * R*R * (std::pow(O.getY(), 2) + std::pow(O.getZ(), 2));
-    } else if (this->_axis == Math::Axis::Y) {
-        G = 4.0 * std::pow(R, 2) * (D.getX() * O.getX() + D.getZ() * O.getZ());
-        H = 4.0 * std::pow(R, 2) * (std::pow(D.getX(), 2) + std::pow(D.getZ(), 2));
-        e = k * k - 4.0 * R*R * (std::pow(O.getX(), 2) + std::pow(O.getZ(), 2));
-    } else {
-        G = 4.0 * std::pow(R, 2) * (D.getX() * O.getX() + D.getY() * O.getY());
-        H = 4.0 * std::pow(R, 2) * (std::pow(D.getX(), 2) + std::pow(D.getY(), 2));
-        e = k * k - 4.0 * R*R * (std::pow(O.getX(), 2) + std::pow(O.getY(), 2));
-    }
+    // For Y-axis aligned torus: (sqrt(x² + z²) - R)² + y² = r²
+    double sum_d_sq = dx*dx + dy*dy + dz*dz;
+    double sum_o_sq = ox*ox + oy*oy + oz*oz;
+    double dot_od = ox*dx + oy*dy + oz*dz;
+    double R_sq = R*R;
+    double r_sq = r*r;
 
-    // Final coefficients
+    // Quartic equation coefficients for Y-axis aligned torus
     double a = sum_d_sq * sum_d_sq;
     double b = 4.0 * sum_d_sq * dot_od;
-    double c = 2.0 * sum_d_sq * k + 4.0 * dot_od * dot_od - H;
-    double d = 4.0 * dot_od * k - G;
-
+    double c = 2.0 * sum_d_sq * (sum_o_sq - (R_sq + r_sq)) +
+               4.0 * dot_od * dot_od +
+               4.0 * R_sq * dy*dy;
+    double d = 4.0 * dot_od * (sum_o_sq - (R_sq + r_sq)) +
+               8.0 * R_sq * oy*dy;
+    double e = (sum_o_sq - (R_sq + r_sq)) * (sum_o_sq - (R_sq + r_sq)) -
+               4.0 * R_sq * (r_sq - oy*oy);
 
     std::vector<double> roots = RayTracer::Math::Equation::solveQuartic(a, b, c, d, e);
 
@@ -276,46 +254,44 @@ double RayTracer::Torus::getHitDistance(const RayTracer::Ray &ray) const
     return std::isfinite(t) ? t : INFINITY;
 }
 
+RayTracer::Math::Vector3D RayTracer::Torus::normalAt(const RayTracer::Math::Point3D &point) const
+{
+    // Convert point to torus local space (Y-axis aligned)
+    Math::Vector3D p = this->_rotationMatrix.applyInvertedMatrix(point) - this->_rotationMatrix.applyInvertedMatrix(this->_center);
+    double x = p.getX(), y = p.getY(), z = p.getZ();
+    double R = this->_centerRadius;
+
+    // For Y-axis aligned torus: (sqrt(x² + z²) - R)² + y² = r²
+    double sum_xz_sq = x*x + z*z;
+    double sqrt_xz = sqrt(sum_xz_sq);
+
+    // Handle degenerate case (point on Y-axis)
+    if (sqrt_xz < 1e-6) {
+        return Math::Vector3D(0, (y > 0) ? 1 : -1, 0);
+    }
+
+    // Compute normal components
+    double nx = x * (1.0 - R / sqrt_xz);
+    double ny = y;
+    double nz = z * (1.0 - R / sqrt_xz);
+    Math::Vector3D normal = Math::Vector3D(nx, ny, nz);
+
+    return this->_rotationMatrix.applyMatrix(normal).normalized();
+}
+
 std::pair<double, double> RayTracer::Torus::getUV(Math::Point3D &point) const
 {
-    if (this->_center.getX() == 0 && this->_center.getY() == 0 && this->_center.getZ() == 0)
-        return {0.0, 0.0};
+    Math::Vector3D p = this->_rotationMatrix.applyInvertedMatrix(point) - this->_rotationMatrix.applyInvertedMatrix(this->_center);
+    double x = p.getX(), y = p.getY(), z = p.getZ();
+    double R = this->_centerRadius;
 
-    Math::Vector3D p = point - this->_center;
-    double u = 0.0;
-    double v = 0.0;
+    // Calculate U (around the torus)
+    double phi = atan2(z, x);
+    double u = (phi + M_PI) / (2.0 * M_PI);
 
-    try {
-        if (this->_axis == Math::Axis::X) {
-            double phi = std::atan2(p.getZ(), p.getY());
-            double r = std::sqrt(p.getY() * p.getY() + p.getZ() * p.getZ());
-            double theta = std::atan2(p.getX(), r - this->_centerRadius);
-
-            u = (phi + M_PI) / (2.0 * M_PI);
-            v = (theta + M_PI) / (2.0 * M_PI);
-
-        } else if (this->_axis == Math::Axis::Y) {
-            double phi = std::atan2(p.getZ(), p.getX());
-            double r = std::sqrt(p.getX() * p.getX() + p.getZ() * p.getZ());
-            double theta = std::atan2(p.getY(), r - this->_centerRadius);
-
-            u = (phi + M_PI) / (2.0 * M_PI);
-            v = (theta + M_PI) / (2.0 * M_PI);
-
-        } else if (this->_axis == Math::Axis::Z) {
-            double phi = std::atan2(p.getY(), p.getX());
-            double r = std::sqrt(p.getX() * p.getX() + p.getY() * p.getY());
-            double theta = std::atan2(p.getZ(), r - this->_centerRadius);
-
-            u = (phi + M_PI) / (2.0 * M_PI);
-            v = (theta + M_PI) / (2.0 * M_PI);
-        } else {
-            Logger::error("Torus::getUV: Invalid axis!");
-        }
-    } catch (...) {
-        Logger::error("Torus::getUV: Exception thrown!");
-        return {0.0, 0.0};
-    }
+    // Calculate V (around the tube)
+    double theta = atan2(y, sqrt(x*x + z*z) - R);
+    double v = (theta + M_PI) / (2.0 * M_PI);
 
     return {u, v};
 }
@@ -330,9 +306,13 @@ void RayTracer::Torus::initAttributes(void)
     this->_setter.registerAttribute("axis", [&](Parsing::Object value) {this->setAxis(static_cast<Math::Axis>(value));});
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
     this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
+    this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<Math::Vector3D>(value));});
+    this->_setter.registerAttribute("scale", [&](Parsing::Object value) {this->setScale(static_cast<double>(value));});
 }
 
-void RayTracer::Torus::rotation(void) {}
+void RayTracer::Torus::rotation(void)
+{
+}
 
 void RayTracer::Torus::display(void)
 {

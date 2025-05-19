@@ -22,7 +22,7 @@ extern "C"
 
 std::ostream &RayTracer::operator<<(std::ostream &os, const RayTracer::Pyramid &Pyramid)
 {
-    return os << "(Pyramid: (Color: " << Pyramid.getColor() << "), (Centroid: " << Pyramid.getCentroid() << "), (Axis: " << Pyramid.getAxis() << ")), (Material: " << Pyramid.getMaterial() << "), (Rotation: " << Pyramid.getRotation() << "), (Texture: " << Pyramid.getTexture() << "))";
+    return os << "(Pyramid: (Color: " << Pyramid.getColor() << "), (Centroid: " << Pyramid.getCentroid() << "), (Axis: " << Pyramid.getAxis() << ")), (Material: " << Pyramid.getMaterial() << "), (Texture: " << Pyramid.getTexture() << "))";
 }
 
 // Constructors
@@ -36,14 +36,15 @@ RayTracer::Pyramid::Pyramid()
     this->_e = RayTracer::Math::Point3D();
     this->_axis = RayTracer::Math::NONE;
     this->_centroid = RayTracer::Math::Point3D();
+    this->_rotationMatrix = RayTracer::Math::RotationMatrix();
     this->_material = "";
     this->_texture = "";
+    this->_scale = 0;
     this->initAttributes();
-    this->rotation();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
 
-RayTracer::Pyramid::Pyramid(Color color, Math::Point3D centroid, Math::Axis axis, double rotation, std::string material, std::string texture)
+RayTracer::Pyramid::Pyramid(Color color, Math::Point3D centroid, Math::Axis axis, std::string material, std::string texture, double scale)
 {
     this->_color = color;
     this->_axis = axis;
@@ -53,10 +54,9 @@ RayTracer::Pyramid::Pyramid(Color color, Math::Point3D centroid, Math::Axis axis
     this->_c = RayTracer::Math::Point3D(centroid.getX() + 0.5, centroid.getY() + 0.5, centroid.getZ());
     this->_d = RayTracer::Math::Point3D(centroid.getX() - 0.5, centroid.getY() + 0.5, centroid.getZ());
     this->_e = RayTracer::Math::Point3D(centroid.getX(), centroid.getY(), centroid.getZ() + 1);
-    this->_rotation = rotation;
     this->_material = material;
     this->_texture = texture;
-    this->rotation();
+    this->_scale = scale;
     this->initAttributes();
     Logger::info("Construction of: " + Logger::coloring(toString(*this), MY_GREEN));
 }
@@ -66,7 +66,6 @@ RayTracer::Pyramid::Pyramid(const Pyramid &Pyramid)
     this->setColor(Pyramid.getColor());
     this->setCentroid(Pyramid.getCentroid());
     this->setAxis(Pyramid.getAxis());
-    this->setRotation(Pyramid.getRotation());
     this->setMaterial(Pyramid.getMaterial());
     this->setTexture(Pyramid.getTexture());
 }
@@ -76,7 +75,6 @@ RayTracer::Pyramid::Pyramid(Pyramid &&Pyramid)
     this->setColor(Pyramid.getColor());
     this->setCentroid(Pyramid.getCentroid());
     this->setAxis(Pyramid.getAxis());
-    this->setRotation(Pyramid.getRotation());
     this->setMaterial(Pyramid.getMaterial());
     this->setTexture(Pyramid.getTexture());
 }
@@ -92,7 +90,6 @@ RayTracer::Pyramid &RayTracer::Pyramid::operator=(const Pyramid &Pyramid)
     this->setColor(Pyramid.getColor());
     this->setCentroid(Pyramid.getCentroid());
     this->setAxis(Pyramid.getAxis());
-    this->setRotation(Pyramid.getRotation());
     this->setMaterial(Pyramid.getMaterial());
     this->setTexture(Pyramid.getTexture());
     return *this;
@@ -103,7 +100,6 @@ RayTracer::Pyramid &RayTracer::Pyramid::operator=(Pyramid &&Pyramid)
     this->setColor(Pyramid.getColor());
     this->setCentroid(Pyramid.getCentroid());
     this->setAxis(Pyramid.getAxis());
-    this->setRotation(Pyramid.getRotation());
     this->setMaterial(Pyramid.getMaterial());
     this->setTexture(Pyramid.getTexture());
     return *this;
@@ -111,12 +107,12 @@ RayTracer::Pyramid &RayTracer::Pyramid::operator=(Pyramid &&Pyramid)
 
 bool RayTracer::Pyramid::operator==(const Pyramid &obj) const
 {
-    return this->getRotation() == obj.getRotation() && this->getAxis() == obj.getAxis() && this->getColor() == obj.getColor() && this->getMaterial() == obj.getMaterial() && this->getCentroid() == obj.getCentroid() && this->getTexture() == obj.getTexture();
+    return this->getAxis() == obj.getAxis() && this->getColor() == obj.getColor() && this->getMaterial() == obj.getMaterial() && this->getCentroid() == obj.getCentroid() && this->getTexture() == obj.getTexture();
 }
 
 bool RayTracer::Pyramid::operator!=(const Pyramid &obj) const
 {
-    return this->getRotation() != obj.getRotation() || this->getAxis() != obj.getAxis() || this->getColor() != obj.getColor() || this->getMaterial() != obj.getMaterial() || this->getCentroid() != obj.getCentroid() || this->getTexture() != obj.getTexture();
+    return this->getAxis() != obj.getAxis() || this->getColor() != obj.getColor() || this->getMaterial() != obj.getMaterial() || this->getCentroid() != obj.getCentroid() || this->getTexture() != obj.getTexture();
 }
 
 // Getters
@@ -133,11 +129,6 @@ RayTracer::Math::Point3D RayTracer::Pyramid::getCentroid(void) const
 RayTracer::Math::Axis RayTracer::Pyramid::getAxis(void) const
 {
     return this->_axis;
-}
-
-double RayTracer::Pyramid::getRotation(void) const
-{
-    return this->_rotation;
 }
 
 std::string RayTracer::Pyramid::getMaterial(void) const
@@ -169,7 +160,6 @@ void RayTracer::Pyramid::setCentroid(const RayTracer::Math::Point3D centroid)
     this->_c = RayTracer::Math::Point3D(centroid.getX() + 0.5, centroid.getY() + 0.5, centroid.getZ());
     this->_d = RayTracer::Math::Point3D(centroid.getX() - 0.5, centroid.getY() + 0.5, centroid.getZ());
     this->_e = RayTracer::Math::Point3D(centroid.getX(), centroid.getY(), centroid.getZ() + 1);
-    this->rotation();
 }
 
 void RayTracer::Pyramid::setAxis(const RayTracer::Math::Axis &axis)
@@ -177,10 +167,24 @@ void RayTracer::Pyramid::setAxis(const RayTracer::Math::Axis &axis)
     this->_axis = axis;
 }
 
-void RayTracer::Pyramid::setRotation(const double &rotation)
+void RayTracer::Pyramid::setRotation(const Math::Vector3D rotation)
 {
-    this->_rotation = rotation;
+    this->_rotationMatrix = Math::RotationMatrix(rotation);
+
+    // Transform base and apex points relative to centroid
+    auto localize = [&](Math::Point3D &p) {
+        Math::Vector3D rel = p - this->_centroid;
+        rel = this->_rotationMatrix.applyMatrix(rel);
+        p = this->_centroid + rel;
+    };
+
+    localize(this->_a);
+    localize(this->_b);
+    localize(this->_c);
+    localize(this->_d);
+    localize(this->_e);
 }
+
 
 void RayTracer::Pyramid::setMaterial(const std::string &material)
 {
@@ -192,19 +196,36 @@ void RayTracer::Pyramid::setTexture(const std::string &texture)
     this->_texture = texture;
 }
 
-// Methods
-RayTracer::Math::Vector3D RayTracer::Pyramid::normalAt(const RayTracer::Math::Point3D &point[[maybe_unused]]) const
+void RayTracer::Pyramid::setScale(double scale)
 {
-    auto &[p1, p2, p3] = this->_lastFace;
-
-    RayTracer::Math::Vector3D edge1 = p2 - p1;
-    RayTracer::Math::Vector3D edge2 = p3 - p1;
-
-    return edge1.cross(edge2).normalized();
+    this->_scale = scale;
 }
 
-double HitFace(const RayTracer::Ray &ray, RayTracer::Math::Point3D p1, RayTracer::Math::Point3D p2, RayTracer::Math::Point3D p3)
+// Methods
+void RayTracer::Pyramid::scaling(void)
 {
+}
+
+RayTracer::Math::Vector3D RayTracer::Pyramid::normalAt(const RayTracer::Math::Point3D &point [[maybe_unused]]) const
+{
+    const auto &[p1, p2, p3] = this->_lastFace;
+
+    // Compute local-space normal
+    RayTracer::Math::Vector3D edge1 = p2 - p1;
+    RayTracer::Math::Vector3D edge2 = p3 - p1;
+    RayTracer::Math::Vector3D localNormal = edge1.cross(edge2).normalized();
+
+    // Transform normal to world space correctly (with inverse transpose)
+    RayTracer::Math::Vector3D worldNormal = this->_rotationMatrix.applyMatrix(localNormal).normalized();
+
+    return worldNormal;
+}
+
+
+
+double RayTracer::Pyramid::HitFace(const RayTracer::Ray &ray, RayTracer::Math::Point3D p1, RayTracer::Math::Point3D p2, RayTracer::Math::Point3D p3) const
+{
+    // Transform triangle vertices to local space
     RayTracer::Math::Vector3D edge1 = p2 - p1;
     RayTracer::Math::Vector3D edge2 = p3 - p1;
 
@@ -232,44 +253,46 @@ double HitFace(const RayTracer::Ray &ray, RayTracer::Math::Point3D p1, RayTracer
     return t;
 }
 
+
 double RayTracer::Pyramid::getHitDistance(const RayTracer::Ray &ray) const
 {
     double closestT = INFINITY;
 
-    //base triangle
-    double t = HitFace(ray, this->_a, this->_b, this->_c);
+    RayTracer::Math::Point3D origin = this->_centroid + this->_rotationMatrix.applyInvertedMatrix(ray.getOrigin() - this->_centroid);
+    RayTracer::Math::Vector3D direction = this->_rotationMatrix.applyInvertedMatrix(ray.getDirection());
+    RayTracer::Ray localRay(origin, direction);
+
+    double t = this->HitFace(localRay, this->_a, this->_b, this->_c);
     if (t < closestT && t > EPSILON) {
         this->_lastFace = {this->_a, this->_b, this->_c};
-            closestT = t;
+        closestT = t;
     }
 
-    t = HitFace(ray, this->_a, this->_c, this->_d);
+    t = this->HitFace(localRay, this->_a, this->_c, this->_d);
     if (t < closestT && t > EPSILON) {
         this->_lastFace = {this->_a, this->_c, this->_d};
         closestT = t;
     }
 
-
-    //side faces
-    t = HitFace(ray, this->_a, this->_b, this->_e);
+    t = this->HitFace(localRay, this->_a, this->_b, this->_e);
     if (t < closestT && t > EPSILON) {
         this->_lastFace = {this->_a, this->_b, this->_e};
         closestT = t;
     }
 
-    t = HitFace(ray, this->_b, this->_c, this->_e);
+    t = this->HitFace(localRay, this->_b, this->_c, this->_e);
     if (t < closestT && t > EPSILON) {
         this->_lastFace = {this->_b, this->_c, this->_e};
         closestT = t;
     }
 
-    t = HitFace(ray, this->_c, this->_d, this->_e);
+    t = this->HitFace(localRay, this->_c, this->_d, this->_e);
     if (t < closestT && t > EPSILON) {
         this->_lastFace = {this->_c, this->_d, this->_e};
         closestT = t;
     }
 
-    t = HitFace(ray, this->_d, this->_a, this->_e);
+    t = this->HitFace(localRay, this->_d, this->_a, this->_e);
     if (t < closestT && t > EPSILON) {
         this->_lastFace = {this->_d, this->_a, this->_e};
         closestT = t;
@@ -278,13 +301,9 @@ double RayTracer::Pyramid::getHitDistance(const RayTracer::Ray &ray) const
     return closestT;
 }
 
-void RayTracer::Pyramid::rotation(void)
+RayTracer::Math::RotationMatrix RayTracer::Pyramid::getMatrix(void)
 {
-    this->_a.rotation(this->_rotation, this->_centroid, this->_axis);
-    this->_b.rotation(this->_rotation, this->_centroid, this->_axis);
-    this->_c.rotation(this->_rotation, this->_centroid, this->_axis);
-    this->_d.rotation(this->_rotation, this->_centroid, this->_axis);
-    this->_e.rotation(this->_rotation, this->_centroid, this->_axis);
+    return this->_rotationMatrix;
 }
 
 void RayTracer::Pyramid::display(void)
@@ -298,7 +317,7 @@ std::pair<double, double> RayTracer::Pyramid::getUV(Math::Point3D &point) const
 
     Math::Vector3D v0 = p2 - p1;
     Math::Vector3D v1 = p3 - p1;
-    Math::Vector3D v2 = point - p1;
+    Math::Vector3D v2 = this->_rotationMatrix.applyInvertedMatrix(point) - p1;
 
     double d00 = v0.dot(v0);
     double d01 = v0.dot(v1);
@@ -323,11 +342,11 @@ void RayTracer::Pyramid::initAttributes(void)
 {
     this->_setter.registerAttribute("color", [&](Parsing::Object value) {this->setColor(static_cast<Color>(value));});
     this->_setter.registerAttribute("axis", [&](Parsing::Object value) {this->setAxis(static_cast<Math::Axis>(value));});
-    this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<double>(value));});
+    this->_setter.registerAttribute("rotation", [&](Parsing::Object value) {this->setRotation(static_cast<Math::Vector3D>(value));});
     this->_setter.registerAttribute("position", [&](Parsing::Object value) {this->setCentroid(static_cast<Math::Point3D>(value));});
     this->_setter.registerAttribute("material", [&](Parsing::Object value) {this->setMaterial(static_cast<std::string>(value));});
     this->_setter.registerAttribute("texture", [&](Parsing::Object value) {this->setTexture(static_cast<std::string>(value));});
-    this->_setter.registerAttribute("angle", [&](Parsing::Object value) {this->setRotation(static_cast<double>(value));});
+    this->_setter.registerAttribute("scale", [&](Parsing::Object value) {this->setScale(static_cast<double>(value));});
 }
 
 bool RayTracer::Pyramid::setAttribute(const std::string &key, Parsing::Object value)

@@ -34,23 +34,6 @@ sf::Image RayTracer::Render::getDisplayedImage(void) const
     return this->_imageDisplayed;
 }
 
-// Observer
-void RayTracer::Render::attach(std::shared_ptr<IProgressObserver> observer)
-{
-    this->_observers.push_back(observer);
-}
-
-void RayTracer::Render::detach(std::shared_ptr<IProgressObserver> observer)
-{
-    this->_observers.erase(std::remove(this->_observers.begin(), this->_observers.end(), observer),this->_observers.end());
-}
-
-void RayTracer::Render::notifyObservers(int percentage)
-{
-    for (auto &observer : this->_observers)
-        observer->update(percentage);
-}
-
 // Methods
 void RayTracer::Render::progress(double width, double height)
 {
@@ -63,7 +46,7 @@ void RayTracer::Render::progress(double width, double height)
     }
     if (percentage <= 100 && percentage != lastPrinted) {
         lastPrinted = percentage;
-        this->notifyObservers(percentage);
+        Logger::debug("Render [" + Logger::coloring(std::to_string(percentage) + "%", MY_ORANGE) + "]");
     }
 }
 
@@ -126,8 +109,6 @@ void RayTracer::Render::graphicRendering(const std::shared_ptr<Scene> &scene, co
             newScene->getCamera()->setResolution(scene->getCamera()->getResolution());
             this->_restart = false;
             this->_stop = false;
-            if (renderThread.joinable())
-                renderThread.join();
             this->_thread_pool.clear();
             renderThread = std::thread(&Render::createThreadPool, this, newScene);
             Logger::debug("Scene finished");
@@ -141,6 +122,7 @@ void RayTracer::Render::graphicRendering(const std::shared_ptr<Scene> &scene, co
             window->setFramerateLimit(60);
         }
         window->draw(sprite);
+        // window->draw(*this->_bar);
         window->display();
         if (this->_restart)
             break;

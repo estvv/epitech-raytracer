@@ -56,7 +56,7 @@ namespace RayTracer
                 PluginError(const std::string &msg);
         };
 
-        class ArgumentError : std::runtime_error
+        class ArgumentError : public std::runtime_error
         {
             public:
                 ArgumentError(const std::string &msg);

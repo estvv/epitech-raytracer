@@ -9,6 +9,8 @@
 
 #include "Math.hpp"
 #include "Color.hpp"
+#include "IPrimitives.hpp"
+#include <memory>
 
 namespace RayTracer
 {
@@ -17,7 +19,7 @@ namespace RayTracer
         public:
             // Constructors
             Shading();
-            Shading(const Math::Point3D &hit, const Math::Vector3D &normal, const Math::Vector3D &view, const Math::Vector3D &light, const Color &lightColor, const Color &baseColor, double ambient, double depth, bool shadow);
+            Shading(const Math::Point3D &hit, const Math::Vector3D &normal, const Math::Vector3D &view, const Math::Vector3D &light, const Color &lightColor, const Color &baseColor, double ambient, double depth, bool shadow, const std::shared_ptr<IPrimitives> &selfPrim);
 
             // Destructors
             ~Shading();
@@ -32,6 +34,7 @@ namespace RayTracer
             double getAmbient(void) const;
             double getDepth(void) const;
             bool isInShadow(void) const;
+            const std::shared_ptr<IPrimitives> &getSelfPrim(void) const;
 
         private:
             Math::Point3D _hitPoint;
@@ -43,5 +46,6 @@ namespace RayTracer
             double _ambient;
             double _depth;
             bool _inShadow;
+            std::shared_ptr<RayTracer::IPrimitives> _selfPrim;
     };
 };

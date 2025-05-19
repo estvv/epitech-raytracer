@@ -3,6 +3,10 @@ scene:
 {
     ambient = 0.0,
     depth = 0.0,
+    antialiasingN = 1.0,
+    shadingDetail = 0.0,
+    colorBleedStrength = 0.0,
+    ambientOcclusion = 5.0,
     color:
     {
         r = 0.0,
@@ -23,6 +27,12 @@ materials:
     {
         @include "utils/materials/matte.cfg"
     }
+)
+
+# Textures list
+textures:
+(
+
 )
 
 # Objects list
