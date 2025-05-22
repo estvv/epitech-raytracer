@@ -38,6 +38,12 @@ PLUGINS			=	$(addprefix $(PLUGINS_OUT_DIR)/, $(addsuffix .so, $(PLUGINS_NAMES)))
 CXXFLAGS	=	$(INCLUDES) -Wall -Werror -Wextra -fPIC -g3
 LDFLAGS		=	-lsfml-graphics -lsfml-window -lsfml-system -lconfig++
 
+# TESTS
+UNIT_FILES	=	$(wildcard tests/*.cpp)
+TESTS_SRCS	=	$(wildcard source/math/*.cpp)
+EXEC_TEST	=	unit_tests
+TESTS_FLAGS	=	-lcriterion --coverage $(CXXFLAGS)
+
 all:	$(NAME) $(LIB_NAME) $(PLUGINS)
 
 $(NAME):	$(OBJS)
@@ -58,5 +64,22 @@ fclean:	clean
 	$(RM) $(NAME)
 
 re:	fclean all
+
+testing: $(UNIT_FILES) $(TESTS_SRCS)
+	$(CXX) $(CXXFLAGS) -o $(EXEC_TEST) $^ $(TESTS_FLAGS)
+
+tests_run: testing
+	./$(EXEC_TEST)
+
+gcovr: tests_run
+	gcovr --root . --filter source/math --exclude tests --exclude source/math/Matrix
+
+tests_clean:
+	$(RM) $(EXEC_TEST)
+
+tests_fclean: tests_clean
+	$(RM) *.gcda
+	$(RM) *.gcno
+	$(RM) vgcore.*
 
 .PHONY:	all clean fclean re

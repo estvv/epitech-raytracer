@@ -1,5 +1,6 @@
 # Binary
 raytracer
+unit_tests
 
 # Folders
 .vscode
@@ -11,3 +12,5 @@ vgcore.*
 *.so
 *.a
 *.ppm
+*.gcda
+*.gcno
